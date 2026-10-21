@@ -10,6 +10,7 @@ import './styles/app.css';
 // console or the block renderers.
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const CommunityPage = lazy(() => import('./pages/CommunityPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
@@ -33,6 +34,8 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          {/* Public directory. Must stay above /:username, which is a catch-all. */}
+          <Route path="/community" element={<CommunityPage />} />
 
           {/* Authenticated Dashboard & Admin */}
           <Route path="/dashboard" element={<DashboardPage />} />

@@ -1,5 +1,9 @@
 import { Router } from 'express';
 import { query } from '../config/db.js';
+import {
+  PUBLIC_PROFILE_COLUMNS,
+  toPublicProfile,
+} from '../lib/publicProfile.js';
 
 const router = Router();
 
@@ -27,8 +31,7 @@ router.get('/', async (_req, res) => {
 router.get('/featured/profiles', async (_req, res) => {
   try {
     const { rows } = await query(
-      `SELECT u.username, u.display_name, u.avatar_url, u.bio, u.template_slug, u.created_at,
-              uc.data AS content_data
+      `SELECT ${PUBLIC_PROFILE_COLUMNS}
        FROM users u
        LEFT JOIN user_content uc ON uc.user_id = u.id AND uc.key = 'modular_profile'
        WHERE u.is_public = true
@@ -36,41 +39,7 @@ router.get('/featured/profiles', async (_req, res) => {
        LIMIT 12`
     );
 
-    res.json(rows.map(r => {
-      let bio = r.bio && typeof r.bio === 'string' && r.bio.trim().length > 0 ? r.bio.trim() : null;
-
-      // If user has not explicitly set their account bio yet, fallback to hero block bio/tagline from modular profile
-      if (!bio && r.content_data) {
-        try {
-          const content = typeof r.content_data === 'string' ? JSON.parse(r.content_data) : r.content_data;
-          const tabs = content.tabs || [];
-          for (const tab of tabs) {
-            const heroBlock = (tab.blocks || []).find(b => b.type === 'hero');
-            if (heroBlock && heroBlock.data) {
-              if (heroBlock.data.bio && typeof heroBlock.data.bio === 'string' && heroBlock.data.bio.trim()) {
-                bio = heroBlock.data.bio.trim();
-                break;
-              } else if (heroBlock.data.tagline && typeof heroBlock.data.tagline === 'string' && heroBlock.data.tagline.trim()) {
-                bio = heroBlock.data.tagline.trim();
-                break;
-              }
-            }
-          }
-        } catch {
-          // ignore parsing error
-        }
-      }
-
-      return {
-        username: r.username,
-        displayName: r.display_name,
-        avatarUrl: r.avatar_url,
-        bio: bio || null,
-        headline: bio || null,
-        templateSlug: r.template_slug,
-        createdAt: r.created_at,
-      };
-    }));
+    res.json(rows.map(toPublicProfile));
   } catch (err) {
     console.error('Featured profiles error:', err);
     res.status(500).json({ error: 'Internal server error' });

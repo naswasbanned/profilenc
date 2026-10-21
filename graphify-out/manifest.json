@@ -78,16 +78,16 @@
     "semantic_hash": ""
   },
   "server/src/routes/templates.js": {
-    "mtime": 1791649916.2316632,
-    "seen": 1791651636.4052804,
-    "ast_hash": "bc21a9c32a66c6a34bb491948ef69f76",
+    "mtime": 1792487545.8912804,
+    "seen": 1792487676.1355245,
+    "ast_hash": "fef2801bdb039d4787af7e0bdb8154f2",
     "semantic_hash": ""
   },
   "server/src/routes/users.js": {
-    "mtime": 1788445091.0494175,
-    "seen": 1790051323.0564387,
-    "ast_hash": "f20f67375f48f1a47f55cf8bea9e025f",
-    "semantic_hash": "f20f67375f48f1a47f55cf8bea9e025f"
+    "mtime": 1792487549.305365,
+    "seen": 1792487676.1355262,
+    "ast_hash": "3bcb23e1854972d552987130f4ce3166",
+    "semantic_hash": ""
   },
   "server/src/services/imageService.js": {
     "mtime": 1790254010.7675521,
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1791650320.4441216,
-    "seen": 1791651636.4052856,
-    "ast_hash": "740239dbfe22805d0f81d02cfe013d9d",
+    "mtime": 1792487578.6835544,
+    "seen": 1792487676.1355367,
+    "ast_hash": "fc3d128d86f56ca9cbe8f32b568c1233",
     "semantic_hash": ""
   },
   "src/components/Blocks/BlockRenderer.jsx": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "src/pages/LandingPage.jsx": {
-    "mtime": 1791863694.3913274,
-    "seen": 1791864643.4908624,
-    "ast_hash": "1e5b6e3b8e3a64e1d3ef9c0375f49f93",
+    "mtime": 1792487582.817508,
+    "seen": 1792487676.1357167,
+    "ast_hash": "384c2ed85f1243995e68c55399cbc2ad",
     "semantic_hash": ""
   },
   "src/pages/LoginPage.jsx": {
@@ -378,8 +378,8 @@
     "semantic_hash": ""
   },
   ".opencode/plugins/graphify.js": {
-    "mtime": 1790051668.7373173,
-    "seen": 1790051701.356301,
+    "mtime": 1792487191.2492466,
+    "seen": 1792487676.1354592,
     "ast_hash": "3ea725724bc8ebe483c9f13d6aa1124f",
     "semantic_hash": ""
   },
@@ -1221,6 +1221,24 @@
     "mtime": 1792222768.2213979,
     "seen": 1792223496.6388478,
     "ast_hash": "bb106049dd4948553a5a2eeb63d782d7",
+    "semantic_hash": ""
+  },
+  "server/src/lib/publicProfile.js": {
+    "mtime": 1792487545.87728,
+    "seen": 1792487676.135496,
+    "ast_hash": "1bedd1444ed73dea4c47d005a8e4a4de",
+    "semantic_hash": ""
+  },
+  "server/src/routes/users.test.js": {
+    "mtime": 1792487614.9971466,
+    "seen": 1792487676.1355276,
+    "ast_hash": "ce1af4da08f22d199a71fef2068e426a",
+    "semantic_hash": ""
+  },
+  "src/pages/CommunityPage.jsx": {
+    "mtime": 1792487615.0071464,
+    "seen": 1792487676.135713,
+    "ast_hash": "7ae4e2ac1ea156f5fd389a8c1f8abafa",
     "semantic_hash": ""
   }
 }

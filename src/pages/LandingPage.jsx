@@ -1042,10 +1042,16 @@ export default function LandingPage() {
                 <p className="fn-eyebrow">02 / Community</p>
                 <h2 className="fn-display">Profiles made by creators.</h2>
               </div>
-              <p className="fn-section-lead">
-                Real pages built with Profilenc. Take a look, borrow an idea,
-                and make it your own.
-              </p>
+              <div className="fn-community-head-side">
+                <p className="fn-section-lead">
+                  Real pages built with Profilenc. Take a look, borrow an idea,
+                  and make it your own.
+                </p>
+                <Link to="/community" className="fn-btn fn-btn-ghost fn-community-view-all">
+                  View all profiles
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
             </div>
           </div>
 

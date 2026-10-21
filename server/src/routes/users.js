@@ -1,8 +1,35 @@
 import { Router } from 'express';
 import { query } from '../config/db.js';
 import auth, { optionalAuth, ownerOnly } from '../middleware/auth.js';
+import {
+  PUBLIC_PROFILE_COLUMNS,
+  toPublicProfile,
+} from '../lib/publicProfile.js';
 
 const router = Router();
+
+/**
+ * GET /api/u
+ * Public — every public profile, newest first, for the community directory.
+ * Private accounts are intentionally excluded; this route must stay ahead of
+ * the /:username routes for a readable order.
+ */
+router.get('/', async (_req, res) => {
+  try {
+    const { rows } = await query(
+      `SELECT ${PUBLIC_PROFILE_COLUMNS}
+       FROM users u
+       LEFT JOIN user_content uc ON uc.user_id = u.id AND uc.key = 'modular_profile'
+       WHERE u.is_public = true
+       ORDER BY u.created_at DESC`
+    );
+
+    res.json(rows.map(toPublicProfile));
+  } catch (err) {
+    console.error('Public profiles list error:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
 
 /**
  * GET /api/u/:username

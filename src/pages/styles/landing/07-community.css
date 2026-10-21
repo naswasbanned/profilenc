@@ -7,6 +7,17 @@
   overflow: hidden;
 }
 
+.fn-community-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.fn-community-view-all {
+  margin-top: 2px;
+}
+
 .fn-community-stage-wrapper {
   width: 100%;
   position: relative;
