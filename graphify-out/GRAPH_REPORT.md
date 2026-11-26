@@ -1,7 +1,7 @@
 # Graph Report - profile  (2026-11-26)
 
 ## Corpus Check
-- 213 files · ~138,616 words
+- 213 files · ~138,710 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 98 file(s) not represented in the graph (top: .css 91, (none) 6, .conf 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `45a55070`
+- Built from commit: `ded57307`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -278,9 +278,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `vitest` connect `vitest` to `color.js`, `safeUrl`, `package.json`, `routes/stats.js`, `routes/stats.test.js`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `rateLimit.js`, `ogImageService.js`, `navStyle.js`, `lib/inbox.js`, `express`, `images.js`, `floatingPlayer.js`, `messages.js`, `imageEdit.js`, `DashboardPage.jsx`?**
   _High betweenness centrality (0.290) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `safeUrl`, `EditorSearchPalette.jsx`, `package.json`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `WinnerSection.jsx`, `SchemaBlockForm.jsx`, `lib/inbox.js`, `ThemePanel.jsx`, `framer-motion`, `floatingPlayer.js`, `ThemeContext.jsx`, `imageEdit.js`, `DashboardPage.jsx`, `vitest`, `MusicPlayerBlock.jsx`, `card.jsx`, `GitHubHeatmapBlock.jsx`, `EventsBlock.jsx`, `avatar.jsx`, `PinboardBlock.jsx`?**
-  _High betweenness centrality (0.238) - this node is a cross-community bridge._
+  _High betweenness centrality (0.236) - this node is a cross-community bridge._
 - **Why does `lucide-react` connect `react` to `safeUrl`, `EditorSearchPalette.jsx`, `package.json`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `navStyle.js`, `WinnerSection.jsx`, `SchemaBlockForm.jsx`, `lib/inbox.js`, `ThemePanel.jsx`, `framer-motion`, `imageEdit.js`, `DashboardPage.jsx`, `vitest`, `MusicPlayerBlock.jsx`, `GitHubHeatmapBlock.jsx`, `gearIconUtils.jsx`, `EventsBlock.jsx`, `PinboardBlock.jsx`?**
-  _High betweenness centrality (0.177) - this node is a cross-community bridge._
+  _High betweenness centrality (0.176) - this node is a cross-community bridge._
 - **What connects `name`, `private`, `version` to the rest of the system?**
   _239 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `routes/inbox.js` be split into smaller, more focused modules?**

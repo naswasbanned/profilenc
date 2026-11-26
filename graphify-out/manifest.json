@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "src/components/Profile/ProfileCanvas.jsx": {
-    "mtime": 1795678484.237771,
-    "seen": 1795679021.057112,
-    "ast_hash": "15c02cf81251a7b10d02ed4c9d49cc65",
+    "mtime": 1795706689.210017,
+    "seen": 1795706749.6463573,
+    "ast_hash": "1475e7278389dade350f04d19af9c8f7",
     "semantic_hash": ""
   },
   "src/components/primitives/EditorModal.jsx": {

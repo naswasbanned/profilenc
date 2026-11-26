@@ -60,13 +60,14 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
     };
   }, [checkScroll, tabs]);
 
-  // Center active tab on mount or change
+  // Center active tab horizontally inside the tab strip without disturbing vertical page scroll
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     const activeBtn = el.querySelector('.profile-tab-btn.active');
     if (activeBtn) {
-      activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      const targetLeft = activeBtn.offsetLeft - (el.clientWidth - activeBtn.offsetWidth) / 2;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     }
   }, [currentTabId]);
 
@@ -162,7 +163,20 @@ export default function ProfileCanvas({
   // Visitors skip tabs with nothing to show; the editor keeps every tab so it can be filled
   const tabs = (content?.tabs || []).filter((t) => t.enabled !== false && (isEditing || !isTabEmpty(t)));
   const currentTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
+  const currentTabId = currentTab?.id || null;
   const blocks = currentTab?.blocks || [];
+  const prevTabIdRef = useRef(currentTabId);
+  const pendingScrollResetRef = useRef(false);
+
+  // Reset viewport scroll to the top whenever the user switches to a different tab
+  useEffect(() => {
+    if (!currentTabId) return;
+    if (prevTabIdRef.current && prevTabIdRef.current !== currentTabId) {
+      pendingScrollResetRef.current = true;
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    prevTabIdRef.current = currentTabId;
+  }, [currentTabId]);
 
   // Shared with the editor preview so a block looks the same in both places
   const canvasAttributes = getCanvasStyleAttributes(theme);
@@ -262,7 +276,15 @@ export default function ProfileCanvas({
         className={`profile-canvas-main ${isEditing ? 'is-editing' : ''}`}
         style={{ flex: 1, minHeight: '50vh', padding: isEditing ? '36px 0 40px' : '20px 0 40px' }}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={() => {
+            if (pendingScrollResetRef.current) {
+              pendingScrollResetRef.current = false;
+              window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
+          }}
+        >
           <motion.div
             key={currentTab?.id || 'main'}
             variants={pageVariants}

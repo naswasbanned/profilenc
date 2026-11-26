@@ -3579,7 +3579,7 @@
       "file_type": "code",
       "norm_label": "profilecanvas()",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L145"
+      "source_location": "L146"
     },
     {
       "id": "src_contexts_themecontext_usetheme",
@@ -14224,7 +14224,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L157",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -14236,7 +14236,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L158",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -14248,7 +14248,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -14260,7 +14260,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L168",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -14272,7 +14272,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L169",
+      "source_location": "L183",
       "weight": 1.0
     },
     {
@@ -14284,7 +14284,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L170",
+      "source_location": "L184",
       "weight": 1.0
     },
     {
@@ -14296,7 +14296,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L174",
+      "source_location": "L188",
       "weight": 1.0
     },
     {
@@ -14308,7 +14308,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L190",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -14320,7 +14320,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L191",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -14332,7 +14332,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L256",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -14344,7 +14344,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L115",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -36881,7 +36881,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L145",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
@@ -40337,5 +40337,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "45a5507016d217613436fae80697439682885f9e"
+  "built_at_commit": "ded57307889032cc1ed8d214b45a1e74f504bcbb"
 }
