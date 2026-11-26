@@ -380,14 +380,18 @@ export default function WinnerSection({ onReplay, lenisRef }) {
 
         <div className="fn-container">
           <header className="wn-head">
-            <motion.p
-              className="fn-eyebrow wn-eyebrow"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 0.5 }}
-            >
-            </motion.p>
+            {section.eyebrow && (
+              <motion.p
+                className="fn-eyebrow wn-eyebrow"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Sparkles size={13} aria-hidden="true" />
+                {section.eyebrow}
+              </motion.p>
+            )}
 
             <SectionTitle titleTop={section.titleTop} titleAccent={section.titleAccent} />
 

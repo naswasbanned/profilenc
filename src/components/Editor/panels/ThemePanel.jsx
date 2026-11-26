@@ -20,12 +20,16 @@ const HEADING_FONT_GROUPS = {
     { label: 'Orbitron (Cyber / Futuristic)', value: 'Orbitron' },
     { label: 'Plus Jakarta Sans (Crisp Modern)', value: 'Plus Jakarta Sans' },
     { label: 'Outfit (Clean Geometric)', value: 'Outfit' },
+    { label: 'Nunito (Friendly Humanist)', value: 'Nunito' },
+    { label: 'Quicksand (Rounded Aero)', value: 'Quicksand' },
+    { label: 'Bricolage Grotesque (Expressive)', value: 'Bricolage Grotesque' },
     { label: 'Syne (Avant-Garde / Bold)', value: 'Syne' },
     { label: 'Unbounded (Wide Neo-Tech)', value: 'Unbounded' },
     { label: 'Cabinet Grotesk (Industrial)', value: 'Cabinet Grotesk' },
     { label: 'Clash Display (High-Contrast)', value: 'Clash Display' },
     { label: 'Montserrat (Classic Display)', value: 'Montserrat' },
     { label: 'Poppins (Rounded Modern)', value: 'Poppins' },
+    { label: 'VT323 (Retro Pixel)', value: 'VT323' },
   ],
   'Clean & Functional': [
     { label: 'Inter (Neutral Swiss)', value: 'Inter' },
@@ -46,6 +50,8 @@ const BODY_FONT_GROUPS = {
     { label: 'Roboto (Versatile Tech)', value: 'Roboto' },
     { label: 'Open Sans (Accessible Neutral)', value: 'Open Sans' },
     { label: 'Outfit (Minimalist)', value: 'Outfit' },
+    { label: 'Nunito (Friendly Aero)', value: 'Nunito' },
+    { label: 'Quicksand (Soft Rounded)', value: 'Quicksand' },
     { label: 'Poppins (Friendly Geometric)', value: 'Poppins' },
     { label: 'Raleway (Refined Sans)', value: 'Raleway' },
   ],
@@ -138,6 +144,24 @@ const CURATED_PAIRINGS = [
     mono: 'Space Mono',
     serif: 'Bodoni Moda',
     desc: 'Avant-garde bold typography for creative portfolios.',
+  },
+  {
+    name: 'Humanist Aero',
+    tag: 'Glossy',
+    heading: 'Outfit',
+    body: 'Nunito',
+    mono: 'DM Mono',
+    serif: 'Lora',
+    desc: 'Airy humanist sans-serif balance tailored for sunlit glass and Frutiger Aero themes.',
+  },
+  {
+    name: 'Y2K Cyber Chrome',
+    tag: 'Y2K',
+    heading: 'Orbitron',
+    body: 'Plus Jakarta Sans',
+    mono: 'Space Mono',
+    serif: 'Crimson Text',
+    desc: 'Millennium techno geometric display headings paired with crisp modern UI copy.',
   },
   {
     name: 'Classic Developer',
@@ -248,9 +272,9 @@ const CURATED_PALETTES = [
     cardHeading: '#090d16',
     cardText: '#334155',
     cardTextMuted: '#64748b',
-    accent: '#0284c7',
+    accent: '#0369a1',
     accentSec: '#0ea5e9',
-    btnBg: '#0284c7',
+    btnBg: '#0369a1',
     btnText: '#ffffff',
   },
   {
@@ -288,6 +312,40 @@ const CURATED_PALETTES = [
     btnText: '#ffffff',
   },
   {
+    name: 'Skyline Aero',
+    tag: 'Aero Glass',
+    bg: '#d9f4ff',
+    heading: '#0c324a',
+    text: '#1e4a66',
+    textMuted: '#4b738c',
+    card: 'rgba(255, 255, 255, 0.56)',
+    cardBorder: 'rgba(255, 255, 255, 0.82)',
+    cardHeading: '#0c324a',
+    cardText: '#1e4a66',
+    cardTextMuted: '#4b738c',
+    accent: '#0ea5e9',
+    accentSec: '#22c55e',
+    btnBg: '#0ea5e9',
+    btnText: '#ffffff',
+  },
+  {
+    name: 'Chrome Y2K',
+    tag: 'Y2K Silver',
+    bg: '#d9e2ec',
+    heading: '#0d1526',
+    text: '#1d2b44',
+    textMuted: '#4f627e',
+    card: 'rgba(241, 246, 252, 0.78)',
+    cardBorder: '#9ab0cc',
+    cardHeading: '#0d1526',
+    cardText: '#1d2b44',
+    cardTextMuted: '#4f627e',
+    accent: '#2563eb',
+    accentSec: '#ec4899',
+    btnBg: '#2563eb',
+    btnText: '#ffffff',
+  },
+  {
     name: 'Press Mono',
     tag: 'Typographic',
     bg: '#f2f2f0',
@@ -310,8 +368,8 @@ const DESIGN_PRESETS = [
   {
     id: 'field-notes',
     name: 'Field Notes Editorial',
-    tag: 'New Default',
-    badge: 'New',
+    tag: 'Editorial',
+    badge: 'New Default',
     desc: 'Tactile warm paper, deep ink, rich serif Fraunces typography, and offset frame shadows.',
     preview: {
       bg: '#f5efdf',
@@ -358,10 +416,63 @@ const DESIGN_PRESETS = [
     },
   },
   {
+    id: 'frutiger-aero',
+    name: 'Skyline Aero',
+    tag: 'Frutiger Aero',
+    badge: 'New',
+    desc: 'Sunlit sky-to-meadow glass, floating bokeh bubbles, aqua gel buttons, and crisp white specular bevels.',
+    preview: {
+      bg: 'linear-gradient(135deg, #9be2ff 0%, #ddf6ff 52%, #b9f5d0 100%)',
+      card: 'rgba(255, 255, 255, 0.72)',
+      border: '#ffffff',
+      accent: '#0ea5e9',
+      text: '#0c324a',
+      shadow: '0 8px 20px rgba(14, 116, 178, 0.16)',
+    },
+    theme: {
+      'global.designStyle': 'frutiger-aero',
+      'global.fontFamily': "'Nunito', system-ui, sans-serif",
+      'global.headingFont': "'Outfit', sans-serif",
+      'global.monoFont': "'DM Mono', monospace",
+      'global.serifFont': "'Lora', Georgia, serif",
+      'global.backgroundColor': '#d9f4ff',
+      'global.backgroundGradient': 'linear-gradient(180deg, #9be2ff 0%, #ddf6ff 48%, #d7fae6 100%)',
+      'global.ambientEffect': 'aero-bubbles',
+      'global.cardSurface': 'aero-gloss',
+      'global.headingEffect': 'aero-emboss',
+      'global.headingColor': '#0c324a',
+      'global.textColor': '#1e4a66',
+      'global.textColorMuted': '#4b738c',
+      'global.cardBackground': 'rgba(255, 255, 255, 0.56)',
+      'global.cardBorder': 'rgba(255, 255, 255, 0.82)',
+      'global.cardHeadingColor': '#0c324a',
+      'global.cardTextColor': '#1e4a66',
+      'global.cardTextMuted': '#4b738c',
+      'global.accentColor': '#0ea5e9',
+      'global.accentColorSecondary': '#22c55e',
+      'global.buttonBackground': '#0ea5e9',
+      'global.buttonTextColor': '#ffffff',
+      'global.borderRadius': 20,
+      'global.cardBorderWidth': 1,
+      'global.cardBorderStyle': 'solid',
+      'global.cardBoxShadow': '0 12px 30px rgba(14, 116, 178, 0.16)',
+      'global.cardShadow': '0 12px 30px rgba(14, 116, 178, 0.16)',
+      'global.cardShadowHover': '0 16px 36px rgba(14, 165, 233, 0.24)',
+      'global.blockGap': 32,
+      'global.blockPadding': 20,
+      'global.blockDividerStyle': 'solid',
+      'global.blockDividerColor': 'rgba(255, 255, 255, 0.72)',
+      'global.headingFontWeight': 600,
+      'global.pillStyle': 'aqua-gloss',
+      'global.buttonStyle': 'aero-gel',
+      'global.iconStyle': 'aqua-orb',
+      'global.glassBlur': 16,
+    },
+  },
+  {
     id: 'press-mono',
     name: 'Press Mono',
     tag: 'Typographic',
-    badge: 'New',
     desc: 'Monospace wire, hairline rules, transparent cards, and one electric accent.',
     preview: {
       bg: '#f2f2f0',
@@ -408,10 +519,63 @@ const DESIGN_PRESETS = [
     },
   },
   {
+    id: 'y2k-chrome',
+    name: 'Chrome Y2K',
+    tag: 'Y2K Metallic',
+    badge: 'New',
+    desc: 'Brushed liquid titanium, cyber sparkles, iridescent chrome gradients, metallic bevels, and millennium techno type.',
+    preview: {
+      bg: 'linear-gradient(135deg, #e7eef6 0%, #c6d4e5 52%, #e8d5f5 100%)',
+      card: 'rgba(241, 246, 252, 0.85)',
+      border: '#9ab0cc',
+      accent: '#2563eb',
+      text: '#0d1526',
+      shadow: '0 8px 20px rgba(13, 21, 38, 0.14)',
+    },
+    theme: {
+      'global.designStyle': 'y2k-chrome',
+      'global.fontFamily': "'Plus Jakarta Sans', system-ui, sans-serif",
+      'global.headingFont': "'Orbitron', sans-serif",
+      'global.monoFont': "'Space Mono', monospace",
+      'global.serifFont': "'Crimson Text', Georgia, serif",
+      'global.backgroundColor': '#d9e2ec',
+      'global.backgroundGradient': 'linear-gradient(145deg, #e7eef6 0%, #c6d4e5 44%, #dde4f6 76%, #e8d5f5 100%)',
+      'global.ambientEffect': 'y2k-chrome',
+      'global.cardSurface': 'metallic-sheen',
+      'global.headingEffect': 'gradient-accent',
+      'global.headingColor': '#0d1526',
+      'global.textColor': '#1d2b44',
+      'global.textColorMuted': '#4f627e',
+      'global.cardBackground': 'rgba(241, 246, 252, 0.78)',
+      'global.cardBorder': '#9ab0cc',
+      'global.cardHeadingColor': '#0d1526',
+      'global.cardTextColor': '#1d2b44',
+      'global.cardTextMuted': '#4f627e',
+      'global.accentColor': '#2563eb',
+      'global.accentColorSecondary': '#ec4899',
+      'global.buttonBackground': '#2563eb',
+      'global.buttonTextColor': '#ffffff',
+      'global.borderRadius': 14,
+      'global.cardBorderWidth': 1.5,
+      'global.cardBorderStyle': 'solid',
+      'global.cardBoxShadow': '0 10px 24px rgba(13, 21, 38, 0.14)',
+      'global.cardShadow': '0 10px 24px rgba(13, 21, 38, 0.14)',
+      'global.cardShadowHover': '0 14px 30px rgba(37, 99, 235, 0.22)',
+      'global.blockGap': 32,
+      'global.blockPadding': 20,
+      'global.blockDividerStyle': 'solid',
+      'global.blockDividerColor': '#9ab0cc',
+      'global.headingFontWeight': 700,
+      'global.pillStyle': 'chrome-tag',
+      'global.buttonStyle': 'y2k-chrome',
+      'global.iconStyle': 'chrome-badge',
+      'global.glassBlur': 10,
+    },
+  },
+  {
     id: 'aurora-soft',
     name: 'Aurora Soft',
     tag: 'Soft Light',
-    badge: 'New',
     desc: 'Borderless cloud cards, diffuse depth, generous curves, and a cool lilac canvas.',
     preview: {
       bg: '#eef0f8',
@@ -635,6 +799,8 @@ const PILL_STYLE_OPTIONS = [
   { label: 'Flat Minimal (Clean)', value: 'flat-minimal' },
   { label: 'Soft Cloud (Aurora Soft)', value: 'soft-cloud' },
   { label: 'Rule Tag (Press Mono)', value: 'rule-tag' },
+  { label: 'Aqua Gloss (Frutiger Aero)', value: 'aqua-gloss' },
+  { label: 'Chrome Capsule (Y2K)', value: 'chrome-tag' },
 ];
 
 const BUTTON_STYLE_OPTIONS = [
@@ -644,13 +810,83 @@ const BUTTON_STYLE_OPTIONS = [
   { label: 'Raw Heavy Border (Neo-Brutalist)', value: 'neo-brutalist' },
   { label: 'Soft Raised (Aurora Soft)', value: 'soft-raised' },
   { label: 'Press Outline (Press Mono)', value: 'press-outline' },
+  { label: 'Aero Gel Gloss (Frutiger Aero)', value: 'aero-gel' },
+  { label: 'Liquid Chrome (Y2K)', value: 'y2k-chrome' },
 ];
 
 const ICON_STYLE_OPTIONS = [
   { label: 'Glass Accent (Classic Obsidian)', value: 'glass-accent' },
   { label: 'Bordered Box (Field Notes)', value: 'bordered-box' },
   { label: 'Soft Tint (Aurora Soft)', value: 'soft-tint' },
+  { label: 'Aqua Orb (Frutiger Aero)', value: 'aqua-orb' },
+  { label: 'Chrome Medallion (Y2K)', value: 'chrome-badge' },
   { label: 'Hidden / None', value: 'none' },
+];
+
+const CARD_SURFACE_OPTIONS = [
+  { label: 'Default (Preset Surface)', value: 'default' },
+  { label: 'Aero Gloss (Frosted Bevel)', value: 'aero-gloss' },
+  { label: 'Classic 3D Bevel (Retro OS)', value: 'bevel-3d' },
+  { label: 'Metallic Sheen (Y2K Chrome)', value: 'metallic-sheen' },
+  { label: 'Tactile Paper (Editorial)', value: 'paper-grain' },
+];
+
+const HEADING_EFFECT_OPTIONS = [
+  { label: 'None (Solid Color)', value: 'none' },
+  { label: 'Aero Emboss (Soft Highlight)', value: 'aero-emboss' },
+  { label: 'Accent Gradient Text', value: 'gradient-accent' },
+  { label: 'Neon Glow', value: 'neon-glow' },
+  { label: 'Hard Offset Shadow', value: 'pixel-shadow' },
+];
+
+const AMBIENT_EFFECT_OPTIONS = [
+  { id: 'none', label: 'None', hint: 'Clean backdrop' },
+  { id: 'aero-bubbles', label: 'Aero Bubbles', hint: 'Sunlit glass & bokeh' },
+  { id: 'y2k-chrome', label: 'Y2K Sparkles', hint: 'Chrome stars & orbits' },
+  { id: 'aurora-mesh', label: 'Aurora Mesh', hint: 'Soft glowing blobs' },
+  { id: 'retro-grid', label: 'Retro Grid', hint: 'Horizon & scanlines' },
+  { id: 'paper-grain', label: 'Paper Grain', hint: 'Fine print texture' },
+  { id: 'starfield', label: 'Starfield', hint: 'Subtle night sky' },
+  { id: 'dot-matrix', label: 'Dot Matrix', hint: 'Micro dot pattern' },
+];
+
+const GRADIENT_PRESETS = [
+  { name: 'None', value: null, swatch: 'transparent' },
+  {
+    name: 'Skyline Aero',
+    value: 'linear-gradient(180deg, #9be2ff 0%, #ddf6ff 48%, #d7fae6 100%)',
+    swatch: 'linear-gradient(135deg, #9be2ff 0%, #d7fae6 100%)',
+  },
+  {
+    name: 'Liquid Chrome',
+    value: 'linear-gradient(145deg, #e7eef6 0%, #c6d4e5 44%, #dde4f6 76%, #e8d5f5 100%)',
+    swatch: 'linear-gradient(135deg, #e7eef6 0%, #b9cae0 52%, #e8d5f5 100%)',
+  },
+  {
+    name: 'Meadow Dew',
+    value: 'linear-gradient(160deg, #a7f3d0 0%, #e0f7ff 52%, #bae6fd 100%)',
+    swatch: 'linear-gradient(135deg, #a7f3d0 0%, #bae6fd 100%)',
+  },
+  {
+    name: 'Aurora Lilac',
+    value: 'linear-gradient(155deg, #e0e7ff 0%, #f5d0fe 52%, #e0f2fe 100%)',
+    swatch: 'linear-gradient(135deg, #e0e7ff 0%, #f5d0fe 100%)',
+  },
+  {
+    name: 'Sunset Vapor',
+    value: 'linear-gradient(180deg, #1e1b4b 0%, #4c1d95 48%, #be185d 100%)',
+    swatch: 'linear-gradient(135deg, #1e1b4b 0%, #be185d 100%)',
+  },
+  {
+    name: 'Deep Ocean',
+    value: 'linear-gradient(180deg, #061826 0%, #0b3954 55%, #087e8b 100%)',
+    swatch: 'linear-gradient(135deg, #061826 0%, #087e8b 100%)',
+  },
+  {
+    name: 'Obsidian Dusk',
+    value: 'radial-gradient(circle at 50% 0%, #1b2236 0%, #090a0f 72%)',
+    swatch: 'radial-gradient(circle at 30% 30%, #27324d 0%, #090a0f 100%)',
+  },
 ];
 
 const HEADING_WEIGHT_OPTIONS = [
@@ -816,6 +1052,8 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
   };
 
   const applyPalette = (p) => {
+    // Clear any leftover preset gradient so dark/light palette switches keep crisp contrast
+    updateTheme('global.backgroundGradient', null);
     updateTheme('global.backgroundColor', p.bg);
     updateTheme('global.headingColor', p.heading);
     updateTheme('global.textColor', p.text);
@@ -834,6 +1072,12 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
   };
 
   const applyDesignPreset = (preset) => {
+    // Reset opt-in visual engine layers so switching back to any classic preset stays crisp and clean
+    updateTheme('global.backgroundGradient', null);
+    updateTheme('global.ambientEffect', 'none');
+    updateTheme('global.cardSurface', 'default');
+    updateTheme('global.headingEffect', 'none');
+
     Object.entries(preset.theme).forEach(([path, val]) => {
       updateTheme(path, val);
     });
@@ -866,6 +1110,7 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
   const liveCardBorderStyle = getNestedValue('global.cardBorderStyle') || 'solid';
   const livePillStyle = getNestedValue('global.pillStyle') || (currentDesignStyle === 'field-notes' ? 'editorial-bordered' : 'rounded-glow');
   const liveButtonStyle = getNestedValue('global.buttonStyle') || (currentDesignStyle === 'field-notes' || isLightOrPaper ? 'editorial-tactile' : 'flat-border');
+  const liveCardSurface = getNestedValue('global.cardSurface') || 'default';
 
   return (
     <div className="theme-panel">
@@ -1116,6 +1361,15 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                   onChange={(v) => updateTheme('global.headingFontWeight', Number(v))}
                   options={HEADING_WEIGHT_OPTIONS}
                 />
+
+                <div data-theme-field="global.headingEffect">
+                  <SimpleSelectInput
+                    label="Heading Text Effect"
+                    value={getNestedValue('global.headingEffect') || 'none'}
+                    onChange={(v) => updateTheme('global.headingEffect', v)}
+                    options={HEADING_EFFECT_OPTIONS}
+                  />
+                </div>
 
                 <GroupedSelectInput
                   label="Body & Interface Font"
@@ -1488,6 +1742,15 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div data-theme-field="global.cardSurface">
+                  <SimpleSelectInput
+                    label="Card Surface Material"
+                    value={getNestedValue('global.cardSurface') || 'default'}
+                    onChange={(v) => updateTheme('global.cardSurface', v)}
+                    options={CARD_SURFACE_OPTIONS}
+                  />
+                </div>
+
                 <SliderInput
                   label="Corner Border Radius"
                   value={getNestedValue('global.borderRadius') ?? 10}
@@ -1658,8 +1921,19 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                 padding: '18px',
                 borderRadius: `${liveRadius}px`,
                 background: liveCardBg,
+                backgroundImage:
+                  liveCardSurface === 'aero-gloss'
+                    ? 'linear-gradient(180deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.14) 45%, rgba(255,255,255,0) 47%)'
+                    : liveCardSurface === 'metallic-sheen'
+                      ? 'linear-gradient(135deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.2) 55%, rgba(0,0,0,0.06) 100%)'
+                      : undefined,
                 border: `${liveCardBorderWidth}px ${liveCardBorderStyle} ${liveCardBorder}`,
-                boxShadow: liveCardShadow === 'none' ? undefined : liveCardShadow,
+                boxShadow:
+                  liveCardSurface === 'aero-gloss'
+                    ? `inset 0 1px 0 rgba(255,255,255,0.9), ${liveCardShadow === 'none' ? '0 10px 24px rgba(14, 116, 178, 0.15)' : liveCardShadow}`
+                    : liveCardSurface === 'bevel-3d'
+                      ? 'inset 2px 2px 0 rgba(255,255,255,0.85), inset -2px -2px 0 rgba(0,0,0,0.28), 3px 3px 0 rgba(0,0,0,0.2)'
+                      : (liveCardShadow === 'none' ? undefined : liveCardShadow),
                 backdropFilter: `blur(${liveGlassBlur}px)`,
                 WebkitBackdropFilter: `blur(${liveGlassBlur}px)`,
                 display: 'flex',
@@ -1681,13 +1955,34 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                 <div
                   style={{
                     padding: '8px 16px',
-                    borderRadius: liveButtonStyle === 'neo-brutalist' ? '0' : liveButtonStyle === 'rounded-glow' ? '9999px' : `${liveRadius}px`,
-                    background: liveBtnBg,
+                    borderRadius: liveButtonStyle === 'neo-brutalist' ? '0' : (liveButtonStyle === 'rounded-glow' || liveButtonStyle === 'aero-gel' || liveButtonStyle === 'y2k-chrome') ? '9999px' : `${liveRadius}px`,
+                    background:
+                      liveButtonStyle === 'aero-gel'
+                        ? `linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.14) 48%, rgba(0,0,0,0.05) 50%, rgba(255,255,255,0.16) 100%), ${liveBtnBg}`
+                        : liveButtonStyle === 'y2k-chrome'
+                          ? `linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 47%, rgba(0,0,0,0.12) 51%, rgba(255,255,255,0.2) 100%), linear-gradient(135deg, ${liveBtnBg}, #ec4899)`
+                          : liveBtnBg,
                     color: liveBtnText,
                     fontWeight: 700,
                     fontSize: '0.8rem',
-                    border: liveButtonStyle === 'editorial-tactile' ? '2px solid #252320' : liveButtonStyle === 'neo-brutalist' ? '3px solid #000' : `${liveCardBorderWidth}px solid ${liveCardBorder}`,
-                    boxShadow: liveButtonStyle === 'editorial-tactile' ? '3px 4px 0 #252320' : liveButtonStyle === 'neo-brutalist' ? '4px 4px 0 #000' : (liveCardShadow === 'none' ? undefined : liveCardShadow),
+                    border:
+                      liveButtonStyle === 'editorial-tactile'
+                        ? '2px solid #252320'
+                        : liveButtonStyle === 'neo-brutalist'
+                          ? '3px solid #000'
+                          : liveButtonStyle === 'aero-gel'
+                            ? '1px solid rgba(255,255,255,0.85)'
+                            : liveButtonStyle === 'y2k-chrome'
+                              ? '1.5px solid #0d1526'
+                              : `${liveCardBorderWidth}px solid ${liveCardBorder}`,
+                    boxShadow:
+                      liveButtonStyle === 'editorial-tactile'
+                        ? '3px 4px 0 #252320'
+                        : liveButtonStyle === 'neo-brutalist'
+                          ? '4px 4px 0 #000'
+                          : (liveButtonStyle === 'aero-gel' || liveButtonStyle === 'y2k-chrome')
+                            ? `inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px color-mix(in srgb, ${liveBtnBg} 38%, transparent)`
+                            : (liveCardShadow === 'none' ? undefined : liveCardShadow),
                   }}
                 >
                   Action Button
@@ -1707,6 +2002,36 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                     }}
                   >
                     Editorial Pill
+                  </span>
+                ) : livePillStyle === 'aqua-gloss' ? (
+                  <span
+                    style={{
+                      padding: '4px 11px',
+                      borderRadius: '999px',
+                      background: `linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.14) 50%, transparent 52%), color-mix(in srgb, ${liveAccentColor} 22%, rgba(255,255,255,0.72))`,
+                      border: '1px solid rgba(255,255,255,0.88)',
+                      boxShadow: `inset 0 1px 0 rgba(255,255,255,0.92), 0 3px 8px color-mix(in srgb, ${liveAccentColor} 25%, transparent)`,
+                      color: liveCardHeadingColor,
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Aqua Gloss Pill
+                  </span>
+                ) : livePillStyle === 'chrome-tag' ? (
+                  <span
+                    style={{
+                      padding: '4px 11px',
+                      borderRadius: '999px',
+                      background: 'linear-gradient(180deg, #ffffff 0%, #e4ecf6 48%, #c7d5e7 52%, #e9f1fa 100%)',
+                      border: '1.5px solid #8ea6c4',
+                      boxShadow: 'inset 0 1px 0 #ffffff, 0 2px 6px rgba(13, 21, 38, 0.14)',
+                      color: '#0d1526',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                    }}
+                  >
+                    Chrome Capsule
                   </span>
                 ) : livePillStyle === 'flat-minimal' ? (
                   <span
@@ -1760,10 +2085,12 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                   ? 'custom'
                   : 'inherit';
           const tabCustomImage = rawTabImage && rawTabImage !== 'none' ? rawTabImage : '';
+          const tabAmbientOverride = getNestedValue(`${tabPrefix}.ambientEffect`);
           const tabHasAnyOverride = Boolean(
             getNestedValue(`${tabPrefix}.backgroundColor`)
             || getNestedValue(`${tabPrefix}.backgroundGradient`)
             || tabImageMode !== 'inherit'
+            || (tabAmbientOverride && tabAmbientOverride !== 'inherit')
             || getNestedValue(`${tabPrefix}.backgroundPosition`)
             || getNestedValue(`${tabPrefix}.backgroundOverlayOpacity`) !== undefined
             || getNestedValue(`${tabPrefix}.backgroundOverlayColor`)
@@ -1774,10 +2101,12 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
             const p = `tabs.${id}`;
             const m = getNestedValue(`${p}.backgroundImageMode`);
             const img = getNestedValue(`${p}.backgroundImage`);
+            const amb = getNestedValue(`${p}.ambientEffect`);
             return Boolean(
               getNestedValue(`${p}.backgroundColor`)
               || getNestedValue(`${p}.backgroundGradient`)
               || (m && m !== 'inherit')
+              || (amb && amb !== 'inherit')
               || (img && img !== null)
             );
           };
@@ -1807,11 +2136,15 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
             updateTheme(`${tabPrefix}.backgroundGradient`, null);
             updateTheme(`${tabPrefix}.backgroundImageMode`, 'inherit');
             updateTheme(`${tabPrefix}.backgroundImage`, null);
+            updateTheme(`${tabPrefix}.ambientEffect`, 'inherit');
             updateTheme(`${tabPrefix}.backgroundPosition`, null);
             updateTheme(`${tabPrefix}.backgroundOverlayOpacity`, null);
             updateTheme(`${tabPrefix}.backgroundOverlayColor`, null);
             updateTheme(`${tabPrefix}.backgroundBlur`, null);
           };
+
+          const currentAmbient = getNestedValue('global.ambientEffect') || 'none';
+          const currentGlobalGradient = getNestedValue('global.backgroundGradient') || '';
 
           return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -1828,16 +2161,98 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                   value={getNestedValue('global.backgroundColor') || '#090a0f'}
                   onChange={(v) => updateTheme('global.backgroundColor', v)}
                 />
+
+                <div className="editor-control" style={{ marginTop: '10px' }}>
+                  <label style={{ color: 'var(--fn-editor-ink)' }}>1-Click Gradient Swatches</label>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {GRADIENT_PRESETS.map((gp) => {
+                      const active = (gp.value || '') === currentGlobalGradient;
+                      return (
+                        <button
+                          key={gp.name}
+                          type="button"
+                          onClick={() => updateTheme('global.backgroundGradient', gp.value)}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '5px 9px',
+                            borderRadius: '999px',
+                            background: 'var(--fn-editor-paper-light)',
+                            border: active ? '2px solid var(--fn-editor-coral)' : '1.5px solid var(--fn-editor-line)',
+                            color: 'var(--fn-editor-ink)',
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <span
+                            style={{
+                              width: '12px',
+                              height: '12px',
+                              borderRadius: '50%',
+                              background: gp.value ? gp.swatch : 'repeating-linear-gradient(45deg, transparent 0 3px, var(--fn-editor-line) 3px 5px)',
+                              border: '1px solid var(--fn-editor-line)',
+                              flexShrink: 0,
+                            }}
+                          />
+                          <span>{gp.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="editor-control" data-theme-field="global.backgroundGradient">
-                  <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (Optional)</label>
+                  <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (CSS, Optional)</label>
                   <input
                     type="text"
-                    value={getNestedValue('global.backgroundGradient') || ''}
+                    value={currentGlobalGradient}
                     onChange={(e) => updateTheme('global.backgroundGradient', e.target.value || null)}
-                    placeholder="linear-gradient(180deg, #090a0f 0%, #12151e 100%)"
+                    placeholder="linear-gradient(180deg, #9be2ff 0%, #ddf6ff 48%, #d7fae6 100%)"
                     className="editor-text-input full-width"
                     style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper-light)', border: '2px solid var(--fn-editor-line)' }}
                   />
+                </div>
+              </div>
+
+              <hr style={{ border: 'none', borderTop: '1.5px solid var(--fn-editor-line)', margin: 0 }} />
+
+              {/* Canvas Atmosphere / Ambient Effect */}
+              <div data-theme-field="global.ambientEffect">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                  <Sparkles size={14} color="var(--fn-editor-coral)" />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                    Canvas Atmosphere
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.76rem', color: 'var(--fn-editor-muted)', marginBottom: '12px', lineHeight: '1.4' }}>
+                  Layer pure-CSS atmospheric effects behind your cards without needing an uploaded wallpaper.
+                </p>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
+                  {AMBIENT_EFFECT_OPTIONS.map((opt) => {
+                    const active = currentAmbient === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => updateTheme('global.ambientEffect', opt.id)}
+                        style={{
+                          textAlign: 'left',
+                          padding: '8px 10px',
+                          borderRadius: '10px',
+                          cursor: 'pointer',
+                          color: 'var(--fn-editor-ink)',
+                          border: active ? '2px solid var(--fn-editor-coral)' : '1.5px solid var(--fn-editor-line)',
+                          background: active ? 'color-mix(in srgb, var(--fn-editor-coral) 14%, var(--fn-editor-paper-light))' : 'var(--fn-editor-paper-light)',
+                        }}
+                      >
+                        <span style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700 }}>{opt.label}</span>
+                        <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--fn-editor-muted)' }}>{opt.hint}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -2138,6 +2553,16 @@ export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initia
                         style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper)', border: '2px solid var(--fn-editor-line)' }}
                       />
                     </div>
+
+                    <SimpleSelectInput
+                      label="Tab Atmosphere Override"
+                      value={getNestedValue(`${tabPrefix}.ambientEffect`) || 'inherit'}
+                      onChange={(v) => updateTheme(`${tabPrefix}.ambientEffect`, v)}
+                      options={[
+                        { label: 'Follow Global Atmosphere', value: 'inherit' },
+                        ...AMBIENT_EFFECT_OPTIONS.map((o) => ({ label: o.label, value: o.id })),
+                      ]}
+                    />
                   </div>
                 )}
               </div>

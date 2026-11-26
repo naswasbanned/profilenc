@@ -203,6 +203,16 @@
     height: 6px;
   }
 
+  .fn-poster-egg {
+    right: -12px;
+    bottom: -12px;
+  }
+
+  .fn-poster-egg-seal {
+    width: 44px;
+    height: 44px;
+  }
+
   .fn-poster-foot {
     padding-top: 14px;
     font-size: 0.55rem;

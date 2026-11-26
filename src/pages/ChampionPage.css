@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Champion Memories Page (/champion)
+
+   Houses the archived first-place celebration and keepsakes moved off the
+   main landing page. Reuses Field Notes tokens and WinnerEvent components.
+   ========================================================================== */
+
+.champion-page-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.champion-page-main {
+  flex: 1;
+}
+
+.champion-archive-bar {
+  position: relative;
+  z-index: 2;
+  padding: 28px 0 12px;
+}
+
+.champion-archive-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.champion-archive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--fn-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.champion-archive-pill svg {
+  color: var(--coral-dark);
+  flex-shrink: 0;
+}
+
+/* Butter CTA button on the archive bar stays legible in both themes */
+.fn-btn.champion-replay-btn {
+  background: var(--butter);
+  color: #211f24;
+  border-color: var(--ink);
+}
+
+.fn-btn.champion-replay-btn:hover {
+  background: color-mix(in srgb, var(--butter) 88%, #ffffff);
+}
+
+/* Standalone WinnerSection sits right below the archive bar without a double seam */
+.champion-page-root .wn-section {
+  border-top: none;
+  padding-top: 44px;
+}
+
+[data-theme="dark"] .champion-archive-pill,
+.landing-raw-root[data-theme="dark"] .champion-archive-pill {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .champion-archive-pill svg,
+.landing-raw-root[data-theme="dark"] .champion-archive-pill svg {
+  color: var(--butter);
+}
+
+@media (max-width: 768px) {
+  .champion-archive-bar {
+    padding: 18px 0 6px;
+  }
+
+  .champion-archive-inner {
+    justify-content: center;
+  }
+
+  .champion-page-root .wn-section {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .champion-archive-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .champion-archive-pill {
+    justify-content: center;
+  }
+
+  .champion-archive-inner .fn-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -162,3 +162,104 @@
   text-transform: uppercase;
 }
 
+.fn-poster-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Tucked gold foil champion seal easter egg on the hero poster */
+.fn-poster-egg {
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #211f24;
+  transform: rotate(-14deg);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fn-poster-egg-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #211f24;
+  background: radial-gradient(circle at 32% 28%, #fff4c2 0%, var(--butter) 58%, #e2b43b 100%);
+  box-shadow: 3px 4px 0 #211f24, inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #211f24;
+  transition: box-shadow 200ms ease, background 200ms ease;
+}
+
+.fn-poster-egg-rank {
+  font-family: var(--fn-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fn-poster-egg-whisper {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 5px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--fn-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%) rotate(7deg);
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fn-poster-egg:hover,
+.fn-poster-egg:focus-visible {
+  transform: rotate(-4deg) scale(1.08);
+  outline: none;
+}
+
+.fn-poster-egg:hover .fn-poster-egg-seal,
+.fn-poster-egg:focus-visible .fn-poster-egg-seal {
+  box-shadow: 5px 6px 0 #211f24, inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.fn-poster-egg:focus-visible .fn-poster-egg-seal {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.fn-poster-egg:hover .fn-poster-egg-whisper,
+.fn-poster-egg:focus-visible .fn-poster-egg-whisper {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(-3deg);
+}
+
+.fn-poster-egg:active {
+  transform: rotate(-4deg) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-poster-egg,
+  .fn-poster-egg-seal,
+  .fn-poster-egg-whisper {
+    transition: none;
+  }
+}
+

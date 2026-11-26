@@ -41,7 +41,7 @@
   border-radius: var(--radius-sm);
   background: var(--color-accent-dim);
   color: var(--color-accent-primary);
-  border: 1px solid rgba(0, 240, 170, 0.2);
+  border: 1px solid color-mix(in srgb, var(--color-accent-primary, #00f0aa) 28%, transparent);
   transition: all var(--transition-normal);
 }
 
@@ -87,6 +87,8 @@
 .journal-card,
 .journal-entry-card,
 .video-card,
+.video-gallery-card,
+.featured-video-frame,
 .gear-item,
 .spec-card,
 .gallery-card,
@@ -124,17 +126,37 @@
   box-shadow: var(--card-shadow-hover, var(--card-shadow, var(--shadow-md)));
 }
 
-/* --- Pill / Tag / Badge Styles --- */
+/* --- Pill / Tag / Badge Styles (Unified Across All Blocks) --- */
 [data-pill-style="editorial-bordered"] .skill-pill,
 [data-pill-style="editorial-bordered"] .card-tag,
 [data-pill-style="editorial-bordered"] .card-badge,
 [data-pill-style="editorial-bordered"] .timeline-tag,
 [data-pill-style="editorial-bordered"] .event-tag,
+[data-pill-style="editorial-bordered"] .event-type-badge,
+[data-pill-style="editorial-bordered"] .event-status-badge,
+[data-pill-style="editorial-bordered"] .event-topic-pill,
 [data-pill-style="editorial-bordered"] .service-status-pill,
 [data-pill-style="editorial-bordered"] .service-featured-pill,
-[data-pill-style="editorial-bordered"] .service-delivery-pill {
-  border: var(--card-border-width, 1.5px) solid var(--card-border, #252320);
-  box-shadow: 1.5px 2px 0 var(--card-border, #252320);
+[data-pill-style="editorial-bordered"] .service-delivery-pill,
+[data-pill-style="editorial-bordered"] .hero-status-badge,
+[data-pill-style="editorial-bordered"] .video-tag-pill,
+[data-pill-style="editorial-bordered"] .video-duration-pill,
+[data-pill-style="editorial-bordered"] .featured-video-badge,
+[data-pill-style="editorial-bordered"] .featured-video-info-badge,
+[data-pill-style="editorial-bordered"] .featured-video-platform-tag,
+[data-pill-style="editorial-bordered"] .journal-count-badge,
+[data-pill-style="editorial-bordered"] .journal-mood-badge,
+[data-pill-style="editorial-bordered"] .journal-pin-badge,
+[data-pill-style="editorial-bordered"] .gallery-overlay-badge,
+[data-pill-style="editorial-bordered"] .deck-badge,
+[data-pill-style="editorial-bordered"] .review-status,
+[data-pill-style="editorial-bordered"] .milestone-category-pill,
+[data-pill-style="editorial-bordered"] .music-provider-badge,
+[data-pill-style="editorial-bordered"] .now-day-pill,
+[data-pill-style="editorial-bordered"] .flip-cards-counter,
+[data-pill-style="editorial-bordered"] .flip-card-badge {
+  border: var(--card-border-width, 1.5px) solid var(--tactile-border-color, var(--card-border, #252320));
+  box-shadow: 1.5px 2px 0 var(--tactile-shadow-color, var(--card-border, #252320));
   border-radius: var(--radius-xs, 6px);
   background: var(--card-bg, #fffaf0);
   color: var(--card-text-color, #252320);
@@ -152,8 +174,8 @@
 [data-pill-style="editorial-bordered"] .card-tag:hover,
 [data-pill-style="editorial-bordered"] .timeline-tag:hover {
   transform: translate(-1.5px, -2px);
-  box-shadow: 3px 3.5px 0 var(--card-border, #252320);
-  border-color: var(--card-border, #252320);
+  box-shadow: 3px 3.5px 0 var(--tactile-shadow-color, var(--card-border, #252320));
+  border-color: var(--tactile-border-color, var(--card-border, #252320));
   background: color-mix(in srgb, var(--pill-color, var(--color-accent-primary, #e96d52)) 14%, var(--card-bg, #fffaf0));
 }
 
@@ -165,11 +187,58 @@
 [data-pill-style="flat-minimal"] .card-tag,
 [data-pill-style="flat-minimal"] .card-badge,
 [data-pill-style="flat-minimal"] .timeline-tag,
-[data-pill-style="flat-minimal"] .event-tag {
+[data-pill-style="flat-minimal"] .event-tag,
+[data-pill-style="flat-minimal"] .event-type-badge,
+[data-pill-style="flat-minimal"] .event-status-badge,
+[data-pill-style="flat-minimal"] .event-topic-pill,
+[data-pill-style="flat-minimal"] .service-status-pill,
+[data-pill-style="flat-minimal"] .service-featured-pill,
+[data-pill-style="flat-minimal"] .service-delivery-pill,
+[data-pill-style="flat-minimal"] .hero-status-badge,
+[data-pill-style="flat-minimal"] .video-tag-pill,
+[data-pill-style="flat-minimal"] .video-duration-pill,
+[data-pill-style="flat-minimal"] .featured-video-badge,
+[data-pill-style="flat-minimal"] .featured-video-info-badge,
+[data-pill-style="flat-minimal"] .featured-video-platform-tag,
+[data-pill-style="flat-minimal"] .journal-count-badge,
+[data-pill-style="flat-minimal"] .journal-mood-badge,
+[data-pill-style="flat-minimal"] .journal-pin-badge,
+[data-pill-style="flat-minimal"] .gallery-overlay-badge,
+[data-pill-style="flat-minimal"] .deck-badge,
+[data-pill-style="flat-minimal"] .review-status,
+[data-pill-style="flat-minimal"] .milestone-category-pill,
+[data-pill-style="flat-minimal"] .music-provider-badge,
+[data-pill-style="flat-minimal"] .now-day-pill,
+[data-pill-style="flat-minimal"] .flip-cards-counter,
+[data-pill-style="flat-minimal"] .flip-card-badge {
   border: none;
   box-shadow: none;
   border-radius: var(--radius-xs, 4px);
-  background: color-mix(in srgb, var(--card-text-color, #334155) 8%, transparent);
+  background: color-mix(in srgb, var(--card-text-color, #334155) 10%, var(--card-bg, transparent));
   color: var(--card-text-color, #334155);
+}
+
+[data-pill-style="rounded-glow"] .hero-status-badge,
+[data-pill-style="rounded-glow"] .video-tag-pill,
+[data-pill-style="rounded-glow"] .video-duration-pill,
+[data-pill-style="rounded-glow"] .featured-video-badge,
+[data-pill-style="rounded-glow"] .featured-video-info-badge,
+[data-pill-style="rounded-glow"] .featured-video-platform-tag,
+[data-pill-style="rounded-glow"] .journal-count-badge,
+[data-pill-style="rounded-glow"] .journal-mood-badge,
+[data-pill-style="rounded-glow"] .journal-pin-badge,
+[data-pill-style="rounded-glow"] .gallery-overlay-badge,
+[data-pill-style="rounded-glow"] .deck-badge,
+[data-pill-style="rounded-glow"] .review-status,
+[data-pill-style="rounded-glow"] .milestone-category-pill,
+[data-pill-style="rounded-glow"] .music-provider-badge,
+[data-pill-style="rounded-glow"] .now-day-pill,
+[data-pill-style="rounded-glow"] .flip-cards-counter,
+[data-pill-style="rounded-glow"] .flip-card-badge {
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-accent-primary, #00f0aa) 16%, var(--bg-color, rgba(9, 10, 15, 0.85)));
+  border: 1px solid color-mix(in srgb, var(--color-accent-primary, #00f0aa) 38%, transparent);
+  color: var(--color-accent-primary, #00f0aa);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent-primary, #00f0aa) 20%, transparent);
 }
 

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import { apiJson } from '../lib/api';
+import { isLightColor } from '../lib/color';
 import { resolveNav } from '../lib/navStyle';
 
 const ThemeContext = createContext(null);
@@ -42,6 +43,9 @@ const DEFAULT_THEME = {
     backgroundOverlayOpacity: 0.75,
     backgroundOverlayColor: null,
     backgroundBlur: 0,
+    ambientEffect: 'none',
+    cardSurface: 'default',
+    headingEffect: 'none',
     cardBoxShadow: 'none',
     cardShadow: 'none',
     cardBorderWidth: 1,
@@ -96,6 +100,9 @@ export const FIELD_NOTES_THEME = {
     backgroundOverlayOpacity: 0.75,
     backgroundOverlayColor: null,
     backgroundBlur: 0,
+    ambientEffect: 'none',
+    cardSurface: 'default',
+    headingEffect: 'none',
     cardBoxShadow: '4px 5px 0 rgba(37, 35, 32, 0.22)',
     cardShadow: '4px 5px 0 rgba(37, 35, 32, 0.22)',
     cardShadowHover: '6px 7px 0 rgba(37, 35, 32, 0.32)',
@@ -151,7 +158,10 @@ function themeToCSSVars(theme) {
   const pillStyle = g.pillStyle || 'rounded-glow';
   const iconStyle = g.iconStyle || 'glass-accent';
 
-  const isLightOrPaper = bg === '#f5efdf' || bg === '#fffaf0' || bg === '#fafafa' || bg === '#ffffff' || bg === '#f8fafc' || g.designStyle === 'field-notes' || g.designStyle === 'clean-light' || g.designStyle === 'neo-brutalist';
+  const parsedLight = isLightColor(bg);
+  const isLightOrPaper = parsedLight !== null
+    ? parsedLight
+    : (g.designStyle === 'field-notes' || g.designStyle === 'clean-light' || g.designStyle === 'neo-brutalist' || g.designStyle === 'frutiger-aero' || g.designStyle === 'y2k-chrome');
 
   // Compute dynamic card hover shadow based on current preset & cardShadow
   let cardShadowHover = g.cardShadowHover;
@@ -290,9 +300,7 @@ function themeToCSSVars(theme) {
   vars['--transition-normal'] = `${Math.round(220 / speed)}ms cubic-bezier(0.16, 1, 0.3, 1)`;
   vars['--transition-slow'] = `${Math.round(350 / speed)}ms cubic-bezier(0.16, 1, 0.3, 1)`;
 
-  if (g.backgroundGradient) {
-    vars['--bg-gradient'] = g.backgroundGradient;
-  }
+  vars['--bg-gradient'] = g.backgroundGradient || 'none';
 
   // Custom Background Image & Glass Effect
   if (g.backgroundImage) {

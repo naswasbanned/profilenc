@@ -99,7 +99,7 @@ const THEME_SECTION_ENTRIES = [
   {
     id: 'theme-sec-preset',
     label: 'Design Presets',
-    keywords: ['preset', 'template', 'style', 'design', 'field notes', 'obsidian', 'midnight', 'brutalist', 'aurora'],
+    keywords: ['preset', 'template', 'style', 'design', 'field notes', 'obsidian', 'midnight', 'brutalist', 'aurora', 'frutiger', 'aero', 'skyline', 'glossy', 'y2k', 'chrome', 'metallic'],
     category: 'Theme',
     icon: 'Sparkles',
     action: { type: 'open-theme', section: 'style' },
@@ -172,8 +172,10 @@ const THEME_FIELD_ENTRIES = [
   { id: 'tf-serif-font', label: 'Serif / Journal Font', keywords: ['serif', 'journal', 'editorial', 'book', 'literary'], category: 'Typography', icon: 'Type', action: { type: 'open-theme', section: 'typography', field: 'global.serifFont' } },
   { id: 'tf-font-size', label: 'Base Font Size', keywords: ['font', 'size', 'base', 'scale', 'text', 'bigger', 'smaller'], category: 'Typography', icon: 'Type', action: { type: 'open-theme', section: 'typography', field: 'global.baseFontSize' } },
   { id: 'tf-heading-weight', label: 'Heading Font Weight', keywords: ['weight', 'bold', 'heading', 'thick', 'thin'], category: 'Typography', icon: 'Type', action: { type: 'open-theme', section: 'typography', field: 'global.headingFontWeight' } },
+  { id: 'tf-heading-effect', label: 'Heading Text Effect', keywords: ['heading', 'effect', 'emboss', 'gradient', 'neon', 'glow', 'shadow', 'aero'], category: 'Typography', icon: 'Type', action: { type: 'open-theme', section: 'typography', field: 'global.headingEffect' } },
 
   // Layout section
+  { id: 'tf-card-surface', label: 'Card Surface Material', keywords: ['card', 'surface', 'material', 'gloss', 'aero', 'bevel', 'metallic', 'chrome', 'paper', 'glass'], category: 'Layout', icon: 'Sliders', action: { type: 'open-theme', section: 'layout', field: 'global.cardSurface' } },
   { id: 'tf-border-radius', label: 'Border Radius', keywords: ['radius', 'rounded', 'corner', 'sharp', 'square'], category: 'Layout', icon: 'Sliders', action: { type: 'open-theme', section: 'layout', field: 'global.borderRadius' } },
   { id: 'tf-glass-blur', label: 'Glass Blur', keywords: ['glass', 'blur', 'frost', 'frosted', 'transparent'], category: 'Layout', icon: 'Sliders', action: { type: 'open-theme', section: 'layout', field: 'global.glassBlur' } },
   { id: 'tf-animation-speed', label: 'Animation Speed', keywords: ['animation', 'speed', 'transition', 'motion', 'fast', 'slow'], category: 'Layout', icon: 'Sliders', action: { type: 'open-theme', section: 'layout', field: 'global.animationSpeed' } },
@@ -198,7 +200,8 @@ const THEME_FIELD_ENTRIES = [
   { id: 'tf-nav-bar', label: 'Navigation Bar Style', keywords: ['tab', 'nav', 'bar', 'glass', 'solid', 'transparent', 'blur'], category: 'Navigation', icon: 'Compass', action: { type: 'open-theme', section: 'navigation', field: 'global.nav.bar' } },
 
   // Backgrounds section
-  { id: 'tf-bg-gradient', label: 'Background Gradient', keywords: ['gradient', 'background', 'blend', 'fade', 'linear', 'radial'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundGradient' } },
+  { id: 'tf-bg-gradient', label: 'Background Gradient', keywords: ['gradient', 'background', 'blend', 'fade', 'linear', 'radial', 'swatches'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundGradient' } },
+  { id: 'tf-ambient-effect', label: 'Canvas Atmosphere / Effect', keywords: ['atmosphere', 'ambient', 'bubbles', 'aero', 'bokeh', 'aurora', 'grid', 'stars', 'grain', 'dots', 'frutiger', 'y2k', 'sparkles', 'chrome'], category: 'Backgrounds', icon: 'Sparkles', action: { type: 'open-theme', section: 'backgrounds', field: 'global.ambientEffect' } },
   { id: 'tf-bg-image', label: 'Background Image', keywords: ['background', 'image', 'wallpaper', 'photo', 'picture', 'upload'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundImage' } },
   { id: 'tf-bg-overlay', label: 'Background Overlay Opacity', keywords: ['overlay', 'opacity', 'dim', 'darken', 'lighten', 'transparency'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundOverlayOpacity' } },
   { id: 'tf-tab-bg-image', label: 'Per-Tab Background Images', keywords: ['tab', 'per-tab', 'background', 'image', 'wallpaper', 'different', 'backdrop', 'per tab'], category: 'Backgrounds', icon: 'Layers', action: { type: 'open-theme', section: 'backgrounds', field: 'tabs.backgrounds' } },

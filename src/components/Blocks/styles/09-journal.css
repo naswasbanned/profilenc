@@ -157,23 +157,24 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(8, 10, 16, 0.85);
+  border-radius: var(--btn-radius, 9999px);
+  background: color-mix(in srgb, var(--card-bg, rgba(8, 10, 16, 0.88)) 90%, transparent);
   backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  color: #f1f5f9;
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--card-border-width, 1.5px) solid var(--card-border, rgba(255, 255, 255, 0.25));
+  color: var(--card-heading-color, #f1f5f9);
   font-size: 0.74rem;
   font-weight: 700;
   font-family: var(--font-mono);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: var(--card-shadow, 0 4px 12px rgba(0, 0, 0, 0.3));
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
   pointer-events: none;
 }
 
 .journal-entry-card:hover .journal-attachment-btn {
-  background: var(--color-accent-primary, #e96d52);
-  border-color: var(--color-accent-primary, #e96d52);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--color-accent-primary, #e96d52));
+  border-color: var(--btn-primary-bg, var(--color-accent-primary, #e96d52));
+  color: var(--btn-primary-text, #ffffff);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--color-accent-primary, #e96d52) 40%, transparent);
   transform: translateY(-1.5px);
 }

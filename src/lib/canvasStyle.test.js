@@ -3,6 +3,7 @@ import {
   collectTabBackgroundImages,
   getCanvasBackground,
   getCanvasCardSurfaceVars,
+  getCanvasStyleAttributes,
 } from './canvasStyle';
 
 describe('getCanvasBackground', () => {
@@ -107,5 +108,49 @@ describe('collectTabBackgroundImages', () => {
       },
     });
     expect(urls).toEqual(['/uploads/global.webp', '/uploads/tab-a.webp']);
+  });
+});
+
+describe('getCanvasStyleAttributes & ambientEffect resolution', () => {
+  it('defaults new surface and heading attributes to neutral values for existing presets', () => {
+    const attrs = getCanvasStyleAttributes({ global: { designStyle: 'field-notes' } });
+    expect(attrs['data-card-surface']).toBe('default');
+    expect(attrs['data-heading-effect']).toBe('none');
+  });
+
+  it('forwards explicit cardSurface and headingEffect for Frutiger Aero or custom themes', () => {
+    const attrs = getCanvasStyleAttributes({
+      global: {
+        designStyle: 'frutiger-aero',
+        cardSurface: 'aero-gloss',
+        headingEffect: 'aero-emboss',
+        pillStyle: 'aqua-gloss',
+        buttonStyle: 'aero-gel',
+        iconStyle: 'aqua-orb',
+      },
+    });
+    expect(attrs).toEqual({
+      'data-design-style': 'frutiger-aero',
+      'data-pill-style': 'aqua-gloss',
+      'data-button-style': 'aero-gel',
+      'data-icon-style': 'aqua-orb',
+      'data-card-surface': 'aero-gloss',
+      'data-heading-effect': 'aero-emboss',
+    });
+  });
+
+  it('resolves ambientEffect globally and supports per-tab override or opt-out', () => {
+    const t = {
+      global: { ambientEffect: 'aero-bubbles' },
+      tabs: {
+        t1: { ambientEffect: 'inherit' },
+        t2: { ambientEffect: 'starfield' },
+        t3: { ambientEffect: 'none' },
+      },
+    };
+    expect(getCanvasBackground(t, 't1').ambientEffect).toBe('aero-bubbles');
+    expect(getCanvasBackground(t, 't2').ambientEffect).toBe('starfield');
+    expect(getCanvasBackground(t, 't3').ambientEffect).toBe('none');
+    expect(getCanvasBackground({}, 't1').ambientEffect).toBe('none');
   });
 });

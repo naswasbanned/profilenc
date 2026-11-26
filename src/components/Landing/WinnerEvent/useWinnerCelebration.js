@@ -54,17 +54,17 @@ function whenPageSettles(callback) {
 }
 
 /**
- * Open state for the entry celebration.
+ * Open state for the entry celebration on the Champion memories page (/champion).
  *
- * Opens automatically once per browser session, so navigating back to "/"
- * within a visit does not replay it. It waits for the page to finish loading
- * and go idle, then `celebration.delayMs`: the popup and its confetti never
- * compete with the first paint.
+ * Opens automatically once per browser session when visiting /champion, so
+ * navigating back within a visit does not replay it unexpectedly. It waits
+ * for the page to finish loading and go idle, then `celebration.delayMs`: the
+ * popup and its confetti never compete with the first paint.
  *
  * `requested` turns true the first time the popup is asked to open and stays
  * true, so the caller can mount the (lazily loaded) popup only when needed
  * and keep it mounted for its exit animation.
- * `replay` reopens it on demand (the trophy emblem in the winner section).
+ * `replay` reopens it on demand (the trophy emblem or replay button).
  */
 export function useWinnerCelebration() {
   const [open, setOpen] = useState(false);

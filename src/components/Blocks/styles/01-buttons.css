@@ -91,6 +91,8 @@
 [data-button-style="editorial-tactile"] .card-action-btn,
 [data-button-style="editorial-tactile"] .journal-card-btn,
 [data-button-style="editorial-tactile"] .journal-read-btn,
+[data-button-style="editorial-tactile"] .journal-attachment-btn,
+[data-button-style="editorial-tactile"] .featured-video-btn.secondary,
 [data-button-style="editorial-tactile"] .review-link-btn,
 [data-button-style="editorial-tactile"] .article-modal-close-btn {
   background: var(--card-bg, #fffaf0) !important;
@@ -105,6 +107,8 @@
 [data-button-style="editorial-tactile"] .card-action-btn:hover,
 [data-button-style="editorial-tactile"] .journal-card-btn:hover,
 [data-button-style="editorial-tactile"] .journal-read-btn:hover,
+[data-button-style="editorial-tactile"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="editorial-tactile"] .featured-video-btn.secondary:hover,
 [data-button-style="editorial-tactile"] .review-link-btn:hover,
 [data-button-style="editorial-tactile"] .article-modal-close-btn:hover,
 [data-button-style="editorial-tactile"] .journal-entry-card:hover .journal-read-btn {
@@ -112,6 +116,43 @@
   box-shadow: 3.5px 3.5px 0 var(--tactile-shadow-color, #252320) !important;
   background: var(--color-accent-primary, var(--accent-color, #e96d52)) !important;
   color: #ffffff !important;
+}
+
+[data-button-style="editorial-tactile"] .featured-video-play-btn,
+[data-button-style="editorial-tactile"] .video-gallery-card-play-btn {
+  background: var(--card-bg, #fffaf0);
+  border: 2px solid var(--tactile-border-color, #252320);
+  box-shadow: 3px 3px 0 var(--tactile-shadow-color, #252320);
+}
+
+[data-button-style="editorial-tactile"] .featured-video-play-icon,
+[data-button-style="editorial-tactile"] .video-card-play-icon {
+  color: var(--heading-color, #252320);
+}
+
+[data-button-style="editorial-tactile"] .featured-video-play-glow {
+  display: none;
+}
+
+[data-button-style="editorial-tactile"] .journal-sort-btn,
+[data-button-style="editorial-tactile"] .video-gallery-filter-btn,
+[data-button-style="editorial-tactile"] .events-filter-pill,
+[data-button-style="editorial-tactile"] .milestones-filter-pill {
+  background: var(--card-bg, #fffaf0);
+  border: 1.5px solid var(--tactile-border-color, #252320);
+  box-shadow: 1.5px 2px 0 var(--tactile-shadow-color, #252320);
+  color: var(--card-text-color, #252320);
+  border-radius: 9999px;
+}
+
+[data-button-style="editorial-tactile"] .journal-sort-btn.active,
+[data-button-style="editorial-tactile"] .video-gallery-filter-btn.active,
+[data-button-style="editorial-tactile"] .events-filter-pill.active,
+[data-button-style="editorial-tactile"] .milestones-filter-pill.active {
+  background: var(--color-accent-primary, #e96d52);
+  color: #ffffff;
+  border-color: var(--tactile-border-color, #252320);
+  box-shadow: 2px 2.5px 0 var(--tactile-shadow-color, #252320);
 }
 
 /* 2. FLAT BORDER (Obsidian / Clean Studio Light / Minimal) — 1px border, no offset shadow, subtle lift & glow */
@@ -154,6 +195,8 @@
 [data-button-style="flat-border"] .card-action-btn,
 [data-button-style="flat-border"] .journal-card-btn,
 [data-button-style="flat-border"] .journal-read-btn,
+[data-button-style="flat-border"] .journal-attachment-btn,
+[data-button-style="flat-border"] .featured-video-btn.secondary,
 [data-button-style="flat-border"] .review-link-btn,
 [data-button-style="flat-border"] .article-modal-close-btn {
   background: color-mix(in srgb, var(--card-text-color, #ffffff) 6%, var(--card-bg, transparent)) !important;
@@ -167,6 +210,8 @@
 [data-button-style="flat-border"] .card-action-btn:hover,
 [data-button-style="flat-border"] .journal-card-btn:hover,
 [data-button-style="flat-border"] .journal-read-btn:hover,
+[data-button-style="flat-border"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="flat-border"] .featured-video-btn.secondary:hover,
 [data-button-style="flat-border"] .review-link-btn:hover,
 [data-button-style="flat-border"] .article-modal-close-btn:hover,
 [data-button-style="flat-border"] .journal-entry-card:hover .journal-read-btn {
@@ -225,9 +270,11 @@
 [data-button-style="rounded-glow"] .card-action-btn,
 [data-button-style="rounded-glow"] .journal-card-btn,
 [data-button-style="rounded-glow"] .journal-read-btn,
+[data-button-style="rounded-glow"] .journal-attachment-btn,
+[data-button-style="rounded-glow"] .featured-video-btn.secondary,
 [data-button-style="rounded-glow"] .review-link-btn,
 [data-button-style="rounded-glow"] .article-modal-close-btn {
-  background: color-mix(in srgb, var(--color-accent-primary, #00f0aa) 8%, var(--card-bg, transparent)) !important;
+  background: color-mix(in srgb, var(--color-accent-primary, #00f0aa) 10%, var(--card-bg, rgba(10, 7, 20, 0.8))) !important;
   color: var(--color-accent-primary, #00f0aa) !important;
   border: 1px solid color-mix(in srgb, var(--color-accent-primary, #00f0aa) 35%, transparent) !important;
   box-shadow: none !important;
@@ -238,12 +285,33 @@
 [data-button-style="rounded-glow"] .card-action-btn:hover,
 [data-button-style="rounded-glow"] .journal-card-btn:hover,
 [data-button-style="rounded-glow"] .journal-read-btn:hover,
+[data-button-style="rounded-glow"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="rounded-glow"] .featured-video-btn.secondary:hover,
 [data-button-style="rounded-glow"] .review-link-btn:hover,
 [data-button-style="rounded-glow"] .article-modal-close-btn:hover,
 [data-button-style="rounded-glow"] .journal-entry-card:hover .journal-read-btn {
   transform: translateY(-1.5px);
   background: color-mix(in srgb, var(--color-accent-primary, #00f0aa) 18%, var(--card-bg, transparent)) !important;
   box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent-primary, #00f0aa) 35%, transparent) !important;
+}
+
+[data-button-style="rounded-glow"] .journal-sort-btn,
+[data-button-style="rounded-glow"] .video-gallery-filter-btn,
+[data-button-style="rounded-glow"] .skills-filter-btn,
+[data-button-style="rounded-glow"] .events-filter-pill,
+[data-button-style="rounded-glow"] .milestones-filter-pill {
+  border-radius: 9999px;
+}
+
+[data-button-style="rounded-glow"] .journal-sort-btn.active,
+[data-button-style="rounded-glow"] .video-gallery-filter-btn.active,
+[data-button-style="rounded-glow"] .skills-filter-btn.active,
+[data-button-style="rounded-glow"] .events-filter-pill.active,
+[data-button-style="rounded-glow"] .milestones-filter-pill.active {
+  background: color-mix(in srgb, var(--color-accent-primary, #a78bfa) 22%, var(--card-bg, transparent));
+  border-color: var(--color-accent-primary, #a78bfa);
+  color: var(--color-accent-primary, #a78bfa);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color-accent-primary, #a78bfa) 38%, transparent);
 }
 
 /* 4. NEO-BRUTALIST BUTTONS */
@@ -255,6 +323,8 @@
 [data-button-style="neo-brutalist"] .journal-quick-add-btn,
 [data-button-style="neo-brutalist"] .journal-card-btn,
 [data-button-style="neo-brutalist"] .journal-read-btn,
+[data-button-style="neo-brutalist"] .journal-attachment-btn,
+[data-button-style="neo-brutalist"] .featured-video-btn,
 [data-button-style="neo-brutalist"] .review-link-btn,
 [data-button-style="neo-brutalist"] .article-modal-close-btn {
   border-radius: 0 !important;
@@ -265,7 +335,8 @@
 [data-button-style="neo-brutalist"] .hero-btn.primary,
 [data-button-style="neo-brutalist"] .service-cta-btn.primary,
 [data-button-style="neo-brutalist"] .event-btn-cta,
-[data-button-style="neo-brutalist"] .journal-quick-add-btn {
+[data-button-style="neo-brutalist"] .journal-quick-add-btn,
+[data-button-style="neo-brutalist"] .featured-video-btn.primary {
   background: var(--color-accent-primary, #ffdd00) !important;
   color: #000000 !important;
   border: 2.5px solid #000000 !important;
@@ -275,7 +346,8 @@
 [data-button-style="neo-brutalist"] .hero-btn.primary:hover,
 [data-button-style="neo-brutalist"] .service-cta-btn.primary:hover,
 [data-button-style="neo-brutalist"] .event-btn-cta:hover,
-[data-button-style="neo-brutalist"] .journal-quick-add-btn:hover {
+[data-button-style="neo-brutalist"] .journal-quick-add-btn:hover,
+[data-button-style="neo-brutalist"] .featured-video-btn.primary:hover {
   transform: translate(-2px, -2px);
   box-shadow: 5.5px 5.5px 0 #000000 !important;
 }
@@ -286,6 +358,8 @@
 [data-button-style="neo-brutalist"] .card-action-btn,
 [data-button-style="neo-brutalist"] .journal-card-btn,
 [data-button-style="neo-brutalist"] .journal-read-btn,
+[data-button-style="neo-brutalist"] .journal-attachment-btn,
+[data-button-style="neo-brutalist"] .featured-video-btn.secondary,
 [data-button-style="neo-brutalist"] .review-link-btn,
 [data-button-style="neo-brutalist"] .article-modal-close-btn {
   background: #ffffff !important;
@@ -300,6 +374,8 @@
 [data-button-style="neo-brutalist"] .card-action-btn:hover,
 [data-button-style="neo-brutalist"] .journal-card-btn:hover,
 [data-button-style="neo-brutalist"] .journal-read-btn:hover,
+[data-button-style="neo-brutalist"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="neo-brutalist"] .featured-video-btn.secondary:hover,
 [data-button-style="neo-brutalist"] .review-link-btn:hover,
 [data-button-style="neo-brutalist"] .article-modal-close-btn:hover,
 [data-button-style="neo-brutalist"] .journal-entry-card:hover .journal-read-btn {
@@ -307,6 +383,46 @@
   box-shadow: 4px 4px 0 #000000 !important;
   background: var(--color-accent-primary, #ffdd00) !important;
   color: #000000 !important;
+}
+
+[data-button-style="neo-brutalist"] .journal-sort-btn,
+[data-button-style="neo-brutalist"] .video-gallery-filter-btn,
+[data-button-style="neo-brutalist"] .skills-filter-btn,
+[data-button-style="neo-brutalist"] .events-filter-pill,
+[data-button-style="neo-brutalist"] .milestones-filter-pill {
+  border-radius: 0 !important;
+  border: 2px solid #000000 !important;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 2px 2px 0 #000000;
+  font-weight: 800;
+}
+
+[data-button-style="neo-brutalist"] .journal-sort-btn.active,
+[data-button-style="neo-brutalist"] .video-gallery-filter-btn.active,
+[data-button-style="neo-brutalist"] .skills-filter-btn.active,
+[data-button-style="neo-brutalist"] .events-filter-pill.active,
+[data-button-style="neo-brutalist"] .milestones-filter-pill.active {
+  background: var(--color-accent-primary, #ffdd00);
+  color: #000000;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+[data-button-style="neo-brutalist"] .featured-video-play-btn,
+[data-button-style="neo-brutalist"] .video-gallery-card-play-btn {
+  background: var(--color-accent-primary, #ffdd00);
+  border: 2.5px solid #000000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+[data-button-style="neo-brutalist"] .featured-video-play-icon,
+[data-button-style="neo-brutalist"] .video-card-play-icon {
+  color: #000000;
+}
+
+[data-button-style="neo-brutalist"] .featured-video-play-glow {
+  display: none;
 }
 
 /* --- Inline Block Edit Bar (when in Editor Mode) --- */

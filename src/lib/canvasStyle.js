@@ -22,11 +22,16 @@ export function getCanvasStyleAttributes(theme) {
   const iconStyle = theme?.global?.iconStyle
     || (design === 'field-notes' ? 'bordered-box' : 'glass-accent');
 
+  const cardSurface = theme?.global?.cardSurface || 'default';
+  const headingEffect = theme?.global?.headingEffect || 'none';
+
   return {
     'data-design-style': design,
     'data-pill-style': pillStyle,
     'data-button-style': buttonStyle,
     'data-icon-style': iconStyle,
+    'data-card-surface': cardSurface,
+    'data-heading-effect': headingEffect,
   };
 }
 
@@ -69,6 +74,10 @@ export function getCanvasBackground(theme, tabId) {
     tabNavBackground: tabTheme?.tabNavBackground || null,
     backgroundImageMode: mode,
     backgroundImage,
+    ambientEffect:
+      tabTheme?.ambientEffect && tabTheme.ambientEffect !== 'inherit'
+        ? tabTheme.ambientEffect
+        : (globalTheme.ambientEffect || 'none'),
     backgroundPosition:
       (mode === 'custom' ? tabTheme?.backgroundPosition : null)
       || tabTheme?.backgroundPosition

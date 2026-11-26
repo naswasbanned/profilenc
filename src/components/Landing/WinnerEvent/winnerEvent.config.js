@@ -1,10 +1,10 @@
 /**
- * Winner event — content for the first place celebration on the landing page.
+ * Winner event — content for the archived first place memories page (/champion).
  *
- * Everything the entry popup and the winner section display lives here, so
- * editing the event never means touching the components.
+ * Everything the celebration popup and the memories page display lives here,
+ * so editing the event never means touching the components.
  *
- *   enabled   false removes both the popup and the section from the page.
+ *   enabled   false hides the landing easter egg and disables the celebration.
  *   id        Part of the "already celebrated" storage key. The popup shows
  *             once per browser session; change the id to show it again to
  *             visitors who have already seen it.

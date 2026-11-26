@@ -20,6 +20,8 @@
 [data-design-style="aurora-soft"] .event-card,
 [data-design-style="aurora-soft"] .gallery-card,
 [data-design-style="aurora-soft"] .video-card,
+[data-design-style="aurora-soft"] .video-gallery-card,
+[data-design-style="aurora-soft"] .featured-video-frame,
 [data-design-style="aurora-soft"] .timeline-card,
 [data-design-style="aurora-soft"] .music-player-block,
 [data-design-style="aurora-soft"] .github-heatmap-block,
@@ -41,9 +43,17 @@
 [data-design-style="aurora-soft"] .journal-entry-card:hover,
 [data-design-style="aurora-soft"] .event-card:hover,
 [data-design-style="aurora-soft"] .gallery-card:hover,
-[data-design-style="aurora-soft"] .video-card:hover {
+[data-design-style="aurora-soft"] .video-card:hover,
+[data-design-style="aurora-soft"] .video-gallery-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--card-shadow-hover, 0 20px 44px rgba(47, 43, 58, 0.18));
+}
+
+[data-design-style="aurora-soft"] .hero-block .hero-avatar-img-wrap,
+[data-design-style="aurora-soft"] .hero-block .hero-avatar-wrap .optimized-image-wrapper,
+[data-design-style="aurora-soft"] .hero-block .hero-avatar-fallback {
+  border: none;
+  box-shadow: var(--card-shadow, 0 14px 30px rgba(47, 43, 58, 0.16));
 }
 
 /* Media corners follow the card, with no border seam between them */
@@ -88,14 +98,34 @@
 [data-pill-style="soft-cloud"] .card-badge,
 [data-pill-style="soft-cloud"] .timeline-tag,
 [data-pill-style="soft-cloud"] .event-tag,
+[data-pill-style="soft-cloud"] .event-type-badge,
+[data-pill-style="soft-cloud"] .event-status-badge,
+[data-pill-style="soft-cloud"] .event-topic-pill,
 [data-pill-style="soft-cloud"] .service-status-pill,
 [data-pill-style="soft-cloud"] .service-featured-pill,
-[data-pill-style="soft-cloud"] .service-delivery-pill {
+[data-pill-style="soft-cloud"] .service-delivery-pill,
+[data-pill-style="soft-cloud"] .hero-status-badge,
+[data-pill-style="soft-cloud"] .video-tag-pill,
+[data-pill-style="soft-cloud"] .video-duration-pill,
+[data-pill-style="soft-cloud"] .featured-video-badge,
+[data-pill-style="soft-cloud"] .featured-video-info-badge,
+[data-pill-style="soft-cloud"] .featured-video-platform-tag,
+[data-pill-style="soft-cloud"] .journal-count-badge,
+[data-pill-style="soft-cloud"] .journal-mood-badge,
+[data-pill-style="soft-cloud"] .journal-pin-badge,
+[data-pill-style="soft-cloud"] .gallery-overlay-badge,
+[data-pill-style="soft-cloud"] .deck-badge,
+[data-pill-style="soft-cloud"] .review-status,
+[data-pill-style="soft-cloud"] .milestone-category-pill,
+[data-pill-style="soft-cloud"] .music-provider-badge,
+[data-pill-style="soft-cloud"] .now-day-pill,
+[data-pill-style="soft-cloud"] .flip-cards-counter,
+[data-pill-style="soft-cloud"] .flip-card-badge {
   border: none;
   border-radius: 999px;
-  box-shadow: none;
-  background: color-mix(in srgb, var(--pill-color, var(--accent-color, #f472b6)) 14%, transparent);
-  color: var(--card-text-color, #2f2b3a);
+  box-shadow: 0 4px 12px rgba(47, 43, 58, 0.08);
+  background: color-mix(in srgb, var(--pill-color, var(--accent-color, #f472b6)) 16%, var(--card-bg, #ffffff));
+  color: var(--card-heading-color, var(--card-text-color, #2f2b3a));
   font-weight: 600;
   transition: background var(--transition-fast), transform var(--transition-fast);
 }
@@ -119,6 +149,13 @@
 [data-button-style="soft-raised"] .journal-quick-add-btn,
 [data-button-style="soft-raised"] .journal-card-btn,
 [data-button-style="soft-raised"] .journal-read-btn,
+[data-button-style="soft-raised"] .journal-attachment-btn,
+[data-button-style="soft-raised"] .journal-sort-btn,
+[data-button-style="soft-raised"] .video-gallery-filter-btn,
+[data-button-style="soft-raised"] .skills-filter-btn,
+[data-button-style="soft-raised"] .events-filter-pill,
+[data-button-style="soft-raised"] .milestones-filter-pill,
+[data-button-style="soft-raised"] .featured-video-btn,
 [data-button-style="soft-raised"] .review-link-btn {
   border: none !important;
   border-radius: 999px;
@@ -126,6 +163,65 @@
   font-weight: 600 !important;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast),
     background-color var(--transition-fast);
+}
+
+[data-button-style="soft-raised"] .journal-sort-btn,
+[data-button-style="soft-raised"] .video-gallery-filter-btn,
+[data-button-style="soft-raised"] .skills-filter-btn,
+[data-button-style="soft-raised"] .events-filter-pill,
+[data-button-style="soft-raised"] .milestones-filter-pill,
+[data-button-style="soft-raised"] .journal-attachment-btn {
+  background: var(--card-bg, #ffffff);
+  color: var(--heading-color, #221f2d);
+}
+
+[data-button-style="soft-raised"] .journal-sort-btn.active,
+[data-button-style="soft-raised"] .video-gallery-filter-btn.active,
+[data-button-style="soft-raised"] .skills-filter-btn.active,
+[data-button-style="soft-raised"] .events-filter-pill.active,
+[data-button-style="soft-raised"] .milestones-filter-pill.active,
+[data-button-style="soft-raised"] .journal-entry-card:hover .journal-attachment-btn {
+  background: var(--accent-color, #f472b6);
+  color: #ffffff;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--accent-color, #f472b6) 38%, transparent) !important;
+}
+
+[data-button-style="soft-raised"] .featured-video-play-btn,
+[data-button-style="soft-raised"] .video-gallery-card-play-btn,
+[data-button-style="soft-raised"] .music-play-btn {
+  background: var(--btn-primary-bg, var(--accent-color, #f472b6));
+  color: var(--btn-primary-text, #ffffff);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-color, #f472b6) 34%, rgba(47, 43, 58, 0.18));
+}
+
+[data-button-style="soft-raised"] .music-control-btn:not(.music-play-btn) {
+  background: var(--card-bg, #ffffff);
+  color: var(--heading-color, #221f2d);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(47, 43, 58, 0.12);
+}
+
+[data-button-style="soft-raised"] .music-control-btn:not(.music-play-btn):hover:not(:disabled) {
+  transform: translateY(-2px);
+  color: var(--accent-color, #f472b6);
+  box-shadow: 0 10px 22px rgba(47, 43, 58, 0.18);
+}
+
+[data-button-style="soft-raised"] .featured-video-play-btn,
+[data-button-style="soft-raised"] .video-gallery-card-play-btn {
+  background: var(--card-bg, #ffffff);
+}
+
+[data-button-style="soft-raised"] .featured-video-play-icon,
+[data-button-style="soft-raised"] .video-card-play-icon {
+  color: var(--accent-color, #f472b6);
+}
+
+[data-button-style="soft-raised"] .featured-video-play-glow {
+  background: color-mix(in srgb, var(--accent-color, #f472b6) 28%, transparent);
 }
 
 [data-button-style="soft-raised"] .hero-btn.primary {

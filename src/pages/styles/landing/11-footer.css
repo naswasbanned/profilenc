@@ -91,6 +91,41 @@
   text-transform: uppercase;
 }
 
+.fn-footer-legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.fn-footer-egg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--fn-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.fn-footer-egg:hover,
+.fn-footer-egg:focus-visible {
+  opacity: 1;
+  color: #211f24;
+  background: var(--butter);
+  border-style: solid;
+  border-color: var(--ink);
+  transform: translateY(-1px);
+  outline: none;
+}
+
 .fn-footer-nav {
   display: flex;
   flex-direction: column;

@@ -19,6 +19,8 @@
 [data-design-style="press-mono"] .event-card,
 [data-design-style="press-mono"] .gallery-card,
 [data-design-style="press-mono"] .video-card,
+[data-design-style="press-mono"] .video-gallery-card,
+[data-design-style="press-mono"] .featured-video-frame,
 [data-design-style="press-mono"] .timeline-card,
 [data-design-style="press-mono"] .music-player-block,
 [data-design-style="press-mono"] .github-heatmap-block,
@@ -43,10 +45,18 @@
 [data-design-style="press-mono"] .journal-entry-card:hover,
 [data-design-style="press-mono"] .event-card:hover,
 [data-design-style="press-mono"] .gallery-card:hover,
-[data-design-style="press-mono"] .video-card:hover {
+[data-design-style="press-mono"] .video-card:hover,
+[data-design-style="press-mono"] .video-gallery-card:hover {
   border-color: var(--accent-color, #2b4bff);
   box-shadow: none;
   transform: none;
+}
+
+[data-design-style="press-mono"] .hero-block .hero-avatar-img-wrap,
+[data-design-style="press-mono"] .hero-block .hero-avatar-wrap .optimized-image-wrapper,
+[data-design-style="press-mono"] .hero-block .hero-avatar-fallback {
+  border: 1px solid var(--heading-color, #17171a);
+  box-shadow: none;
 }
 
 [data-design-style="press-mono"] .card-media,
@@ -119,14 +129,34 @@
 [data-pill-style="rule-tag"] .card-badge,
 [data-pill-style="rule-tag"] .timeline-tag,
 [data-pill-style="rule-tag"] .event-tag,
+[data-pill-style="rule-tag"] .event-type-badge,
+[data-pill-style="rule-tag"] .event-status-badge,
+[data-pill-style="rule-tag"] .event-topic-pill,
 [data-pill-style="rule-tag"] .service-status-pill,
 [data-pill-style="rule-tag"] .service-featured-pill,
-[data-pill-style="rule-tag"] .service-delivery-pill {
-  border: 1px solid var(--card-border, #17171a);
+[data-pill-style="rule-tag"] .service-delivery-pill,
+[data-pill-style="rule-tag"] .hero-status-badge,
+[data-pill-style="rule-tag"] .video-tag-pill,
+[data-pill-style="rule-tag"] .video-duration-pill,
+[data-pill-style="rule-tag"] .featured-video-badge,
+[data-pill-style="rule-tag"] .featured-video-info-badge,
+[data-pill-style="rule-tag"] .featured-video-platform-tag,
+[data-pill-style="rule-tag"] .journal-count-badge,
+[data-pill-style="rule-tag"] .journal-mood-badge,
+[data-pill-style="rule-tag"] .journal-pin-badge,
+[data-pill-style="rule-tag"] .gallery-overlay-badge,
+[data-pill-style="rule-tag"] .deck-badge,
+[data-pill-style="rule-tag"] .review-status,
+[data-pill-style="rule-tag"] .milestone-category-pill,
+[data-pill-style="rule-tag"] .music-provider-badge,
+[data-pill-style="rule-tag"] .now-day-pill,
+[data-pill-style="rule-tag"] .flip-cards-counter,
+[data-pill-style="rule-tag"] .flip-card-badge {
+  border: 1px solid var(--heading-color, #17171a);
   border-radius: 0;
   box-shadow: none;
-  background: transparent;
-  color: var(--card-text-color, #17171a);
+  background: var(--bg-color, #f2f2f0);
+  color: var(--heading-color, #17171a);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
@@ -157,17 +187,72 @@
 [data-button-style="press-outline"] .journal-quick-add-btn,
 [data-button-style="press-outline"] .journal-card-btn,
 [data-button-style="press-outline"] .journal-read-btn,
+[data-button-style="press-outline"] .journal-attachment-btn,
+[data-button-style="press-outline"] .journal-sort-btn,
+[data-button-style="press-outline"] .video-gallery-filter-btn,
+[data-button-style="press-outline"] .skills-filter-btn,
+[data-button-style="press-outline"] .events-filter-pill,
+[data-button-style="press-outline"] .milestones-filter-pill,
+[data-button-style="press-outline"] .featured-video-btn,
 [data-button-style="press-outline"] .review-link-btn {
   border: 1px solid var(--heading-color, #17171a) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: transparent;
+  background: var(--bg-color, #f2f2f0);
   color: var(--heading-color, #17171a);
   font-family: var(--font-mono);
   font-weight: 500 !important;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+[data-button-style="press-outline"] .journal-sort-btn.active,
+[data-button-style="press-outline"] .video-gallery-filter-btn.active,
+[data-button-style="press-outline"] .skills-filter-btn.active,
+[data-button-style="press-outline"] .events-filter-pill.active,
+[data-button-style="press-outline"] .milestones-filter-pill.active,
+[data-button-style="press-outline"] .journal-entry-card:hover .journal-attachment-btn {
+  background: var(--heading-color, #17171a);
+  color: var(--bg-color, #f2f2f0);
+}
+
+[data-button-style="press-outline"] .featured-video-play-btn,
+[data-button-style="press-outline"] .video-gallery-card-play-btn,
+[data-button-style="press-outline"] .music-control-btn,
+[data-button-style="press-outline"] .music-play-btn {
+  border-radius: 0;
+  border: 1px solid var(--heading-color, #17171a);
+  background: var(--bg-color, #f2f2f0);
+  color: var(--heading-color, #17171a);
+  box-shadow: none;
+}
+
+[data-button-style="press-outline"] .music-play-btn {
+  background: var(--btn-primary-bg, #17171a);
+  color: var(--btn-primary-text, #f2f2f0);
+}
+
+[data-button-style="press-outline"] .music-control-btn:hover:not(:disabled) {
+  background: var(--heading-color, #17171a);
+  color: var(--bg-color, #f2f2f0);
+  transform: none;
+}
+
+[data-button-style="press-outline"] .music-play-btn:hover:not(:disabled) {
+  background: var(--accent-color, #2b4bff);
+  border-color: var(--accent-color, #2b4bff);
+  color: #ffffff;
+  transform: none;
+}
+
+[data-button-style="press-outline"] .featured-video-play-icon,
+[data-button-style="press-outline"] .video-card-play-icon {
+  color: var(--heading-color, #17171a);
+}
+
+[data-button-style="press-outline"] .featured-video-play-glow {
+  display: none;
 }
 
 [data-button-style="press-outline"] .hero-btn.primary {

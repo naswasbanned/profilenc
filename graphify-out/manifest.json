@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "server/src/routes/auth.js": {
-    "mtime": 1791699357.333112,
-    "seen": 1791816428.3556721,
-    "ast_hash": "af00408e11d25b8dfd39bde77a6b7894",
+    "mtime": 1795692386.5657406,
+    "seen": 1795692478.602824,
+    "ast_hash": "483871e326f427cfe26ba86e0222e99b",
     "semantic_hash": ""
   },
   "server/src/routes/images.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/App.jsx": {
-    "mtime": 1792487578.6835544,
-    "seen": 1792487676.1355367,
-    "ast_hash": "fc3d128d86f56ca9cbe8f32b568c1233",
+    "mtime": 1795692385.430734,
+    "seen": 1795692478.6028516,
+    "ast_hash": "099b6271153f379ff37b592fe4d26a00",
     "semantic_hash": ""
   },
   "src/components/Blocks/BlockRenderer.jsx": {
@@ -264,9 +264,9 @@
     "semantic_hash": "b00c21d33f29dc1d4e96bca648d52e38"
   },
   "src/components/Editor/panels/ThemePanel.jsx": {
-    "mtime": 1795678585.3562443,
-    "seen": 1795679021.0570872,
-    "ast_hash": "b2d4fdc2d07a8d26e3231db4bbaa0118",
+    "mtime": 1795691849.6616187,
+    "seen": 1795691891.4319334,
+    "ast_hash": "249282a717bd525979d477cd783a0852",
     "semantic_hash": ""
   },
   "src/components/OptimizedImage/OptimizedImage.jsx": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "src/contexts/ThemeContext.jsx": {
-    "mtime": 1795678494.499819,
-    "seen": 1795679021.057126,
-    "ast_hash": "fdaae848555c92f69bbf84291c3aad36",
+    "mtime": 1795691808.5263808,
+    "seen": 1795691891.4319963,
+    "ast_hash": "8584f1cd7690f3998e8300f52b16e165",
     "semantic_hash": ""
   },
   "src/hooks/useDoubleBackdropClose.js": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "src/pages/LandingPage.jsx": {
-    "mtime": 1792487582.817508,
-    "seen": 1792487676.1357167,
-    "ast_hash": "384c2ed85f1243995e68c55399cbc2ad",
+    "mtime": 1795692395.9027953,
+    "seen": 1795692478.6030664,
+    "ast_hash": "f9cb951f3f497a0c9f12c2c402facc4e",
     "semantic_hash": ""
   },
   "src/pages/LoginPage.jsx": {
@@ -684,9 +684,9 @@
     "semantic_hash": ""
   },
   "src/lib/canvasStyle.js": {
-    "mtime": 1795678471.0807095,
-    "seen": 1795679021.0571356,
-    "ast_hash": "72008278ee66aeedfbac06fdc8246c07",
+    "mtime": 1795688681.0023818,
+    "seen": 1795688847.1047947,
+    "ast_hash": "2e02313d26e8393961b9f1093a494523",
     "semantic_hash": ""
   },
   "src/components/Editor/fields/SortableRow.jsx": {
@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "src/components/Landing/WinnerEvent/WinnerSection.jsx": {
-    "mtime": 1790529856.24124,
-    "seen": 1790530055.9190996,
-    "ast_hash": "1d0119d5ef0be5f1b61a6d179077f848",
+    "mtime": 1795692431.7330072,
+    "seen": 1795692478.6029809,
+    "ast_hash": "b27927d47b32e3868147ba31ce8e2c27",
     "semantic_hash": ""
   },
   "src/components/Landing/WinnerEvent/confetti.js": {
@@ -780,15 +780,15 @@
     "semantic_hash": ""
   },
   "src/components/Landing/WinnerEvent/useWinnerCelebration.js": {
-    "mtime": 1790570897.1604931,
-    "seen": 1790572113.5290735,
-    "ast_hash": "98a22bdb92936a3ea90fd9a6d84acb06",
+    "mtime": 1795692433.2390165,
+    "seen": 1795692478.6029844,
+    "ast_hash": "e3202693300420cc9f09afd1160c8657",
     "semantic_hash": ""
   },
   "src/components/Landing/WinnerEvent/winnerEvent.config.js": {
-    "mtime": 1790574932.448692,
-    "seen": 1790574942.6213942,
-    "ast_hash": "e6418c75e6e2c51034249e309c00b438",
+    "mtime": 1795692434.5090244,
+    "seen": 1795692478.6029854,
+    "ast_hash": "b3e26f646097977d39d9c18a08158a2e",
     "semantic_hash": ""
   },
   "server/src/data/patchNotes.js": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/components/Editor/searchRegistry.js": {
-    "mtime": 1795679940.2335181,
-    "seen": 1795679968.0756714,
-    "ast_hash": "9ddb614ba9257167d62ab564530dc10b",
+    "mtime": 1795690438.9578953,
+    "seen": 1795690486.4297826,
+    "ast_hash": "1ca35f06573799cf1aa160ae8f65b612",
     "semantic_hash": ""
   },
   "src/components/Blocks/CanvasPortal.jsx": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "src/components/Profile/ProfileBackgroundLayer.jsx": {
-    "mtime": 1795678475.9727323,
-    "seen": 1795679021.0571108,
-    "ast_hash": "d6621e8ded00f7b3adb85e5e7266dca4",
+    "mtime": 1795690365.958422,
+    "seen": 1795690486.4298153,
+    "ast_hash": "4d4bd500b019f230d03d6ec95e1e3e27",
     "semantic_hash": ""
   },
   "server/src/lib/suggestUsers.js": {
@@ -1194,9 +1194,9 @@
     "semantic_hash": ""
   },
   "src/components/Editor/panels/NavigationSection.jsx": {
-    "mtime": 1792222621.474102,
-    "seen": 1792223496.638739,
-    "ast_hash": "be838980f704790e54c24e5cef49a5a4",
+    "mtime": 1795691805.1503613,
+    "seen": 1795691891.4319267,
+    "ast_hash": "0c7914706f288a26f37c5d747d5bcd75",
     "semantic_hash": ""
   },
   "src/lib/color.js": {
@@ -1212,15 +1212,15 @@
     "semantic_hash": ""
   },
   "src/lib/navStyle.js": {
-    "mtime": 1792222572.6883304,
-    "seen": 1792223496.638846,
-    "ast_hash": "a643381e40a08d41bd53b37c8d14facf",
+    "mtime": 1795691810.11739,
+    "seen": 1795691891.432059,
+    "ast_hash": "12cc6709b5d31d4d4eb30acd23670bbc",
     "semantic_hash": ""
   },
   "src/lib/navStyle.test.js": {
-    "mtime": 1792222768.2213979,
-    "seen": 1792223496.6388478,
-    "ast_hash": "bb106049dd4948553a5a2eeb63d782d7",
+    "mtime": 1795691852.470635,
+    "seen": 1795691891.4320612,
+    "ast_hash": "18a1f381b721bf3093601d347dc464fb",
     "semantic_hash": ""
   },
   "server/src/lib/publicProfile.js": {
@@ -1278,9 +1278,9 @@
     "semantic_hash": ""
   },
   "src/lib/canvasStyle.test.js": {
-    "mtime": 1795678845.8074632,
-    "seen": 1795679021.0571365,
-    "ast_hash": "e20b3f854216346eae76fb505dac9978",
+    "mtime": 1795688731.6697075,
+    "seen": 1795688847.104797,
+    "ast_hash": "5e1d275158587adfc8bb1f37acf54908",
     "semantic_hash": ""
   },
   "src/lib/nowClock.js": {
@@ -1293,6 +1293,12 @@
     "mtime": 1795678846.630467,
     "seen": 1795679021.057172,
     "ast_hash": "da3d0e165080ef6294bc62b5766f8551",
+    "semantic_hash": ""
+  },
+  "src/pages/ChampionPage.jsx": {
+    "mtime": 1795692381.909713,
+    "seen": 1795692478.6030602,
+    "ast_hash": "2c1fe0b1a1b90cd84ebe8e20e989bd87",
     "semantic_hash": ""
   }
 }

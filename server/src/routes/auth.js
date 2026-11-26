@@ -21,6 +21,7 @@ const RESERVED_USERNAMES = new Set([
   'help', 'support', 'about', 'contact', 'terms', 'privacy',
   'static', 'uploads', 'images', 'public', 'assets', 'health',
   'templates', 'explore', 'featured', 'search', 'edit',
+  'community', 'champion', 'champions',
 ]);
 
 /**

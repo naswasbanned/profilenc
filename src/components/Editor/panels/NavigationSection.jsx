@@ -51,19 +51,23 @@ function Segmented({ label, value, options, onChange, fieldId }) {
 }
 
 /** Preview chip drawn from the same tokens the real tab bar uses. */
-function Chip({ children, v, state }) {
+function Chip({ children, v, state, look }) {
   const bg = { active: v['--nav-active-bg'], hover: v['--nav-hover-bg'], rest: v['--nav-tab-bg'] }[state];
   const text = { active: v['--nav-active-text'], hover: v['--nav-hover-text'], rest: v['--nav-tab-text'] }[state];
   const border = { active: v['--nav-active-border'], hover: v['--nav-hover-border'], rest: v['--nav-tab-border'] }[state];
   const shadow = { active: v['--nav-active-shadow'], hover: v['--nav-hover-shadow'], rest: 'none' }[state];
   const lift = state === 'hover' ? v['--nav-hover-lift'] : '0px';
+  const glossyOverlay = look === 'glossy'
+    ? (state === 'active' ? v['--nav-active-sheen'] : v['--nav-tab-sheen'])
+    : undefined;
   return (
     <span
       style={{
         padding: '6px 14px',
         borderRadius: v['--nav-tab-radius'],
         border: `${v['--nav-tab-border-w']} solid ${border}`,
-        background: bg,
+        backgroundColor: bg,
+        backgroundImage: glossyOverlay,
         color: text,
         boxShadow: shadow,
         transform: `translate(${lift}, ${lift})`,
@@ -138,12 +142,13 @@ export default function NavigationSection() {
             overflowX: 'auto',
             justifyContent: nav.align === 'left' ? 'flex-start' : 'center',
             background: vars['--nav-bar-bg'],
+            backgroundImage: (look === 'glossy' || look === 'bevel') ? vars['--nav-bar-sheen'] : undefined,
             borderBottom: `1px solid ${vars['--nav-bar-border']}`,
           }}
         >
-          <Chip v={vars} state="active">Active</Chip>
-          <Chip v={vars} state="rest">Tab</Chip>
-          <Chip v={vars} state="hover">Hover</Chip>
+          <Chip v={vars} state="active" look={look}>Active</Chip>
+          <Chip v={vars} state="rest" look={look}>Tab</Chip>
+          <Chip v={vars} state="hover" look={look}>Hover</Chip>
         </div>
       </div>
 

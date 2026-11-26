@@ -1,0 +1,307 @@
+/* ==========================================================================
+   26. PRESET: CHROME Y2K (MILLENNIUM CYBER-METALLIC)
+       + MIX-AND-MATCH PART STYLES: `chrome-tag` PILLS, `y2k-chrome` BUTTONS,
+         `chrome-badge` ICONS
+
+   Strictly scoped to its own data attributes so all existing presets remain
+   untouched unless opted into.
+   ========================================================================== */
+
+/* ==========================================================================
+   A. PART STYLE: CHROME TAG PILLS (data-pill-style="chrome-tag")
+   ========================================================================== */
+
+[data-pill-style="chrome-tag"] .skill-pill,
+[data-pill-style="chrome-tag"] .card-tag,
+[data-pill-style="chrome-tag"] .card-badge,
+[data-pill-style="chrome-tag"] .timeline-tag,
+[data-pill-style="chrome-tag"] .event-tag,
+[data-pill-style="chrome-tag"] .event-type-badge,
+[data-pill-style="chrome-tag"] .event-status-badge,
+[data-pill-style="chrome-tag"] .event-topic-pill,
+[data-pill-style="chrome-tag"] .service-status-pill,
+[data-pill-style="chrome-tag"] .service-featured-pill,
+[data-pill-style="chrome-tag"] .service-delivery-pill,
+[data-pill-style="chrome-tag"] .hero-status-badge,
+[data-pill-style="chrome-tag"] .video-tag-pill,
+[data-pill-style="chrome-tag"] .video-duration-pill,
+[data-pill-style="chrome-tag"] .featured-video-badge,
+[data-pill-style="chrome-tag"] .featured-video-info-badge,
+[data-pill-style="chrome-tag"] .featured-video-platform-tag,
+[data-pill-style="chrome-tag"] .journal-count-badge,
+[data-pill-style="chrome-tag"] .journal-mood-badge,
+[data-pill-style="chrome-tag"] .journal-pin-badge,
+[data-pill-style="chrome-tag"] .gallery-overlay-badge,
+[data-pill-style="chrome-tag"] .deck-badge,
+[data-pill-style="chrome-tag"] .review-status,
+[data-pill-style="chrome-tag"] .milestone-category-pill,
+[data-pill-style="chrome-tag"] .music-provider-badge,
+[data-pill-style="chrome-tag"] .now-day-pill,
+[data-pill-style="chrome-tag"] .flip-cards-counter,
+[data-pill-style="chrome-tag"] .flip-card-badge {
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--card-border, #8ea6c4) 90%, #ffffff);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #e4ecf6 48%, #c7d5e7 52%, #e9f1fa 100%);
+  color: var(--heading-color, #0d1526);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(13, 21, 38, 0.16),
+    0 2px 6px rgba(13, 21, 38, 0.12);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+[data-pill-style="chrome-tag"] .skill-pill:hover,
+[data-pill-style="chrome-tag"] .card-tag:hover,
+[data-pill-style="chrome-tag"] .timeline-tag:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-color, #2563eb);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px color-mix(in srgb, var(--accent-color, #2563eb) 28%, transparent);
+}
+
+/* ==========================================================================
+   B. PART STYLE: Y2K CHROME BUTTONS (data-button-style="y2k-chrome")
+   ========================================================================== */
+
+[data-button-style="y2k-chrome"] .hero-btn,
+[data-button-style="y2k-chrome"] .hero-social-link,
+[data-button-style="y2k-chrome"] .service-cta-btn,
+[data-button-style="y2k-chrome"] .event-btn-cta,
+[data-button-style="y2k-chrome"] .card-action-btn,
+[data-button-style="y2k-chrome"] .journal-quick-add-btn,
+[data-button-style="y2k-chrome"] .journal-card-btn,
+[data-button-style="y2k-chrome"] .journal-read-btn,
+[data-button-style="y2k-chrome"] .journal-attachment-btn,
+[data-button-style="y2k-chrome"] .journal-sort-btn,
+[data-button-style="y2k-chrome"] .video-gallery-filter-btn,
+[data-button-style="y2k-chrome"] .skills-filter-btn,
+[data-button-style="y2k-chrome"] .events-filter-pill,
+[data-button-style="y2k-chrome"] .milestones-filter-pill,
+[data-button-style="y2k-chrome"] .featured-video-btn,
+[data-button-style="y2k-chrome"] .video-lightbox-watch-btn,
+[data-button-style="y2k-chrome"] .review-link-btn,
+[data-button-style="y2k-chrome"] .flip-cards-action-btn,
+[data-button-style="y2k-chrome"] .contact-block-submit {
+  border-radius: 9999px !important;
+  font-family: var(--font-mono);
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* Primary / Active: Liquid Cobalt-to-Chrome Metallic Pill */
+[data-button-style="y2k-chrome"] .hero-btn.primary,
+[data-button-style="y2k-chrome"] .service-cta-btn.primary,
+[data-button-style="y2k-chrome"] .event-btn-cta,
+[data-button-style="y2k-chrome"] .journal-quick-add-btn,
+[data-button-style="y2k-chrome"] .featured-video-btn.primary,
+[data-button-style="y2k-chrome"] .journal-sort-btn.active,
+[data-button-style="y2k-chrome"] .video-gallery-filter-btn.active,
+[data-button-style="y2k-chrome"] .skills-filter-btn.active,
+[data-button-style="y2k-chrome"] .events-filter-pill.active,
+[data-button-style="y2k-chrome"] .milestones-filter-pill.active,
+[data-button-style="y2k-chrome"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="y2k-chrome"] .contact-block-submit {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 46%, rgba(0, 0, 0, 0.12) 50%, rgba(255, 255, 255, 0.22) 100%),
+    linear-gradient(135deg, var(--btn-primary-bg, #2563eb) 0%, color-mix(in srgb, var(--btn-primary-bg, #2563eb) 68%, var(--accent-secondary, #ec4899)) 100%) !important;
+  color: var(--btn-primary-text, #ffffff) !important;
+  border: 1.5px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 72%, #0d1526) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(13, 21, 38, 0.28),
+    0 5px 16px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 36%, transparent) !important;
+  text-shadow: 0 1px 2px rgba(13, 21, 38, 0.35);
+}
+
+/* Secondary / Resting: Brushed Titanium Silver Bevel */
+[data-button-style="y2k-chrome"] .hero-btn.secondary,
+[data-button-style="y2k-chrome"] .hero-social-link,
+[data-button-style="y2k-chrome"] .service-cta-btn.secondary,
+[data-button-style="y2k-chrome"] .card-action-btn,
+[data-button-style="y2k-chrome"] .journal-card-btn,
+[data-button-style="y2k-chrome"] .journal-read-btn,
+[data-button-style="y2k-chrome"] .journal-attachment-btn,
+[data-button-style="y2k-chrome"] .journal-sort-btn,
+[data-button-style="y2k-chrome"] .video-gallery-filter-btn,
+[data-button-style="y2k-chrome"] .skills-filter-btn,
+[data-button-style="y2k-chrome"] .events-filter-pill,
+[data-button-style="y2k-chrome"] .milestones-filter-pill,
+[data-button-style="y2k-chrome"] .featured-video-btn.secondary,
+[data-button-style="y2k-chrome"] .video-lightbox-watch-btn,
+[data-button-style="y2k-chrome"] .review-link-btn,
+[data-button-style="y2k-chrome"] .flip-cards-action-btn {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #e2eaf4 48%, #c5d3e5 52%, #edf3fa 100%) !important;
+  color: var(--heading-color, #0d1526) !important;
+  border: 1.5px solid #8ea6c4 !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 3px rgba(13, 21, 38, 0.16),
+    0 3px 10px rgba(13, 21, 38, 0.12) !important;
+}
+
+[data-button-style="y2k-chrome"] .hero-btn:hover,
+[data-button-style="y2k-chrome"] .hero-social-link:hover,
+[data-button-style="y2k-chrome"] .service-cta-btn:hover,
+[data-button-style="y2k-chrome"] .event-btn-cta:hover,
+[data-button-style="y2k-chrome"] .card-action-btn:hover,
+[data-button-style="y2k-chrome"] .journal-quick-add-btn:hover,
+[data-button-style="y2k-chrome"] .journal-card-btn:hover,
+[data-button-style="y2k-chrome"] .journal-read-btn:hover,
+[data-button-style="y2k-chrome"] .journal-sort-btn:hover,
+[data-button-style="y2k-chrome"] .video-gallery-filter-btn:hover,
+[data-button-style="y2k-chrome"] .skills-filter-btn:hover,
+[data-button-style="y2k-chrome"] .events-filter-pill:hover,
+[data-button-style="y2k-chrome"] .milestones-filter-pill:hover,
+[data-button-style="y2k-chrome"] .featured-video-btn:hover,
+[data-button-style="y2k-chrome"] .review-link-btn:hover,
+[data-button-style="y2k-chrome"] .flip-cards-action-btn:hover,
+[data-button-style="y2k-chrome"] .contact-block-submit:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color, #2563eb) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 18px color-mix(in srgb, var(--accent-color, #2563eb) 32%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent-secondary, #ec4899) 24%, transparent) !important;
+}
+
+/* Chrome Medallion Play & Music Controls */
+[data-button-style="y2k-chrome"] .featured-video-play-btn,
+[data-button-style="y2k-chrome"] .video-gallery-card-play-btn,
+[data-button-style="y2k-chrome"] .music-play-btn {
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.14) 47%, rgba(0, 0, 0, 0.12) 51%, rgba(255, 255, 255, 0.24) 100%),
+    linear-gradient(135deg, var(--btn-primary-bg, #2563eb), var(--accent-secondary, #ec4899));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 42%, transparent);
+}
+
+[data-button-style="y2k-chrome"] .featured-video-play-icon,
+[data-button-style="y2k-chrome"] .video-card-play-icon {
+  color: #ffffff;
+}
+
+[data-button-style="y2k-chrome"] .music-control-btn:not(.music-play-btn) {
+  border-radius: 50%;
+  border: 1.5px solid #8ea6c4;
+  background: linear-gradient(180deg, #ffffff 0%, #e1eaf5 48%, #c4d3e6 52%, #eef4fb 100%);
+  color: var(--heading-color, #0d1526);
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px rgba(13, 21, 38, 0.14);
+}
+
+[data-button-style="y2k-chrome"] .music-control-btn:not(.music-play-btn):hover:not(:disabled) {
+  border-color: var(--accent-color, #2563eb);
+  color: var(--accent-color, #2563eb);
+  transform: translateY(-1.5px);
+}
+
+[data-button-style="y2k-chrome"] .music-play-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.06);
+  color: #ffffff;
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   C. PART STYLE: CHROME MEDALLION ICONS (data-icon-style="chrome-badge")
+   ========================================================================== */
+
+[data-icon-style="chrome-badge"] .block-title-icon,
+[data-icon-style="chrome-badge"] .spec-icon,
+[data-icon-style="chrome-badge"] .now-tile-icon,
+[data-icon-style="chrome-badge"] .flip-card-icon {
+  border-radius: 10px;
+  border: 1.5px solid #8ea6c4;
+  background: linear-gradient(145deg, #ffffff 0%, #d9e4f2 52%, #b9cae0 100%);
+  color: var(--accent-color, #2563eb);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 2px rgba(13, 21, 38, 0.18),
+    0 4px 10px rgba(13, 21, 38, 0.14);
+}
+
+/* ==========================================================================
+   D. CHROME Y2K PRESET POLISH (data-design-style="y2k-chrome")
+   ========================================================================== */
+
+[data-design-style="y2k-chrome"] .card-item:hover,
+[data-design-style="y2k-chrome"] .service-card:hover,
+[data-design-style="y2k-chrome"] .review-card:hover,
+[data-design-style="y2k-chrome"] .journal-entry-card:hover,
+[data-design-style="y2k-chrome"] .event-card:hover,
+[data-design-style="y2k-chrome"] .gallery-card:hover,
+[data-design-style="y2k-chrome"] .video-gallery-card:hover,
+[data-design-style="y2k-chrome"] .now-tile-card.is-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #2563eb);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 28px color-mix(in srgb, var(--accent-color, #2563eb) 22%, rgba(13, 21, 38, 0.14)),
+    0 0 14px color-mix(in srgb, var(--accent-secondary, #ec4899) 18%, transparent);
+}
+
+[data-design-style="y2k-chrome"] .hero-block .hero-avatar-img-wrap,
+[data-design-style="y2k-chrome"] .hero-block .hero-avatar-wrap .optimized-image-wrapper,
+[data-design-style="y2k-chrome"] .hero-block .hero-avatar-fallback {
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 2px #8ea6c4,
+    0 10px 26px color-mix(in srgb, var(--accent-color, #2563eb) 28%, rgba(13, 21, 38, 0.18)),
+    0 0 24px color-mix(in srgb, var(--accent-secondary, #ec4899) 22%, transparent);
+}
+
+[data-design-style="y2k-chrome"] .hero-block .hero-avatar-fallback {
+  background:
+    linear-gradient(135deg, #ffffff 0%, #cbd8ea 30%, var(--accent-color, #2563eb) 65%, var(--accent-secondary, #ec4899) 100%);
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(13, 21, 38, 0.45);
+}
+
+[data-design-style="y2k-chrome"] .block-header {
+  border-bottom: 1.5px solid #9ab0cc;
+}
+
+[data-design-style="y2k-chrome"] .block-title {
+  letter-spacing: 0.02em;
+}
+
+[data-design-style="y2k-chrome"] .profile-tabs-nav {
+  background-image: var(--nav-bar-sheen);
+  border-bottom: 1.5px solid var(--nav-bar-border, #9ab0cc);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--nav-bar-border, #9ab0cc) 55%, transparent), 0 4px 14px rgba(13, 21, 38, 0.08);
+}
+
+[data-design-style="y2k-chrome"] .contact-block-input {
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border, #9ab0cc);
+  background: color-mix(in srgb, var(--card-bg, rgba(255, 255, 255, 0.86)) 92%, transparent);
+  color: var(--card-heading-color, var(--heading-color, #0d1526));
+  box-shadow: inset 0 2px 4px rgba(13, 21, 38, 0.08);
+}
+
+[data-design-style="y2k-chrome"] .contact-block-input:focus {
+  border-color: var(--accent-color, #2563eb);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent-color, #2563eb) 22%, transparent),
+    inset 0 1px 3px rgba(13, 21, 38, 0.06);
+}
+
+[data-design-style="y2k-chrome"] .deck-main-card,
+[data-design-style="y2k-chrome"] .deck-layer {
+  border: 1.5px solid var(--card-border, #9ab0cc);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(13, 21, 38, 0.14);
+}
+
+[data-design-style="y2k-chrome"] .app-footer {
+  background: color-mix(in srgb, var(--card-bg, rgba(236, 243, 252, 0.82)) 82%, transparent);
+  border-top: 1.5px solid var(--card-border, #9ab0cc);
+}

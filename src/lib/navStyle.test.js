@@ -47,6 +47,8 @@ describe('resolveLook (Auto)', () => {
     expect(resolveLook(theme(fieldNotes))).toBe('tactile');
     expect(resolveLook(theme(neo))).toBe('brutal');
     expect(resolveLook(theme({ designStyle: 'press-mono' }))).toBe('underline');
+    expect(resolveLook(theme({ designStyle: 'frutiger-aero' }))).toBe('glossy');
+    expect(resolveLook(theme({ designStyle: 'y2k-chrome' }))).toBe('bevel');
     expect(resolveLook(theme(obsidian))).toBe('pills');
     expect(resolveLook(theme({ designStyle: 'something-new' }))).toBe('pills');
     expect(resolveLook({})).toBe('pills');
@@ -111,13 +113,62 @@ describe('resolveNav tokens', () => {
     expect(vars['--nav-hover-shadow']).toMatch(/^2px 2px 0 /);
   });
 
-  it('prefers the paper color for active text only when it reads at 3:1, else a readable one', () => {
+  it('prefers the paper color for active text only when it reads at WCAG AA (4.5:1), else a readable one', () => {
     // Cream on coral is 2.98:1, so the text switches to the dark ink for legibility
     const coral = resolveNav(theme(fieldNotes)).vars;
     expect(contrastRatio(parseColor('#e96d52'), parseColor(coral['--nav-active-text']))).toBeGreaterThanOrEqual(4.5);
+    // Warm amber / emerald / sky / cobalt light palettes also maintain >= 4.5:1 active tab contrast
+    for (const accent of ['#d97706', '#059669', '#0369a1', '#0ea5e9', '#2563eb']) {
+      const { vars } = resolveNav(theme({ ...fieldNotes, cardBackground: '#ffffff', accentColor: accent }));
+      expect(contrastRatio(parseColor(accent), parseColor(vars['--nav-active-text']))).toBeGreaterThanOrEqual(4.5);
+    }
+    // Mid-tone blue (#0284c7) prefers higher-contrast dark ink over washed-out white
+    const midBlue = resolveNav(theme({ ...fieldNotes, cardBackground: '#ffffff', accentColor: '#0284c7' })).vars;
+    expect(contrastRatio(parseColor('#0284c7'), parseColor(midBlue['--nav-active-text']))).toBeGreaterThan(
+      contrastRatio(parseColor('#0284c7'), parseColor('#ffffff')),
+    );
     // A deep accent keeps the paper text
     const deep = resolveNav(theme({ ...fieldNotes, accentColor: '#7a2e1d' })).vars;
     expect(deep['--nav-active-text']).toBe('#fffaf0');
+  });
+
+  it('uses subtle dark-glass sheen when glossy/bevel looks are paired with dark palettes', () => {
+    const darkAero = resolveNav(theme({ ...obsidian, designStyle: 'frutiger-aero' })).vars;
+    expect(darkAero['--nav-bar-sheen']).not.toContain('0.48');
+    expect(darkAero['--nav-tab-sheen']).not.toContain('0.56');
+    const darkY2k = resolveNav(theme({ ...obsidian, designStyle: 'y2k-chrome' })).vars;
+    expect(darkY2k['--nav-bar-sheen']).not.toContain('0.48');
+    expect(darkY2k['--nav-active-shadow']).not.toContain('0.75');
+    const lightAero = resolveNav(theme({ ...fieldNotes, designStyle: 'frutiger-aero' })).vars;
+    expect(lightAero['--nav-bar-sheen']).toContain('0.48');
+  });
+
+  it('maintains WCAG AA active-tab contrast across light palettes including transparent/translucent cards', () => {
+    const palettes = [
+      { bg: '#f5efdf', card: '#fffaf0', accent: '#e96d52' },
+      { bg: '#f8fafc', card: '#ffffff', accent: '#059669' },
+      { bg: '#fdfcf7', card: '#ffffff', accent: '#d97706' },
+      { bg: '#f1f5f9', card: '#ffffff', accent: '#0369a1' },
+      { bg: '#eef0f8', card: '#ffffff', accent: '#f472b6' },
+      { bg: '#d9f4ff', card: 'rgba(255, 255, 255, 0.56)', accent: '#0ea5e9' },
+      { bg: '#d9e2ec', card: 'rgba(241, 246, 252, 0.78)', accent: '#2563eb' },
+      { bg: '#f2f2f0', card: 'transparent', accent: '#2b4bff' },
+    ];
+    for (const p of palettes) {
+      for (const look of ['pills', 'glossy', 'tactile', 'bevel', 'brutal']) {
+        const { vars } = resolveNav(theme({
+          ...fieldNotes,
+          backgroundColor: p.bg,
+          cardBackground: p.card,
+          accentColor: p.accent,
+          nav: { look },
+        }));
+        const txt = parseColor(vars['--nav-active-text']);
+        expect(txt, `${p.accent}/${look} active text`).toBeTruthy();
+        expect(txt.a).toBeGreaterThanOrEqual(0.95);
+        expect(contrastRatio(parseColor(p.accent), txt)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 
   it('keeps dark themes tinted with an accent text, and picks readable text on light fills', () => {

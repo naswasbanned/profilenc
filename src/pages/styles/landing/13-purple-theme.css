@@ -49,6 +49,29 @@
   color: var(--muted);
 }
 
+[data-theme="dark"] .fn-poster-egg-seal,
+.landing-raw-root[data-theme="dark"] .fn-poster-egg-seal {
+  border-color: #191524;
+  box-shadow: 3px 4px 0 rgba(10, 7, 18, 0.9), 0 0 18px rgba(244, 207, 98, 0.25);
+}
+
+[data-theme="dark"] .fn-poster-egg-whisper,
+.landing-raw-root[data-theme="dark"] .fn-poster-egg-whisper {
+  background: #201a2c;
+  color: var(--butter);
+  border-color: var(--line);
+  box-shadow: 3px 3px 0 rgba(10, 7, 18, 0.85);
+}
+
+[data-theme="dark"] .fn-footer-egg:hover,
+[data-theme="dark"] .fn-footer-egg:focus-visible,
+.landing-raw-root[data-theme="dark"] .fn-footer-egg:hover,
+.landing-raw-root[data-theme="dark"] .fn-footer-egg:focus-visible {
+  color: #191524;
+  background: var(--butter);
+  border-color: var(--butter);
+}
+
 /* --- Patch Notes Update Card (Image 2 fix) --- */
 [data-theme="dark"] .fn-update-card,
 .landing-raw-root[data-theme="dark"] .fn-update-card {

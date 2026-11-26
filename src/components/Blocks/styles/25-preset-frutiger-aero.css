@@ -1,0 +1,474 @@
+/* ==========================================================================
+   25. PRESET: SKYLINE AERO (FRUTIGER AERO)
+       + REUSABLE CARD SURFACE MATERIALS & HEADING EFFECTS
+
+   Every selector here is strictly scoped to its own data attribute so all six
+   existing presets remain untouched unless the user opts in.
+   ========================================================================== */
+
+/* ==========================================================================
+   A. REUSABLE CARD SURFACE MATERIALS (data-card-surface)
+   ========================================================================== */
+
+/* 1. Aero Gloss — frosted glass with crisp white upper-half specular sheen */
+[data-card-surface="aero-gloss"] .card-item,
+[data-card-surface="aero-gloss"] .service-card,
+[data-card-surface="aero-gloss"] .spec-card,
+[data-card-surface="aero-gloss"] .review-card,
+[data-card-surface="aero-gloss"] .journal-entry-card,
+[data-card-surface="aero-gloss"] .event-card,
+[data-card-surface="aero-gloss"] .gallery-card,
+[data-card-surface="aero-gloss"] .video-card,
+[data-card-surface="aero-gloss"] .video-gallery-card,
+[data-card-surface="aero-gloss"] .featured-video-frame,
+[data-card-surface="aero-gloss"] .timeline-card,
+[data-card-surface="aero-gloss"] .music-player-block,
+[data-card-surface="aero-gloss"] .github-heatmap-block,
+[data-card-surface="aero-gloss"] .milestones-block,
+[data-card-surface="aero-gloss"] .contact-block,
+[data-card-surface="aero-gloss"] .pinboard-canvas,
+[data-card-surface="aero-gloss"] .pinboard-item,
+[data-card-surface="aero-gloss"] .now-widget-card,
+[data-card-surface="aero-gloss"] .now-tile-card,
+[data-card-surface="aero-gloss"] .flip-card-face {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.16) 44%,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    var(--card-shadow, 0 12px 30px rgba(14, 116, 178, 0.16));
+}
+
+/* 2. Classic 3D Bevel — raised retro OS window borders */
+[data-card-surface="bevel-3d"] .card-item,
+[data-card-surface="bevel-3d"] .service-card,
+[data-card-surface="bevel-3d"] .spec-card,
+[data-card-surface="bevel-3d"] .review-card,
+[data-card-surface="bevel-3d"] .journal-entry-card,
+[data-card-surface="bevel-3d"] .event-card,
+[data-card-surface="bevel-3d"] .gallery-card,
+[data-card-surface="bevel-3d"] .video-card,
+[data-card-surface="bevel-3d"] .timeline-card,
+[data-card-surface="bevel-3d"] .music-player-block,
+[data-card-surface="bevel-3d"] .github-heatmap-block,
+[data-card-surface="bevel-3d"] .milestones-block,
+[data-card-surface="bevel-3d"] .contact-block,
+[data-card-surface="bevel-3d"] .pinboard-item,
+[data-card-surface="bevel-3d"] .now-widget-card,
+[data-card-surface="bevel-3d"] .now-tile-card,
+[data-card-surface="bevel-3d"] .flip-card-face {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.28),
+    3px 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* 3. Metallic Sheen — Y2K diagonal brushed chrome reflection */
+[data-card-surface="metallic-sheen"] .card-item,
+[data-card-surface="metallic-sheen"] .service-card,
+[data-card-surface="metallic-sheen"] .spec-card,
+[data-card-surface="metallic-sheen"] .review-card,
+[data-card-surface="metallic-sheen"] .journal-entry-card,
+[data-card-surface="metallic-sheen"] .event-card,
+[data-card-surface="metallic-sheen"] .gallery-card,
+[data-card-surface="metallic-sheen"] .video-card,
+[data-card-surface="metallic-sheen"] .timeline-card,
+[data-card-surface="metallic-sheen"] .music-player-block,
+[data-card-surface="metallic-sheen"] .github-heatmap-block,
+[data-card-surface="metallic-sheen"] .milestones-block,
+[data-card-surface="metallic-sheen"] .contact-block,
+[data-card-surface="metallic-sheen"] .pinboard-item,
+[data-card-surface="metallic-sheen"] .now-widget-card,
+[data-card-surface="metallic-sheen"] .now-tile-card,
+[data-card-surface="metallic-sheen"] .flip-card-face {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    var(--card-shadow, 0 8px 22px rgba(0, 0, 0, 0.18));
+}
+
+/* 4. Tactile Paper — soft editorial inset ring */
+[data-card-surface="paper-grain"] .card-item,
+[data-card-surface="paper-grain"] .service-card,
+[data-card-surface="paper-grain"] .spec-card,
+[data-card-surface="paper-grain"] .review-card,
+[data-card-surface="paper-grain"] .journal-entry-card,
+[data-card-surface="paper-grain"] .event-card,
+[data-card-surface="paper-grain"] .gallery-card,
+[data-card-surface="paper-grain"] .video-card,
+[data-card-surface="paper-grain"] .timeline-card,
+[data-card-surface="paper-grain"] .music-player-block,
+[data-card-surface="paper-grain"] .github-heatmap-block,
+[data-card-surface="paper-grain"] .milestones-block,
+[data-card-surface="paper-grain"] .contact-block,
+[data-card-surface="paper-grain"] .pinboard-item,
+[data-card-surface="paper-grain"] .now-widget-card,
+[data-card-surface="paper-grain"] .now-tile-card,
+[data-card-surface="paper-grain"] .flip-card-face {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--card-text-color, #252320) 5%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 8px 8px;
+}
+
+/* ==========================================================================
+   B. REUSABLE HEADING EFFECTS (data-heading-effect)
+   ========================================================================== */
+
+[data-heading-effect="aero-emboss"] .block-title,
+[data-heading-effect="aero-emboss"] .hero-name {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.88),
+    0 3px 12px color-mix(in srgb, var(--accent-color, #0ea5e9) 28%, transparent);
+}
+
+[data-heading-effect="gradient-accent"] .block-title,
+[data-heading-effect="gradient-accent"] .hero-name {
+  background: linear-gradient(
+    95deg,
+    var(--heading-color, #0c324a) 0%,
+    var(--accent-color, #0ea5e9) 55%,
+    var(--accent-secondary, #22c55e) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-heading-effect="neon-glow"] .block-title,
+[data-heading-effect="neon-glow"] .hero-name {
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--accent-color, #00f0aa) 65%, transparent),
+    0 0 26px color-mix(in srgb, var(--accent-color, #00f0aa) 35%, transparent);
+}
+
+[data-heading-effect="pixel-shadow"] .block-title,
+[data-heading-effect="pixel-shadow"] .hero-name {
+  text-shadow: 2.5px 2.5px 0 var(--accent-color, #e96d52);
+}
+
+/* ==========================================================================
+   C. MIX-AND-MATCH PART STYLES: AQUA GLOSS PILLS, AERO GEL BUTTONS, AQUA ORBS
+   ========================================================================== */
+
+[data-pill-style="aqua-gloss"] .skill-pill,
+[data-pill-style="aqua-gloss"] .card-tag,
+[data-pill-style="aqua-gloss"] .card-badge,
+[data-pill-style="aqua-gloss"] .timeline-tag,
+[data-pill-style="aqua-gloss"] .event-tag,
+[data-pill-style="aqua-gloss"] .event-type-badge,
+[data-pill-style="aqua-gloss"] .event-status-badge,
+[data-pill-style="aqua-gloss"] .event-topic-pill,
+[data-pill-style="aqua-gloss"] .service-status-pill,
+[data-pill-style="aqua-gloss"] .service-featured-pill,
+[data-pill-style="aqua-gloss"] .service-delivery-pill,
+[data-pill-style="aqua-gloss"] .hero-status-badge,
+[data-pill-style="aqua-gloss"] .video-tag-pill,
+[data-pill-style="aqua-gloss"] .video-duration-pill,
+[data-pill-style="aqua-gloss"] .featured-video-badge,
+[data-pill-style="aqua-gloss"] .featured-video-info-badge,
+[data-pill-style="aqua-gloss"] .featured-video-platform-tag,
+[data-pill-style="aqua-gloss"] .journal-count-badge,
+[data-pill-style="aqua-gloss"] .journal-mood-badge,
+[data-pill-style="aqua-gloss"] .journal-pin-badge,
+[data-pill-style="aqua-gloss"] .gallery-overlay-badge,
+[data-pill-style="aqua-gloss"] .deck-badge,
+[data-pill-style="aqua-gloss"] .review-status,
+[data-pill-style="aqua-gloss"] .milestone-category-pill,
+[data-pill-style="aqua-gloss"] .music-provider-badge,
+[data-pill-style="aqua-gloss"] .now-day-pill,
+[data-pill-style="aqua-gloss"] .flip-cards-counter,
+[data-pill-style="aqua-gloss"] .flip-card-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.22) 49%, rgba(255, 255, 255, 0) 51%),
+    color-mix(in srgb, var(--pill-color, var(--accent-color, #0ea5e9)) 22%, rgba(255, 255, 255, 0.72));
+  color: var(--card-heading-color, #0c324a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 3px 10px color-mix(in srgb, var(--pill-color, var(--accent-color, #0ea5e9)) 24%, transparent);
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+[data-pill-style="aqua-gloss"] .skill-pill:hover,
+[data-pill-style="aqua-gloss"] .card-tag:hover,
+[data-pill-style="aqua-gloss"] .timeline-tag:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 5px 14px color-mix(in srgb, var(--pill-color, var(--accent-color, #0ea5e9)) 36%, transparent);
+}
+
+/* Aero Gel Buttons */
+[data-button-style="aero-gel"] .hero-btn,
+[data-button-style="aero-gel"] .hero-social-link,
+[data-button-style="aero-gel"] .service-cta-btn,
+[data-button-style="aero-gel"] .event-btn-cta,
+[data-button-style="aero-gel"] .card-action-btn,
+[data-button-style="aero-gel"] .journal-quick-add-btn,
+[data-button-style="aero-gel"] .journal-card-btn,
+[data-button-style="aero-gel"] .journal-read-btn,
+[data-button-style="aero-gel"] .journal-attachment-btn,
+[data-button-style="aero-gel"] .journal-sort-btn,
+[data-button-style="aero-gel"] .video-gallery-filter-btn,
+[data-button-style="aero-gel"] .skills-filter-btn,
+[data-button-style="aero-gel"] .events-filter-pill,
+[data-button-style="aero-gel"] .milestones-filter-pill,
+[data-button-style="aero-gel"] .featured-video-btn,
+[data-button-style="aero-gel"] .video-lightbox-watch-btn,
+[data-button-style="aero-gel"] .review-link-btn,
+[data-button-style="aero-gel"] .flip-cards-action-btn,
+[data-button-style="aero-gel"] .contact-block-submit {
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+[data-button-style="aero-gel"] .hero-btn.primary,
+[data-button-style="aero-gel"] .service-cta-btn.primary,
+[data-button-style="aero-gel"] .event-btn-cta,
+[data-button-style="aero-gel"] .journal-quick-add-btn,
+[data-button-style="aero-gel"] .featured-video-btn.primary,
+[data-button-style="aero-gel"] .journal-sort-btn.active,
+[data-button-style="aero-gel"] .video-gallery-filter-btn.active,
+[data-button-style="aero-gel"] .skills-filter-btn.active,
+[data-button-style="aero-gel"] .events-filter-pill.active,
+[data-button-style="aero-gel"] .milestones-filter-pill.active,
+[data-button-style="aero-gel"] .journal-entry-card:hover .journal-attachment-btn,
+[data-button-style="aero-gel"] .contact-block-submit {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 48%, rgba(0, 0, 0, 0.05) 50%, rgba(255, 255, 255, 0.18) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--btn-primary-bg, #0ea5e9) 85%, #ffffff), var(--btn-primary-bg, #0ea5e9)) !important;
+  color: var(--btn-primary-text, #ffffff) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 18px color-mix(in srgb, var(--btn-primary-bg, #0ea5e9) 42%, transparent) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+[data-button-style="aero-gel"] .hero-btn.secondary,
+[data-button-style="aero-gel"] .hero-social-link,
+[data-button-style="aero-gel"] .service-cta-btn.secondary,
+[data-button-style="aero-gel"] .card-action-btn,
+[data-button-style="aero-gel"] .journal-card-btn,
+[data-button-style="aero-gel"] .journal-read-btn,
+[data-button-style="aero-gel"] .journal-attachment-btn,
+[data-button-style="aero-gel"] .journal-sort-btn,
+[data-button-style="aero-gel"] .video-gallery-filter-btn,
+[data-button-style="aero-gel"] .skills-filter-btn,
+[data-button-style="aero-gel"] .events-filter-pill,
+[data-button-style="aero-gel"] .milestones-filter-pill,
+[data-button-style="aero-gel"] .featured-video-btn.secondary,
+[data-button-style="aero-gel"] .video-lightbox-watch-btn,
+[data-button-style="aero-gel"] .review-link-btn,
+[data-button-style="aero-gel"] .flip-cards-action-btn {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.44) 49%, rgba(224, 245, 255, 0.36) 50%, rgba(255, 255, 255, 0.66) 100%) !important;
+  color: var(--heading-color, #0c324a) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 12px rgba(14, 116, 178, 0.14) !important;
+}
+
+/* Glossy Aqua Orb Video & Music Play Buttons */
+[data-button-style="aero-gel"] .featured-video-play-btn,
+[data-button-style="aero-gel"] .video-gallery-card-play-btn,
+[data-button-style="aero-gel"] .music-play-btn {
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.24) 38%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--btn-primary-bg, #0ea5e9) 78%, #ffffff), var(--btn-primary-bg, #0ea5e9));
+  color: var(--btn-primary-text, #ffffff);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 24px color-mix(in srgb, var(--btn-primary-bg, #0ea5e9) 52%, transparent);
+}
+
+[data-button-style="aero-gel"] .music-control-btn:not(.music-play-btn) {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.44) 49%, rgba(224, 245, 255, 0.36) 50%, rgba(255, 255, 255, 0.66) 100%);
+  color: var(--heading-color, #0c324a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 12px rgba(14, 116, 178, 0.14);
+}
+
+[data-button-style="aero-gel"] .music-control-btn:not(.music-play-btn):hover:not(:disabled) {
+  transform: translateY(-2px);
+  color: var(--accent-color, #0ea5e9);
+  border-color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 18px color-mix(in srgb, var(--accent-color, #0ea5e9) 34%, transparent);
+}
+
+[data-button-style="aero-gel"] .music-play-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.07);
+  color: var(--btn-primary-text, #ffffff);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 12px 28px color-mix(in srgb, var(--btn-primary-bg, #0ea5e9) 58%, transparent);
+}
+
+[data-button-style="aero-gel"] .featured-video-play-icon,
+[data-button-style="aero-gel"] .video-card-play-icon {
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+
+[data-button-style="aero-gel"] .featured-video-play-glow {
+  background: color-mix(in srgb, var(--accent-color, #0ea5e9) 34%, transparent);
+}
+
+[data-button-style="aero-gel"] .hero-btn:hover,
+[data-button-style="aero-gel"] .hero-social-link:hover,
+[data-button-style="aero-gel"] .service-cta-btn:hover,
+[data-button-style="aero-gel"] .event-btn-cta:hover,
+[data-button-style="aero-gel"] .card-action-btn:hover,
+[data-button-style="aero-gel"] .journal-quick-add-btn:hover,
+[data-button-style="aero-gel"] .journal-card-btn:hover,
+[data-button-style="aero-gel"] .journal-read-btn:hover,
+[data-button-style="aero-gel"] .review-link-btn:hover,
+[data-button-style="aero-gel"] .flip-cards-action-btn:hover,
+[data-button-style="aero-gel"] .contact-block-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 24px color-mix(in srgb, var(--accent-color, #0ea5e9) 38%, transparent) !important;
+}
+
+[data-button-style="aero-gel"] .hero-btn:active,
+[data-button-style="aero-gel"] .service-cta-btn:active,
+[data-button-style="aero-gel"] .card-action-btn:active {
+  transform: translateY(0);
+}
+
+/* Aqua Orb Icons */
+[data-icon-style="aqua-orb"] .block-title-icon {
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.22) 38%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-color, #0ea5e9) 75%, #ffffff), var(--accent-color, #0ea5e9));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 5px 14px color-mix(in srgb, var(--accent-color, #0ea5e9) 40%, transparent);
+}
+
+[data-icon-style="aqua-orb"] .spec-icon,
+[data-icon-style="aqua-orb"] .now-tile-icon,
+[data-icon-style="aqua-orb"] .flip-card-icon {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.16) 44%, transparent 68%),
+    color-mix(in srgb, var(--accent-color, #0ea5e9) 24%, rgba(255, 255, 255, 0.65));
+  color: var(--heading-color, #0c324a);
+}
+
+/* ==========================================================================
+   D. FRUTIGER AERO PRESET POLISH (data-design-style="frutiger-aero")
+   ========================================================================== */
+
+[data-design-style="frutiger-aero"] .card-item:hover,
+[data-design-style="frutiger-aero"] .service-card:hover,
+[data-design-style="frutiger-aero"] .review-card:hover,
+[data-design-style="frutiger-aero"] .journal-entry-card:hover,
+[data-design-style="frutiger-aero"] .event-card:hover,
+[data-design-style="frutiger-aero"] .gallery-card:hover,
+[data-design-style="frutiger-aero"] .video-card:hover,
+[data-design-style="frutiger-aero"] .video-gallery-card:hover,
+[data-design-style="frutiger-aero"] .now-tile-card.is-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 16px 36px rgba(14, 165, 233, 0.24);
+}
+
+/* Glossy glass avatar ring & orb sheen for Frutiger Aero */
+[data-design-style="frutiger-aero"] .hero-block .hero-avatar-img-wrap,
+[data-design-style="frutiger-aero"] .hero-block .hero-avatar-wrap .optimized-image-wrapper,
+[data-design-style="frutiger-aero"] .hero-block .hero-avatar-fallback {
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.72),
+    0 10px 28px color-mix(in srgb, var(--accent-color, #0ea5e9) 34%, transparent);
+}
+
+[data-design-style="frutiger-aero"] .hero-block .hero-avatar-fallback {
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.18) 38%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-color, #0ea5e9) 82%, #ffffff), var(--accent-color, #0ea5e9));
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+[data-design-style="frutiger-aero"] .block-header {
+  border-bottom-color: rgba(255, 255, 255, 0.68);
+}
+
+[data-design-style="frutiger-aero"] .card-media,
+[data-design-style="frutiger-aero"] .review-media,
+[data-design-style="frutiger-aero"] .journal-entry-cover-wrap,
+[data-design-style="frutiger-aero"] .gallery-media {
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: calc(var(--card-border-radius, 20px) - 6px);
+  overflow: hidden;
+}
+
+[data-design-style="frutiger-aero"] .deck-main-card,
+[data-design-style="frutiger-aero"] .deck-layer {
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--card-border-radius, 20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 14px 32px rgba(14, 116, 178, 0.18);
+}
+
+[data-design-style="frutiger-aero"] .contact-block-input {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--heading-color, #0c324a);
+  box-shadow: inset 0 2px 6px rgba(14, 116, 178, 0.08);
+}
+
+[data-design-style="frutiger-aero"] .contact-block-input:focus {
+  border-color: var(--accent-color, #0ea5e9);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent-color, #0ea5e9) 24%, transparent),
+    inset 0 1px 4px rgba(14, 116, 178, 0.06);
+}
+
+[data-design-style="frutiger-aero"] .app-footer {
+  background: color-mix(in srgb, var(--card-bg, rgba(255, 255, 255, 0.45)) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card-border, rgba(255, 255, 255, 0.75));
+}

@@ -13,7 +13,9 @@ import { parseColor, isLightColor, readableOn, contrastRatio } from './color';
 export const NAV_LOOKS = [
   { id: 'auto', label: 'Auto', hint: 'Follows your design' },
   { id: 'pills', label: 'Pills', hint: 'Rounded and soft' },
+  { id: 'glossy', label: 'Glossy', hint: 'Aqua glass with top shine' },
   { id: 'tactile', label: 'Tactile', hint: 'Bordered with a hard shadow' },
+  { id: 'bevel', label: 'Bevel', hint: 'Classic raised 3D frame' },
   { id: 'brutal', label: 'Brutal', hint: 'Square, thick border' },
   { id: 'underline', label: 'Underline', hint: 'Text with an active line' },
   { id: 'minimal', label: 'Minimal', hint: 'Text only' },
@@ -33,10 +35,12 @@ const AUTO_LOOK = {
   'field-notes': 'tactile',
   'neo-brutalist': 'brutal',
   'press-mono': 'underline',
+  'frutiger-aero': 'glossy',
+  'y2k-chrome': 'bevel',
 };
 
 /** Used only when the background is not a plain color we can measure. */
-const LIGHT_DESIGNS = new Set(['field-notes', 'clean-light', 'neo-brutalist']);
+const LIGHT_DESIGNS = new Set(['field-notes', 'clean-light', 'neo-brutalist', 'frutiger-aero', 'y2k-chrome']);
 
 /** Theme keys written by the four nav color pickers. */
 export const NAV_COLOR_KEYS = {
@@ -104,11 +108,11 @@ function custom(g, key) {
   return v && !isBakedNavValue(key, v) ? v : null;
 }
 
-/** Preferred text if it reads well on the fill (3:1), else whichever of light/dark does. */
+/** Preferred text if it is opaque and reads at WCAG AA (4.5:1), else whichever of light/dark does. */
 function textOn(fill, preferred, under) {
   const f = parseColor(fill);
   const p = parseColor(preferred);
-  if (f && f.a >= 0.95 && p && contrastRatio(f, p) >= 3) return preferred;
+  if (f && f.a >= 0.95 && p && p.a >= 0.95 && contrastRatio(f, p) >= 4.5) return preferred;
   return readableOn(fill, under) || preferred;
 }
 
@@ -137,7 +141,7 @@ export function resolveNav(theme) {
 
   const ink = light ? heading : mix(heading, 55);
   const paper = parseColor(cardBg) ? cardBg : '#ffffff';
-  const filled = look === 'pills' || look === 'tactile' || look === 'brutal';
+  const filled = look === 'pills' || look === 'glossy' || look === 'tactile' || look === 'bevel' || look === 'brutal';
 
   // Bar
   const barMode = nav.bar !== 'auto' && NAV_BAR_MODES.some((m) => m.id === nav.bar)
@@ -156,7 +160,9 @@ export function resolveNav(theme) {
   const tabText = custom(g, 'tabButtonTextColor') || (look === 'brutal' ? heading : muted);
   let tabBorder = 'transparent';
   if (look === 'pills') tabBorder = light ? cardBorder : mix(heading, 10);
+  else if (look === 'glossy') tabBorder = light ? 'rgba(255, 255, 255, 0.78)' : mix(heading, 24);
   else if (look === 'tactile') tabBorder = cardBorder;
+  else if (look === 'bevel') tabBorder = light ? mix(ink, 45) : mix(heading, 35);
   else if (look === 'brutal') tabBorder = ink;
 
   // Shape and effects per look
@@ -165,7 +171,9 @@ export function resolveNav(theme) {
   const indicator = activeOverride || accent;
   const shape = {
     pills: { radius: '9999px', width: '1px', weight: 600, lift: '0px', hover: 'none' },
+    glossy: { radius: '9999px', width: '1px', weight: 600, lift: '-1px', hover: `inset 0 1px 0 ${light ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.28)'}, 0 6px 16px ${mix(accent, 34)}` },
     tactile: { radius: '9999px', width: '2px', weight: 700, lift: '-1px', hover: `2px 2px 0 ${shadowColor}` },
+    bevel: { radius: '4px', width: '2px', weight: 700, lift: '0px', hover: `inset 1.5px 1.5px 0 ${light ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.25)'}, inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.25)` },
     brutal: { radius: '0px', width: '2.5px', weight: 800, lift: '-2px', hover: `3px 3px 0 ${shadowColor}` },
     underline: { radius: '0px', width: '0px', weight: 600, lift: '0px', hover: `inset 0 -2px 0 ${mix(accent, 45)}` },
     minimal: { radius: '8px', width: '0px', weight: 600, lift: '0px', hover: 'none' },
@@ -187,19 +195,41 @@ export function resolveNav(theme) {
       activeBg = mix(accent, 15);
       activeText = accent;
     }
-    activeBorder = look === 'pills' && !light ? accent : ink;
-    if (look === 'pills') activeShadow = light ? `0 6px 14px ${mix(accent, 38)}` : `0 0 16px ${mix(accent, 20)}`;
-    else activeShadow = shape.hover;
+    if (look === 'glossy') {
+      activeBorder = light ? 'rgba(255, 255, 255, 0.85)' : accent;
+      activeShadow = `inset 0 1px 0 ${light ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.28)'}, 0 6px 18px ${mix(accent, 42)}`;
+    } else if (look === 'bevel') {
+      activeBorder = ink;
+      activeShadow = `inset 2px 2px 0 rgba(0, 0, 0, 0.24), inset -1.5px -1.5px 0 ${light ? 'rgba(255, 255, 255, 0.75)' : 'rgba(255, 255, 255, 0.24)'}`;
+    } else {
+      activeBorder = look === 'pills' && !light ? accent : ink;
+      if (look === 'pills') activeShadow = light ? `0 6px 14px ${mix(accent, 38)}` : `0 0 16px ${mix(accent, 20)}`;
+      else activeShadow = shape.hover;
+    }
   } else if (look === 'underline') {
     activeShadow = `inset 0 -2px 0 ${indicator}`;
   } else {
     activeText = indicator;
   }
 
+  // Tone-aware glass reflection so glossy/chrome bars never wash out dark palettes to white
+  const barSheen = light
+    ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(255, 255, 255, 0) 100%)'
+    : 'linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0) 100%)';
+  const tabSheen = light
+    ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 49%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.1) 100%)'
+    : 'linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 49%, rgba(0, 0, 0, 0.06) 50%, rgba(255, 255, 255, 0.04) 100%)';
+  const activeSheen = light
+    ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.12) 49%, rgba(0, 0, 0, 0.04) 50%, rgba(255, 255, 255, 0.12) 100%)'
+    : 'linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 49%, rgba(0, 0, 0, 0.08) 50%, rgba(255, 255, 255, 0.05) 100%)';
+
   const vars = {
     '--nav-bar-bg': barBg,
     '--nav-bar-border': barBorder,
     '--nav-bar-blur': barBlur,
+    '--nav-bar-sheen': barSheen,
+    '--nav-tab-sheen': tabSheen,
+    '--nav-active-sheen': activeSheen,
     '--nav-arrow-bg': mix(bg, 96),
     '--nav-tab-bg': tabBg,
     '--nav-tab-text': tabText,

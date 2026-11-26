@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Lenis from 'lenis';
 import {
@@ -36,6 +36,7 @@ import {
   Globe,
   MessageSquare,
   ArrowUp,
+  Trophy,
 } from 'lucide-react';
 import { MotionConfig, motion, useTransform } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
@@ -46,8 +47,6 @@ import { MANUAL_PATCH_NOTES } from '../../server/src/data/patchNotes.js';
 import { mergePatchNotes } from '../../server/src/lib/patchNotes.js';
 import ThreeDTestimonials from '../components/ui/3d-testimonials';
 import LandingBottomNav from '../components/Landing/LandingBottomNav';
-import WinnerSection from '../components/Landing/WinnerEvent/WinnerSection';
-import { useWinnerCelebration } from '../components/Landing/WinnerEvent/useWinnerCelebration';
 import { WINNER_EVENT } from '../components/Landing/WinnerEvent/winnerEvent.config';
 import { apiFetch } from '../lib/api';
 import { initialLandingConfig, loadLandingConfig, mergeLandingConfig } from '../lib/landingConfig';
@@ -55,10 +54,6 @@ import './LandingPage.css';
 import { useUiTheme } from '../hooks/useUiTheme';
 import LazyImageEditor from '../components/ImageEditor/LazyImageEditor';
 import { isWithinSuggestionLimit } from '../lib/uploadLimits';
-
-// The entry popup (and its confetti engine) is fetched only once it is about
-// to open, which is after the page has finished loading.
-const WinnerCelebration = lazy(() => import('../components/Landing/WinnerEvent/WinnerCelebration'));
 
 /**
  * Smooth scrolling is a pointer-device nicety. On touch screens native
@@ -615,10 +610,6 @@ export default function LandingPage() {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const { theme, toggleTheme } = useUiTheme();
-  // First place event: entry popup state, once per session plus manual replay
-  const celebration = useWinnerCelebration();
-
-
 
   const [featuredProfiles, setFeaturedProfiles] = useState([]);
   const [patchNotesList, setPatchNotesList] = useState(CODE_PATCH_NOTES);
@@ -927,8 +918,8 @@ export default function LandingPage() {
 
           </div>
 
-          <div className="fn-hero-art" aria-hidden="true">
-            <div className="fn-poster fn-poster-back">
+          <div className="fn-hero-art">
+            <div className="fn-poster fn-poster-back" aria-hidden="true">
               <p className="fn-poster-eyebrow">Issue no. 04</p>
               <div className="fn-poster-circle is-lavender" />
               <div className="fn-poster-lines">
@@ -943,30 +934,43 @@ export default function LandingPage() {
             </div>
 
             <div className="fn-poster fn-poster-main">
-              <p className="fn-poster-eyebrow">{landingData.hero?.claimLabel || 'Your personal link'}</p>
-              <p className="fn-poster-url">
-                profilenc.my.id/<em>@yourname</em>
-              </p>
-              <div className="fn-poster-circle" />
-              <div className="fn-poster-lines">
-                <span />
-                <span />
-                <span />
+              <div className="fn-poster-body" aria-hidden="true">
+                <p className="fn-poster-eyebrow">{landingData.hero?.claimLabel || 'Your personal link'}</p>
+                <p className="fn-poster-url">
+                  profilenc.my.id/<em>@yourname</em>
+                </p>
+                <div className="fn-poster-circle" />
+                <div className="fn-poster-lines">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="fn-poster-foot">
+                  <span>Easy to share</span>
+                  <span>Free</span>
+                </div>
               </div>
-              <div className="fn-poster-foot">
-                <span>Easy to share</span>
-                <span>Free</span>
-              </div>
+
+              {WINNER_EVENT.enabled && (
+                <Link
+                  to="/champion"
+                  className="fn-poster-egg"
+                  aria-label={`${WINNER_EVENT.competition.placementLabel} at ${WINNER_EVENT.competition.name} (${WINNER_EVENT.competition.year}) — view memories`}
+                  title={`${WINNER_EVENT.competition.name} '${String(WINNER_EVENT.competition.year).slice(-2)} — a little memory`}
+                >
+                  <span className="fn-poster-egg-seal" aria-hidden="true">
+                    <Trophy size={14} strokeWidth={2.2} />
+                    <span className="fn-poster-egg-rank">{WINNER_EVENT.competition.placementShort}</span>
+                  </span>
+                  <span className="fn-poster-egg-whisper" aria-hidden="true">
+                    {WINNER_EVENT.competition.name} &rsquo;{String(WINNER_EVENT.competition.year).slice(-2)}
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
         </div>
       </section>
-
-      {/* FIRST PLACE EVENT: certificate, team and special thanks.
-          Toggle and content live in components/Landing/WinnerEvent/winnerEvent.config.js */}
-      {WINNER_EVENT.enabled && (
-        <WinnerSection onReplay={celebration.replay} lenisRef={lenisRef} />
-      )}
 
       {/* ENGINE UPDATES / PATCH NOTES BOARD */}
       <section className="fn-section" id="updates">
@@ -1356,7 +1360,19 @@ export default function LandingPage() {
           <div className="fn-footer-bottom">
             <div className="fn-footer-legal">
               <span>&copy; {new Date().getFullYear()} Profilenc</span>
-              <span>All rights reserved</span>
+              <div className="fn-footer-legal-meta">
+                <span>All rights reserved</span>
+                {WINNER_EVENT.enabled && (
+                  <Link
+                    to="/champion"
+                    className="fn-footer-egg"
+                    title={`${WINNER_EVENT.competition.placementLabel} at ${WINNER_EVENT.competition.name} (${WINNER_EVENT.competition.year}) — memories`}
+                  >
+                    <Trophy size={11} aria-hidden="true" />
+                    <span>{WINNER_EVENT.competition.placementShort} &middot; &rsquo;{String(WINNER_EVENT.competition.year).slice(-2)}</span>
+                  </Link>
+                )}
+              </div>
             </div>
 
             <nav className="fn-footer-nav" aria-label="Footer">
@@ -1386,19 +1402,6 @@ export default function LandingPage() {
 
       {/* Phone tab bar — replaces the top header on small screens */}
       <LandingBottomNav lenisRef={lenisRef} theme={theme} onToggleTheme={toggleTheme} />
-
-      {/* First place entry popup: trophy, confetti, then back to normal.
-          Mounted once it has been asked to open, and kept mounted after that
-          so its exit animation can play. */}
-      {WINNER_EVENT.enabled && celebration.requested && (
-        <Suspense fallback={null}>
-          <WinnerCelebration
-            open={celebration.open}
-            onClose={celebration.close}
-            lenisRef={lenisRef}
-          />
-        </Suspense>
-      )}
 
       {/* Suggestion image editor, outside the form and the upload label so
           its clicks and keys can't reach them. */}
