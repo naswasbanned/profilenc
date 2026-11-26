@@ -172,6 +172,18 @@ function SchemaField({ field, values, onChange }) {
   }
 }
 
+function matchesShowIf(field, values) {
+  if (!field.showIf) return true;
+  const current = readValue(values, {
+    key: field.showIf.key,
+    fallback: field.showIf.fallback,
+  });
+  if (Array.isArray(field.showIf.in)) {
+    return field.showIf.in.includes(current);
+  }
+  return current === field.showIf.equals;
+}
+
 /**
  * Renders a single schema group: either a set of plain fields, or a repeatable
  * collection whose rows reuse the same field renderer.
@@ -191,14 +203,16 @@ export default function SchemaBlockForm({ group, data, onFieldChange, onListChan
         max={list.max}
         renderFields={(item, setItemField) => (
           <div className="bf-fields">
-            {list.fields.map((field) => (
-              <SchemaField
-                key={field.key}
-                field={field}
-                values={item}
-                onChange={setItemField}
-              />
-            ))}
+            {list.fields
+              .filter((field) => matchesShowIf(field, item))
+              .map((field) => (
+                <SchemaField
+                  key={field.key}
+                  field={field}
+                  values={item}
+                  onChange={setItemField}
+                />
+              ))}
           </div>
         )}
       />
@@ -208,7 +222,7 @@ export default function SchemaBlockForm({ group, data, onFieldChange, onListChan
   return (
     <div className="bf-fields">
       {group.fields
-        .filter((f) => !f.showIf || data?.[f.showIf.key] === f.showIf.equals)
+        .filter((f) => matchesShowIf(f, data))
         .map((field) => (
         <SchemaField
           key={field.key}

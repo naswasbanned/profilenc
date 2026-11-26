@@ -22,7 +22,12 @@
 [data-design-style="press-mono"] .timeline-card,
 [data-design-style="press-mono"] .music-player-block,
 [data-design-style="press-mono"] .github-heatmap-block,
-[data-design-style="press-mono"] .milestones-block {
+[data-design-style="press-mono"] .milestones-block,
+[data-design-style="press-mono"] .pinboard-canvas,
+[data-design-style="press-mono"] .pinboard-item,
+[data-design-style="press-mono"] .now-widget-card,
+[data-design-style="press-mono"] .now-tile-card,
+[data-design-style="press-mono"] .flip-card-face {
   background: transparent;
   border: 1px solid var(--card-border, #d6d6d2);
   border-radius: var(--card-border-radius, 2px);

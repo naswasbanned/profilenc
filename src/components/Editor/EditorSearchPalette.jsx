@@ -36,6 +36,8 @@ import {
   Gamepad2,
   Mail,
   Disc3,
+  Pin,
+  RotateCw,
 } from 'lucide-react';
 import { buildSearchEntries, searchEntries } from './searchRegistry';
 import './styles/11-search-palette.css';
@@ -45,7 +47,7 @@ const ICON_MAP = {
   Save, Undo2, Redo2, Eye, X, Plus, FolderKanban, Palette, Settings, Moon,
   Sparkles, Type, Layers, Compass, Image, Square, Sliders, User, Briefcase,
   Code2, BookOpen, Cpu, Video, Film, Music, Target, Edit3, Globe, Lock,
-  LogOut, Trash2, Gamepad2, Disc3, Mail,
+  LogOut, Trash2, Gamepad2, Disc3, Mail, Pin, RotateCw,
   Github: Code2,
 };
 

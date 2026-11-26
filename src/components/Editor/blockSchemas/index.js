@@ -2,6 +2,7 @@ import cardsGrid from './cardsGrid';
 import contact from './contact';
 import events from './events';
 import featuredVideo from './featuredVideo';
+import flipCards from './flipCards';
 import gallery from './gallery';
 import githubHeatmap from './githubHeatmap';
 import hero from './hero';
@@ -9,6 +10,8 @@ import journal from './journal';
 import mediaReviews from './mediaReviews';
 import milestones from './milestones';
 import musicPlayer from './musicPlayer';
+import nowBoard from './nowBoard';
+import pinboard from './pinboard';
 import services from './services';
 import skills from './skills';
 import specsGrid from './specsGrid';
@@ -46,6 +49,9 @@ const SCHEMAS = {
   [milestones.type]: milestones,
   [journal.type]: journal,
   [contact.type]: contact,
+  [pinboard.type]: pinboard,
+  [nowBoard.type]: nowBoard,
+  [flipCards.type]: flipCards,
 };
 
 export function getBlockSchema(type) {

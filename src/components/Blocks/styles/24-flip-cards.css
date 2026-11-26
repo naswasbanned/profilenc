@@ -1,0 +1,246 @@
+/* ==========================================================================
+   24. MYSTERY FLIP CARDS BLOCK
+   ========================================================================== */
+
+.flip-cards-empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--card-text-muted, var(--color-text-secondary, #8b949e));
+  font-size: 0.88rem;
+}
+
+.flip-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flip-cards-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.flip-cards-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-color, #00f0aa) 14%, transparent);
+  color: var(--accent-color, #00f0aa);
+  border: 1px solid color-mix(in srgb, var(--accent-color, #00f0aa) 30%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.flip-cards-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--btn-radius, 10px);
+  background: var(--card-bg, rgba(18, 21, 30, 0.82));
+  color: var(--card-heading-color, var(--heading-color, #ffffff));
+  border: var(--card-border-width, 1px) var(--card-border-style, solid) var(--card-border, rgba(255, 255, 255, 0.14));
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.flip-cards-action-btn:hover {
+  border-color: var(--accent-color, #00f0aa);
+  color: var(--accent-color, #00f0aa);
+  transform: translateY(-1px);
+}
+
+.flip-cards-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.flip-cards-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.flip-cards-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flip-card-trigger {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 1100px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.flip-card-trigger.ratio-landscape {
+  min-height: 220px;
+}
+
+.flip-card-trigger.ratio-square {
+  min-height: 260px;
+}
+
+.flip-card-trigger.ratio-portrait {
+  min-height: 310px;
+}
+
+.flip-card-trigger:focus-visible {
+  outline: 2px solid var(--accent-color, #00f0aa);
+  outline-offset: 4px;
+  border-radius: var(--card-border-radius, 12px);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  transform-style: preserve-3d;
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--card-border-radius, 14px);
+  border-color: var(--card-border, rgba(255, 255, 255, 0.1));
+  background: var(--card-bg, rgba(18, 21, 30, 0.86));
+  backdrop-filter: blur(var(--glass-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.flip-card-trigger:hover .flip-card-face {
+  border-color: var(--accent-color, #00f0aa);
+  box-shadow: var(--card-shadow-hover, var(--card-shadow, none));
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: color-mix(in srgb, var(--accent-color, #00f0aa) 12%, var(--card-bg, #12151e));
+  border-color: color-mix(in srgb, var(--accent-color, #00f0aa) 45%, var(--card-border, rgba(255, 255, 255, 0.14)));
+}
+
+.flip-card-bg-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.flip-card-bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flip-card-front-content,
+.flip-card-back-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.flip-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.flip-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs, 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent-color, #00f0aa) 16%, transparent);
+  color: var(--accent-color, #00f0aa);
+  flex-shrink: 0;
+}
+
+.flip-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-text-muted, var(--text-muted, #8b949e));
+}
+
+.flip-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-color, #00f0aa);
+  color: var(--btn-primary-text, #090a0f);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.flip-card-prompt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--card-heading-color, var(--heading-color, #ffffff));
+}
+
+.flip-card-answer {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--card-text-color, var(--text-color, #e6edf3));
+  white-space: pre-line;
+}
+
+.flip-card-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--card-text-muted, var(--text-muted, #8b949e));
+}
+
+@media (max-width: 860px) {
+  .flip-cards-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .flip-cards-grid.cols-3,
+  .flip-cards-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}

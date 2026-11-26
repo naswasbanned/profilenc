@@ -201,6 +201,7 @@ const THEME_FIELD_ENTRIES = [
   { id: 'tf-bg-gradient', label: 'Background Gradient', keywords: ['gradient', 'background', 'blend', 'fade', 'linear', 'radial'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundGradient' } },
   { id: 'tf-bg-image', label: 'Background Image', keywords: ['background', 'image', 'wallpaper', 'photo', 'picture', 'upload'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundImage' } },
   { id: 'tf-bg-overlay', label: 'Background Overlay Opacity', keywords: ['overlay', 'opacity', 'dim', 'darken', 'lighten', 'transparency'], category: 'Backgrounds', icon: 'Image', action: { type: 'open-theme', section: 'backgrounds', field: 'global.backgroundOverlayOpacity' } },
+  { id: 'tf-tab-bg-image', label: 'Per-Tab Background Images', keywords: ['tab', 'per-tab', 'background', 'image', 'wallpaper', 'different', 'backdrop', 'per tab'], category: 'Backgrounds', icon: 'Layers', action: { type: 'open-theme', section: 'backgrounds', field: 'tabs.backgrounds' } },
 ];
 
 // ---------------------------------------------------------------------------
@@ -224,6 +225,9 @@ const BLOCK_TYPE_ENTRIES = [
   { id: 'block-github-heatmap', label: 'Add GitHub Heatmap Block', keywords: ['github', 'heatmap', 'contributions', 'commits', 'activity', 'git'], category: 'Block', icon: 'Github', action: { type: 'open-add-block', blockType: 'github_heatmap' } },
   { id: 'block-music-player', label: 'Add Music Player Block', keywords: ['music', 'player', 'spotify', 'playlist', 'songs', 'tracks', 'audio'], category: 'Block', icon: 'Music', action: { type: 'open-add-block', blockType: 'music_player' } },
   { id: 'block-milestones', label: 'Add Milestones Block', keywords: ['milestones', 'achievements', 'goals', 'stats', 'numbers', 'metrics'], category: 'Block', icon: 'Target', action: { type: 'open-add-block', blockType: 'milestones' } },
+  { id: 'block-pinboard', label: 'Add Pinboard & Scrapbook Block', keywords: ['pinboard', 'scrapbook', 'corkboard', 'polaroid', 'sticky', 'notes', 'stamps', 'quotes', 'fun'], category: 'Block', icon: 'Pin', action: { type: 'open-add-block', blockType: 'pinboard' } },
+  { id: 'block-now-board', label: 'Add Now & Vibe Board Block', keywords: ['now', 'currently', 'vibe', 'status', 'clock', 'timezone', 'energy', 'bento', 'mood'], category: 'Block', icon: 'Compass', action: { type: 'open-add-block', blockType: 'now_board' } },
+  { id: 'block-flip-cards', label: 'Add Flipping Card Block', keywords: ['flip', 'flipping', 'card', 'cards', 'mystery', 'truths', 'lie', 'fun', 'facts', 'qa', 'interactive', '3d'], category: 'Block', icon: 'RotateCw', action: { type: 'open-add-block', blockType: 'flip_cards' } },
 ];
 
 // ---------------------------------------------------------------------------

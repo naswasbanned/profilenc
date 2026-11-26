@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../../../contexts/ThemeContext';
-import { Sparkles, Type, Check, Layers, Palette, Square, FolderKanban, Image, Trash2, LayoutTemplate, ShieldCheck, Sliders, Compass, Info } from 'lucide-react';
+import { Sparkles, Type, Check, Layers, Palette, Square, FolderKanban, Image, Trash2, LayoutTemplate, ShieldCheck, Sliders, Compass, Info, RotateCcw } from 'lucide-react';
 import ImageUploadPicker from '../ImageUploadPicker';
 import ColorInput from './ColorInput';
 import NavigationSection from './NavigationSection';
@@ -662,6 +662,20 @@ const HEADING_WEIGHT_OPTIONS = [
   { label: '900 - Black', value: '900' },
 ];
 
+const BG_POSITION_OPTIONS = [
+  { label: 'Center', value: 'center' },
+  { label: 'Top', value: 'top' },
+  { label: 'Bottom', value: 'bottom' },
+  { label: 'Left', value: 'left' },
+  { label: 'Right', value: 'right' },
+];
+
+const TAB_IMAGE_MODES = [
+  { id: 'inherit', label: 'Follow Global' },
+  { id: 'custom', label: 'Custom Image' },
+  { id: 'none', label: 'No Image' },
+];
+
 function SliderInput({ label, value, onChange, min, max, step, unit }) {
   return (
     <div className="editor-control">
@@ -724,9 +738,17 @@ function SimpleSelectInput({ label, value, onChange, options }) {
   );
 }
 
-export default function ThemePanel({ tabs = [], initialSection, scrollToField }) {
+export default function ThemePanel({ tabs = [], activeTabId, onSelectTab, initialSection, scrollToField }) {
   const { updateTheme, getNestedValue } = useTheme();
   const [section, setSection] = useState(initialSection || 'style');
+  const [selectedBgTabId, setSelectedBgTabId] = useState(activeTabId || null);
+
+  useEffect(() => {
+    if (activeTabId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps background editor synced with the active tab on canvas
+      setSelectedBgTabId(activeTabId);
+    }
+  }, [activeTabId]);
 
   // Deep-link: when initialSection changes from the search palette, switch section
   // and scroll to the target field after a short delay for render.
@@ -1719,116 +1741,409 @@ export default function ThemePanel({ tabs = [], initialSection, scrollToField })
           </div>
         )}
 
-        {/* --- BACKGROUNDS TAB (Dynamic Per-Tab) --- */}
-        {section === 'backgrounds' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
-                <Sparkles size={14} color="var(--fn-editor-coral)" />
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
-                  Global Canvas Background
-                </span>
-              </div>
+        {/* --- BACKGROUNDS TAB (Global + Per-Tab Wallpapers) --- */}
+        {section === 'backgrounds' && (() => {
+          const activeBgTab =
+            displayTabs.find((t) => t.id === selectedBgTabId)
+            || displayTabs.find((t) => t.id === activeTabId)
+            || displayTabs[0];
+          const tabId = activeBgTab?.id;
+          const tabPrefix = `tabs.${tabId}`;
+          const rawTabImage = getNestedValue(`${tabPrefix}.backgroundImage`);
+          const rawTabMode = getNestedValue(`${tabPrefix}.backgroundImageMode`);
+          const tabImageMode =
+            rawTabMode === 'none' || rawTabMode === 'custom' || rawTabMode === 'inherit'
+              ? rawTabMode
+              : rawTabImage === 'none'
+                ? 'none'
+                : rawTabImage
+                  ? 'custom'
+                  : 'inherit';
+          const tabCustomImage = rawTabImage && rawTabImage !== 'none' ? rawTabImage : '';
+          const tabHasAnyOverride = Boolean(
+            getNestedValue(`${tabPrefix}.backgroundColor`)
+            || getNestedValue(`${tabPrefix}.backgroundGradient`)
+            || tabImageMode !== 'inherit'
+            || getNestedValue(`${tabPrefix}.backgroundPosition`)
+            || getNestedValue(`${tabPrefix}.backgroundOverlayOpacity`) !== undefined
+            || getNestedValue(`${tabPrefix}.backgroundOverlayColor`)
+            || getNestedValue(`${tabPrefix}.backgroundBlur`) !== undefined
+          );
 
-              <ColorInput
-                label="Main Canvas Background"
-                value={getNestedValue('global.backgroundColor') || '#090a0f'}
-                onChange={(v) => updateTheme('global.backgroundColor', v)}
-              />
-              <div className="editor-control">
-                <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (Optional)</label>
-                <input
-                  type="text"
-                  value={getNestedValue('global.backgroundGradient') || ''}
-                  onChange={(e) => updateTheme('global.backgroundGradient', e.target.value || null)}
-                  placeholder="linear-gradient(180deg, #090a0f 0%, #12151e 100%)"
-                  className="editor-text-input full-width"
-                  style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper-light)', border: '2px solid var(--fn-editor-line)' }}
+          const hasTabOverride = (id) => {
+            const p = `tabs.${id}`;
+            const m = getNestedValue(`${p}.backgroundImageMode`);
+            const img = getNestedValue(`${p}.backgroundImage`);
+            return Boolean(
+              getNestedValue(`${p}.backgroundColor`)
+              || getNestedValue(`${p}.backgroundGradient`)
+              || (m && m !== 'inherit')
+              || (img && img !== null)
+            );
+          };
+
+          const handleSelectBgTab = (id) => {
+            setSelectedBgTabId(id);
+            onSelectTab?.(id);
+          };
+
+          const handleTabModeChange = (nextMode) => {
+            updateTheme(`${tabPrefix}.backgroundImageMode`, nextMode);
+            if (nextMode === 'none') {
+              updateTheme(`${tabPrefix}.backgroundImage`, 'none');
+            } else if (nextMode === 'inherit') {
+              updateTheme(`${tabPrefix}.backgroundImage`, null);
+              updateTheme(`${tabPrefix}.backgroundPosition`, null);
+              updateTheme(`${tabPrefix}.backgroundOverlayOpacity`, null);
+              updateTheme(`${tabPrefix}.backgroundOverlayColor`, null);
+              updateTheme(`${tabPrefix}.backgroundBlur`, null);
+            } else if (rawTabImage === 'none') {
+              updateTheme(`${tabPrefix}.backgroundImage`, null);
+            }
+          };
+
+          const resetTabBackground = () => {
+            updateTheme(`${tabPrefix}.backgroundColor`, null);
+            updateTheme(`${tabPrefix}.backgroundGradient`, null);
+            updateTheme(`${tabPrefix}.backgroundImageMode`, 'inherit');
+            updateTheme(`${tabPrefix}.backgroundImage`, null);
+            updateTheme(`${tabPrefix}.backgroundPosition`, null);
+            updateTheme(`${tabPrefix}.backgroundOverlayOpacity`, null);
+            updateTheme(`${tabPrefix}.backgroundOverlayColor`, null);
+            updateTheme(`${tabPrefix}.backgroundBlur`, null);
+          };
+
+          return (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
+                  <Sparkles size={14} color="var(--fn-editor-coral)" />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                    Global Canvas Background
+                  </span>
+                </div>
+
+                <ColorInput
+                  label="Main Canvas Background"
+                  value={getNestedValue('global.backgroundColor') || '#090a0f'}
+                  onChange={(v) => updateTheme('global.backgroundColor', v)}
                 />
+                <div className="editor-control" data-theme-field="global.backgroundGradient">
+                  <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (Optional)</label>
+                  <input
+                    type="text"
+                    value={getNestedValue('global.backgroundGradient') || ''}
+                    onChange={(e) => updateTheme('global.backgroundGradient', e.target.value || null)}
+                    placeholder="linear-gradient(180deg, #090a0f 0%, #12151e 100%)"
+                    className="editor-text-input full-width"
+                    style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper-light)', border: '2px solid var(--fn-editor-line)' }}
+                  />
+                </div>
               </div>
-            </div>
 
-            <hr style={{ border: 'none', borderTop: '1.5px solid var(--fn-editor-line)', margin: 0 }} />
+              <hr style={{ border: 'none', borderTop: '1.5px solid var(--fn-editor-line)', margin: 0 }} />
 
-            {/* Custom Background Image & Glass Overlay */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
-                <Image size={14} color="var(--fn-editor-coral)" />
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
-                  Custom Background Image
-                </span>
+              {/* Global Background Image & Glass Overlay */}
+              <div data-theme-field="global.backgroundImage">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
+                  <Image size={14} color="var(--fn-editor-coral)" />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                    Global Background Image
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.76rem', color: 'var(--fn-editor-muted)', marginBottom: '14px', lineHeight: '1.4' }}>
+                  Default wallpaper shared across tabs unless a tab defines its own image or opts out below.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  <ImageUploadPicker
+                    label="Background Image"
+                    value={getNestedValue('global.backgroundImage') || ''}
+                    onChange={(url) => updateTheme('global.backgroundImage', url || null)}
+                    cropRatio="16:9"
+                  />
+
+                  {getNestedValue('global.backgroundImage') && (
+                    <>
+                      <SimpleSelectInput
+                        label="Image Focal Position"
+                        value={getNestedValue('global.backgroundPosition') || 'center'}
+                        onChange={(v) => updateTheme('global.backgroundPosition', v)}
+                        options={BG_POSITION_OPTIONS}
+                      />
+
+                      <div data-theme-field="global.backgroundOverlayOpacity">
+                        <SliderInput
+                          label="Overlay Darkness"
+                          value={Math.round((getNestedValue('global.backgroundOverlayOpacity') ?? 0.75) * 100)}
+                          onChange={(v) => updateTheme('global.backgroundOverlayOpacity', v / 100)}
+                          min={0}
+                          max={100}
+                          step={5}
+                          unit="%"
+                        />
+                      </div>
+
+                      <ColorInput
+                        label="Overlay Color (defaults to canvas background)"
+                        value={getNestedValue('global.backgroundOverlayColor') || getNestedValue('global.backgroundColor') || '#090a0f'}
+                        onChange={(v) => updateTheme('global.backgroundOverlayColor', v)}
+                      />
+
+                      <SliderInput
+                        label="Background Blur"
+                        value={getNestedValue('global.backgroundBlur') ?? 0}
+                        onChange={(v) => updateTheme('global.backgroundBlur', v)}
+                        min={0}
+                        max={20}
+                        step={1}
+                        unit="px"
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateTheme('global.backgroundImage', null);
+                          updateTheme('global.backgroundPosition', 'center');
+                          updateTheme('global.backgroundOverlayOpacity', 0.75);
+                          updateTheme('global.backgroundOverlayColor', null);
+                          updateTheme('global.backgroundBlur', 0);
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          padding: '7px 14px',
+                          borderRadius: '6px',
+                          background: 'rgba(239, 68, 68, 0.1)',
+                          border: '1px solid rgba(239, 68, 68, 0.3)',
+                          color: '#ef4444',
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          width: 'fit-content',
+                        }}
+                      >
+                        <Trash2 size={13} /> Remove Global Image
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
-              <p style={{ fontSize: '0.76rem', color: 'var(--fn-editor-muted)', marginBottom: '14px', lineHeight: '1.4' }}>
-                Upload a background image with adjustable glass overlay and blur for a premium visual effect.
-              </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <ImageUploadPicker
-                  label="Background Image"
-                  value={getNestedValue('global.backgroundImage') || ''}
-                  onChange={(url) => updateTheme('global.backgroundImage', url || null)}
-                  cropRatio="16:9"
-                />
+              <hr style={{ border: 'none', borderTop: '1.5px solid var(--fn-editor-line)', margin: 0 }} />
 
-                {getNestedValue('global.backgroundImage') && (
-                  <>
-                    <SliderInput
-                      label="Overlay Darkness"
-                      value={Math.round((getNestedValue('global.backgroundOverlayOpacity') ?? 0.75) * 100)}
-                      onChange={(v) => updateTheme('global.backgroundOverlayOpacity', v / 100)}
-                      min={0}
-                      max={100}
-                      step={5}
-                      unit="%"
-                    />
+              {/* Per-Tab Backgrounds */}
+              <div data-theme-field="tabs.backgrounds">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                  <Layers size={14} color="var(--fn-editor-coral)" />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                    Per-Tab Backgrounds ({displayTabs.length})
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.76rem', color: 'var(--fn-editor-muted)', marginBottom: '12px', lineHeight: '1.4' }}>
+                  Give each tab its own wallpaper, overlay, blur, color, or gradient. Selecting a tab switches the live preview to that tab.
+                </p>
+
+                {/* Tab selector strip */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
+                  {displayTabs.map((tab) => {
+                    const isSelected = tab.id === tabId;
+                    const customized = hasTabOverride(tab.id);
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleSelectBgTab(tab.id)}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          padding: '6px 11px',
+                          borderRadius: '999px',
+                          background: isSelected ? 'var(--fn-editor-coral)' : 'var(--fn-editor-paper-light)',
+                          color: isSelected ? '#ffffff' : 'var(--fn-editor-ink)',
+                          border: isSelected ? '2px solid var(--fn-editor-ink)' : '1.5px solid var(--fn-editor-line)',
+                          boxShadow: isSelected ? 'var(--fn-editor-shadow-xs)' : 'none',
+                          fontSize: '0.76rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          transition: 'all 140ms ease',
+                        }}
+                      >
+                        <span>{tab.label || tab.id}</span>
+                        {customized && (
+                          <span
+                            title="Has custom tab background"
+                            style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '50%',
+                              background: isSelected ? '#ffffff' : 'var(--fn-editor-coral)',
+                            }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected tab editor card */}
+                {activeBgTab && (
+                  <div
+                    style={{
+                      padding: '14px',
+                      borderRadius: '12px',
+                      background: 'var(--fn-editor-paper-light)',
+                      border: '2px solid var(--fn-editor-line)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '12px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                        {activeBgTab.label || activeBgTab.id}
+                      </span>
+                      {tabHasAnyOverride && (
+                        <button
+                          type="button"
+                          onClick={resetTabBackground}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            padding: '4px 8px',
+                            borderRadius: '6px',
+                            background: 'var(--fn-editor-paper)',
+                            border: '1px solid var(--fn-editor-line)',
+                            color: 'var(--fn-editor-muted)',
+                            fontSize: '0.7rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <RotateCcw size={11} /> Reset to global
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Image mode segmented control */}
+                    <div className="editor-control" style={{ marginBottom: 0 }}>
+                      <label style={{ color: 'var(--fn-editor-ink)' }}>Tab Wallpaper Mode</label>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                        {TAB_IMAGE_MODES.map((m) => {
+                          const active = tabImageMode === m.id;
+                          return (
+                            <button
+                              key={m.id}
+                              type="button"
+                              onClick={() => handleTabModeChange(m.id)}
+                              style={{
+                                padding: '7px 6px',
+                                borderRadius: '8px',
+                                background: active ? 'var(--fn-editor-coral)' : 'var(--fn-editor-paper)',
+                                color: active ? '#ffffff' : 'var(--fn-editor-ink)',
+                                border: active ? '2px solid var(--fn-editor-ink)' : '1.5px solid var(--fn-editor-line)',
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                transition: 'all 140ms ease',
+                              }}
+                            >
+                              {m.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {tabImageMode === 'custom' && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        <ImageUploadPicker
+                          label="Tab Background Image"
+                          value={tabCustomImage}
+                          onChange={(url) => {
+                            updateTheme(`${tabPrefix}.backgroundImageMode`, 'custom');
+                            updateTheme(`${tabPrefix}.backgroundImage`, url || null);
+                          }}
+                          cropRatio="16:9"
+                        />
+
+                        {tabCustomImage && (
+                          <>
+                            <SimpleSelectInput
+                              label="Image Focal Position"
+                              value={getNestedValue(`${tabPrefix}.backgroundPosition`) || getNestedValue('global.backgroundPosition') || 'center'}
+                              onChange={(v) => updateTheme(`${tabPrefix}.backgroundPosition`, v)}
+                              options={BG_POSITION_OPTIONS}
+                            />
+
+                            <SliderInput
+                              label="Tab Overlay Darkness"
+                              value={Math.round((getNestedValue(`${tabPrefix}.backgroundOverlayOpacity`) ?? getNestedValue('global.backgroundOverlayOpacity') ?? 0.75) * 100)}
+                              onChange={(v) => updateTheme(`${tabPrefix}.backgroundOverlayOpacity`, v / 100)}
+                              min={0}
+                              max={100}
+                              step={5}
+                              unit="%"
+                            />
+
+                            <ColorInput
+                              label="Tab Overlay Color"
+                              value={
+                                getNestedValue(`${tabPrefix}.backgroundOverlayColor`)
+                                || getNestedValue(`${tabPrefix}.backgroundColor`)
+                                || getNestedValue('global.backgroundOverlayColor')
+                                || getNestedValue('global.backgroundColor')
+                                || '#090a0f'
+                              }
+                              onChange={(v) => updateTheme(`${tabPrefix}.backgroundOverlayColor`, v)}
+                            />
+
+                            <SliderInput
+                              label="Tab Background Blur"
+                              value={getNestedValue(`${tabPrefix}.backgroundBlur`) ?? getNestedValue('global.backgroundBlur') ?? 0}
+                              onChange={(v) => updateTheme(`${tabPrefix}.backgroundBlur`, v)}
+                              min={0}
+                              max={20}
+                              step={1}
+                              unit="px"
+                            />
+                          </>
+                        )}
+                      </div>
+                    )}
+
+                    {tabImageMode === 'none' && (
+                      <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--fn-editor-muted)', lineHeight: 1.4 }}>
+                        Global background image is hidden on this tab. Only the canvas color and gradient below apply.
+                      </p>
+                    )}
 
                     <ColorInput
-                      label="Overlay Color (defaults to canvas background)"
-                      value={getNestedValue('global.backgroundOverlayColor') || getNestedValue('global.backgroundColor') || '#090a0f'}
-                      onChange={(v) => updateTheme('global.backgroundOverlayColor', v)}
+                      label="Canvas Background Color (This Tab)"
+                      value={getNestedValue(`${tabPrefix}.backgroundColor`) || getNestedValue('global.backgroundColor') || '#090a0f'}
+                      onChange={(v) => updateTheme(`${tabPrefix}.backgroundColor`, v)}
                     />
 
-                    <SliderInput
-                      label="Background Blur"
-                      value={getNestedValue('global.backgroundBlur') ?? 0}
-                      onChange={(v) => updateTheme('global.backgroundBlur', v)}
-                      min={0}
-                      max={20}
-                      step={1}
-                      unit="px"
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateTheme('global.backgroundImage', null);
-                        updateTheme('global.backgroundOverlayOpacity', 0.75);
-                        updateTheme('global.backgroundOverlayColor', null);
-                        updateTheme('global.backgroundBlur', 0);
-                      }}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        padding: '7px 14px',
-                        borderRadius: '6px',
-                        background: 'rgba(239, 68, 68, 0.1)',
-                        border: '1px solid rgba(239, 68, 68, 0.3)',
-                        color: '#ef4444',
-                        fontSize: '0.78rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        width: 'fit-content',
-                      }}
-                    >
-                      <Trash2 size={13} /> Remove Background Image
-                    </button>
-                  </>
+                    <div className="editor-control" style={{ marginBottom: 0 }}>
+                      <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (This Tab, Optional)</label>
+                      <input
+                        type="text"
+                        value={getNestedValue(`${tabPrefix}.backgroundGradient`) || ''}
+                        onChange={(e) => updateTheme(`${tabPrefix}.backgroundGradient`, e.target.value || null)}
+                        placeholder="e.g. radial-gradient(circle at 50% 0%, #1a1e2e 0%, #090a0f 70%)"
+                        className="editor-text-input full-width"
+                        style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper)', border: '2px solid var(--fn-editor-line)' }}
+                      />
+                    </div>
+                  </div>
                 )}
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* --- NAVIGATION TAB --- */}
         {section === 'navigation' && (
@@ -1837,19 +2152,37 @@ export default function ThemePanel({ tabs = [], initialSection, scrollToField })
 
             <hr style={{ border: 'none', borderTop: '1.5px solid var(--fn-editor-line)', margin: 0 }} />
 
-            {/* Dynamic Per-Tab Navigation & Canvas Colors */}
+            {/* Per-Tab Navigation Bar Colors */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                <Layers size={14} color="var(--fn-editor-coral)" />
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
-                  Per-Tab Colors ({displayTabs.length})
-                </span>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Layers size={14} color="var(--fn-editor-coral)" />
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--fn-editor-ink)' }}>
+                    Per-Tab Navigation Bar ({displayTabs.length})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSection('backgrounds')}
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: '6px',
+                    background: 'var(--fn-editor-paper-light)',
+                    border: '1px solid var(--fn-editor-line)',
+                    color: 'var(--fn-editor-coral)',
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Tab wallpapers
+                </button>
               </div>
               <p style={{ fontSize: '0.76rem', color: 'var(--fn-editor-muted)', marginBottom: '14px', lineHeight: '1.4' }}>
-                Separate the canvas background and navigation bar colors for each navigation tab. They can be unique per tab, or kept the same as default settings.
+                Override the navigation bar background color per tab, or leave blank to follow the global navigation bar.
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {displayTabs.map((tab) => (
                   <div
                     key={tab.id}
@@ -1873,29 +2206,11 @@ export default function ThemePanel({ tabs = [], initialSection, scrollToField })
                     </div>
 
                     <ColorInput
-                      label="Canvas Background (This Tab)"
-                      value={getNestedValue(`tabs.${tab.id}.backgroundColor`) || getNestedValue('global.backgroundColor') || '#090a0f'}
-                      onChange={(v) => updateTheme(`tabs.${tab.id}.backgroundColor`, v)}
-                    />
-
-                    <ColorInput
                       label="Navigation Bar Background (This Tab, Optional)"
                       value={getNestedValue(`tabs.${tab.id}.tabNavBackground`) || ''}
                       placeholder="Follows the navigation bar"
                       onChange={(v) => updateTheme(`tabs.${tab.id}.tabNavBackground`, v || null)}
                     />
-
-                    <div className="editor-control" style={{ marginBottom: 0 }}>
-                      <label style={{ color: 'var(--fn-editor-ink)' }}>Canvas Gradient (Optional)</label>
-                      <input
-                        type="text"
-                        value={getNestedValue(`tabs.${tab.id}.backgroundGradient`) || ''}
-                        onChange={(e) => updateTheme(`tabs.${tab.id}.backgroundGradient`, e.target.value || null)}
-                        placeholder="e.g. radial-gradient(circle at 50% 0%, #1a1e2e 0%, #090a0f 70%)"
-                        className="editor-text-input full-width"
-                        style={{ color: 'var(--fn-editor-ink)', background: 'var(--fn-editor-paper-light)', border: '2px solid var(--fn-editor-line)' }}
-                      />
-                    </div>
                   </div>
                 ))}
               </div>

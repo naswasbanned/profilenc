@@ -29,6 +29,9 @@ import {
   Video,
   Play,
   Mail,
+  Pin,
+  Compass,
+  RotateCw,
 } from 'lucide-react';
 import HeroBlock from './HeroBlock';
 import CardsGridBlock from './CardsGridBlock';
@@ -47,6 +50,9 @@ import GitHubHeatmapBlock from './GitHubHeatmapBlock';
 import MusicPlayerBlock from './MusicPlayerBlock';
 import MilestonesBlock from './MilestonesBlock';
 import ContactBlock from './ContactBlock';
+import PinboardBlock from './PinboardBlock';
+import NowBoardBlock from './NowBoardBlock';
+import FlipCardsBlock from './FlipCardsBlock';
 import { getIcon, isIconDisabled } from '../../lib/icons';
 import { isBlockEmpty } from '../../lib/blockEmpty';
 import { BlockIdContext } from './CanvasPortal';
@@ -73,6 +79,9 @@ const blockComponentMap = {
   music_player: MusicPlayerBlock,
   milestones: MilestonesBlock,
   contact: ContactBlock,
+  pinboard: PinboardBlock,
+  now_board: NowBoardBlock,
+  flip_cards: FlipCardsBlock,
 };
 
 const blockIconMap = {
@@ -96,6 +105,9 @@ const blockIconMap = {
   music_player: Music,
   milestones: Star,
   contact: Mail,
+  pinboard: Pin,
+  now_board: Compass,
+  flip_cards: RotateCw,
 };
 
 function renderBlockIcon(iconName, blockType) {

@@ -4,7 +4,11 @@ import BlockRenderer from '../Blocks/BlockRenderer';
 import ProfileBackgroundLayer from '../Profile/ProfileBackgroundLayer';
 import SchemaBlockForm from './SchemaBlockForm';
 import { useTheme } from '../../contexts/ThemeContext';
-import { getCanvasBackground, getCanvasStyleAttributes } from '../../lib/canvasStyle';
+import {
+  getCanvasBackground,
+  getCanvasCardSurfaceVars,
+  getCanvasStyleAttributes,
+} from '../../lib/canvasStyle';
 
 // Phones start with the preview collapsed: the fields need the whole screen.
 // Read outside the component so the render body stays free of impure calls.
@@ -43,6 +47,7 @@ export default function BlockEditorWorkbench({
   const { theme } = useTheme();
   const canvasAttributes = getCanvasStyleAttributes(theme);
   const background = getCanvasBackground(theme, activeTabId);
+  const cardSurfaceVars = getCanvasCardSurfaceVars(theme, background);
 
   // The heading group edits the block frame (title, subtitle, icon) which lives
   // next to `data`, so it gets its own value bag.
@@ -144,6 +149,7 @@ export default function BlockEditorWorkbench({
                 className="app bf-preview-canvas"
                 {...canvasAttributes}
                 style={{
+                  ...cardSurfaceVars,
                   backgroundColor: background.backgroundColor,
                   backgroundImage: background.backgroundGradient || undefined,
                 }}

@@ -8,7 +8,12 @@ import AccountSettingsModal from '../Editor/AccountSettingsModal';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { getIcon, isIconDisabled } from '../../lib/icons';
-import { getCanvasBackground, getCanvasStyleAttributes } from '../../lib/canvasStyle';
+import {
+  collectTabBackgroundImages,
+  getCanvasBackground,
+  getCanvasCardSurfaceVars,
+  getCanvasStyleAttributes,
+} from '../../lib/canvasStyle';
 import { resolveNav } from '../../lib/navStyle';
 import { isTabEmpty } from '../../lib/blockEmpty';
 import { clickTarget, track } from '../../lib/stats';
@@ -162,6 +167,16 @@ export default function ProfileCanvas({
   // Shared with the editor preview so a block looks the same in both places
   const canvasAttributes = getCanvasStyleAttributes(theme);
   const background = getCanvasBackground(theme, currentTab?.id);
+  const cardSurfaceVars = getCanvasCardSurfaceVars(theme, background);
+
+  // Warm the browser cache for any per-tab wallpapers so switching tabs crossfades smoothly
+  useEffect(() => {
+    const urls = collectTabBackgroundImages(theme);
+    urls.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [theme]);
 
   const tabBgColor = background.backgroundColor;
   const tabBgGradient = background.backgroundGradient;
@@ -176,6 +191,7 @@ export default function ProfileCanvas({
         if (target) track(username, 'click', target);
       }}
       style={{
+        ...cardSurfaceVars,
         backgroundColor: tabBgColor,
         backgroundImage: tabBgGradient || undefined,
         minHeight: isEditing ? 'calc(100vh - 58px)' : '100vh',

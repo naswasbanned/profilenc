@@ -38,6 +38,7 @@ export default function EditorOverlay({
   tabs = [],
   activeTabId,
   hasChanges = false,
+  onSelectTab,
   onUpdateTabs,
   onAddBlock,
   onEditBlock,
@@ -402,7 +403,13 @@ export default function EditorOverlay({
             </div>
 
             <div className="editor-panel-body">
-              <ThemePanel tabs={tabs} initialSection={themePanelInitial?.section} scrollToField={themePanelInitial?.field} />
+              <ThemePanel
+                tabs={tabs}
+                activeTabId={activeTabId}
+                onSelectTab={onSelectTab}
+                initialSection={themePanelInitial?.section}
+                scrollToField={themePanelInitial?.field}
+              />
             </div>
           </motion.div>
         )}

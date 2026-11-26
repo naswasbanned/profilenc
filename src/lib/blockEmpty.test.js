@@ -14,6 +14,12 @@ describe('isBlockEmpty', () => {
     expect(isBlockEmpty({ type: 'music_player', data: { embedUrl: 'x' } })).toBe(false);
     expect(isBlockEmpty({ type: 'featured_video', data: { title: 'Hi' } })).toBe(false);
     expect(isBlockEmpty({ type: 'github_heatmap', data: {} })).toBe(true);
+    expect(isBlockEmpty({ type: 'pinboard', data: { items: [] } })).toBe(true);
+    expect(isBlockEmpty({ type: 'pinboard', data: { items: [{ kind: 'note' }] } })).toBe(false);
+    expect(isBlockEmpty({ type: 'flip_cards', data: { items: [] } })).toBe(true);
+    expect(isBlockEmpty({ type: 'flip_cards', data: { items: [{ frontText: 'Hi' }] } })).toBe(false);
+    expect(isBlockEmpty({ type: 'now_board', data: { items: [], showClock: false, showVibe: false } })).toBe(true);
+    expect(isBlockEmpty({ type: 'now_board', data: { items: [], showClock: true, showVibe: false } })).toBe(false);
   });
 
   it('never hides blocks it does not know', () => {

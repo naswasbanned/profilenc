@@ -18,6 +18,8 @@ export function isBlockEmpty(block) {
       return !hasItems(d.fields);
     case 'github_heatmap':
       return !d.username;
+    case 'now_board':
+      return !hasItems(d.items) && !d.showClock && !d.showVibe;
     case 'cards_grid':
     case 'events':
     case 'calendar':
@@ -31,6 +33,8 @@ export function isBlockEmpty(block) {
     case 'video_gallery':
     case 'milestones':
     case 'journal':
+    case 'pinboard':
+    case 'flip_cards':
       return !hasItems(d.items);
     default:
       return false;

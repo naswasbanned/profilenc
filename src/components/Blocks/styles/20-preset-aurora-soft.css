@@ -23,7 +23,12 @@
 [data-design-style="aurora-soft"] .timeline-card,
 [data-design-style="aurora-soft"] .music-player-block,
 [data-design-style="aurora-soft"] .github-heatmap-block,
-[data-design-style="aurora-soft"] .milestones-block {
+[data-design-style="aurora-soft"] .milestones-block,
+[data-design-style="aurora-soft"] .pinboard-canvas,
+[data-design-style="aurora-soft"] .pinboard-item,
+[data-design-style="aurora-soft"] .now-widget-card,
+[data-design-style="aurora-soft"] .now-tile-card,
+[data-design-style="aurora-soft"] .flip-card-face {
   border: none;
   border-radius: var(--card-border-radius, 24px);
   box-shadow: var(--card-shadow, 0 14px 30px rgba(47, 43, 58, 0.12));

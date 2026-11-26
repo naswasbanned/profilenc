@@ -101,7 +101,11 @@
 .movie-card,
 .game-card,
 .project-card,
-.custom-card {
+.custom-card,
+.pinboard-item,
+.now-widget-card,
+.now-tile-card,
+.flip-card-face {
   border-width: var(--card-border-width, 1px);
   border-style: var(--card-border-style, solid);
   box-shadow: var(--card-shadow, none);
