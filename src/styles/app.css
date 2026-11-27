@@ -102,6 +102,27 @@
   display: none;
 }
 
+/* Soft edge fades whenever more tabs extend off-screen */
+.profile-tabs-scroll.has-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+}
+
+.profile-tabs-scroll.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+.profile-tabs-scroll.has-scroll-left.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Mobile horizontal scroll indicator bar (hidden on desktop where arrows handle scrolling) */
+.profile-tabs-scrollbar {
+  display: none;
+}
+
 .profile-tab-btn {
   display: inline-flex;
   align-items: center;
@@ -228,27 +249,75 @@
 
 @media (max-width: 768px) {
   .profile-tabs-nav {
-    padding: 8px 10px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0 8px;
+  }
+
+  .profile-tabs-nav.is-scrollable {
+    padding-bottom: 6px;
   }
 
   .profile-tabs-nav-container {
-    padding-left: 56px;
-    padding-right: 12px;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .profile-tabs-scroll {
-    padding: 4px 8px;
-    gap: 6px;
+    width: 100%;
+    padding: 4px 12px 6px;
+    gap: 8px;
+    margin: 0;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    touch-action: pan-x;
+  }
+
+  /* Safe centering: centers tabs when they fit, collapses cleanly to 0 when overflowing */
+  .profile-tabs-scroll > .profile-tab-btn:first-child {
+    margin-left: auto;
+  }
+
+  .profile-tabs-scroll > .profile-tab-btn:last-child {
+    margin-right: auto;
+  }
+
+  .profile-tabs-nav[data-nav-align="left"] .profile-tabs-scroll > .profile-tab-btn:first-child {
+    margin-left: 0;
   }
 
   .profile-tabs-nav .profile-tab-btn {
-    padding: 6px 14px;
-    font-size: 0.76rem;
+    padding: 7px 14px;
+    font-size: 0.78rem;
     gap: 6px;
+    scroll-snap-align: center;
+  }
+
+  .profile-tabs-scrollbar {
+    position: relative;
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 240px;
+    height: 3.5px;
+    margin: 2px auto 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nav-tab-text) 18%, transparent);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .profile-tabs-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nav-accent) 78%, var(--nav-hover-text));
+    transition: left 60ms linear, width 150ms ease;
   }
 
   .profile-tab-arrow {
-    display: none; /* Mobile uses natural touch swiping */
+    display: none; /* Mobile uses natural touch swiping + bottom scroll bar */
   }
 }
 

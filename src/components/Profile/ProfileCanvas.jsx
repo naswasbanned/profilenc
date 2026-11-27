@@ -37,13 +37,23 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const [scrollBar, setScrollBar] = useState({ overflows: false, widthPct: 100, leftPct: 0 });
 
   const checkScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
+    const maxScroll = Math.max(0, scrollWidth - clientWidth);
+    const overflows = maxScroll > 4;
     setCanScrollLeft(scrollLeft > 6);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 6);
+    setCanScrollRight(scrollLeft < maxScroll - 6);
+    if (!overflows) {
+      setScrollBar((prev) => (prev.overflows ? { overflows: false, widthPct: 100, leftPct: 0 } : prev));
+      return;
+    }
+    const widthPct = Math.max(18, Math.min(100, (clientWidth / scrollWidth) * 100));
+    const leftPct = (scrollLeft / maxScroll) * (100 - widthPct);
+    setScrollBar({ overflows: true, widthPct, leftPct });
   }, []);
 
   useEffect(() => {
@@ -54,9 +64,16 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
     window.addEventListener('resize', checkScroll);
     el.addEventListener('scroll', checkScroll, { passive: true });
 
+    let ro = null;
+    if (typeof window.ResizeObserver === 'function') {
+      ro = new window.ResizeObserver(checkScroll);
+      ro.observe(el);
+    }
+
     return () => {
       window.removeEventListener('resize', checkScroll);
       el.removeEventListener('scroll', checkScroll);
+      if (ro) ro.disconnect();
     };
   }, [checkScroll, tabs]);
 
@@ -69,7 +86,8 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
       const targetLeft = activeBtn.offsetLeft - (el.clientWidth - activeBtn.offsetWidth) / 2;
       el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     }
-  }, [currentTabId]);
+    checkScroll();
+  }, [currentTabId, checkScroll]);
 
   const handleScroll = (direction) => {
     const el = scrollRef.current;
@@ -85,9 +103,18 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
     }
   };
 
+  const handleTrackClick = (e) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    el.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
+  };
+
   return (
     <nav
-      className="profile-tabs-nav"
+      className={`profile-tabs-nav ${scrollBar.overflows ? 'is-scrollable' : ''}`}
       {...navAttrs}
       style={{
         top: isEditing ? '58px' : 0,
@@ -139,6 +166,22 @@ function ProfileTabsNav({ tabs, currentTabId, onSelectTab, isEditing, navBackgro
           </button>
         )}
       </div>
+
+      {scrollBar.overflows && (
+        <div
+          className="profile-tabs-scrollbar"
+          aria-hidden="true"
+          onClick={handleTrackClick}
+        >
+          <span
+            className="profile-tabs-scrollbar-thumb"
+            style={{
+              width: `${scrollBar.widthPct}%`,
+              left: `${scrollBar.leftPct}%`,
+            }}
+          />
+        </div>
+      )}
     </nav>
   );
 }

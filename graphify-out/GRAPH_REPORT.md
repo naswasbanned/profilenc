@@ -1,7 +1,7 @@
-# Graph Report - profile  (2026-11-26)
+# Graph Report - profile  (2026-11-27)
 
 ## Corpus Check
-- 213 files · ~138,710 words
+- 213 files · ~138,866 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 98 file(s) not represented in the graph (top: .css 91, (none) 6, .conf 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ded57307`
+- Built from commit: `2c166f2c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,18 +30,18 @@
 - ogImageService.js
 - src/index.js
 - navStyle.js
-- dependencies
+- validateSubmission.js
 - WinnerSection.jsx
 - SchemaBlockForm.jsx
 - React + Vite
 - lib/inbox.js
 - ThemePanel.jsx
 - framer-motion
-- validateSubmission.js
+- messages.js
 - express
 - images.js
 - floatingPlayer.js
-- messages.js
+- dependencies
 - ThemeContext.jsx
 - imageEdit.js
 - dependencies
@@ -147,9 +147,9 @@ Nodes (16): pg, pool, query(), runMigrations(), DEFAULT_LANDING_SETTINGS, seedBo
 Cohesion: 0.14
 Nodes (22): groupTitle, muted, NavigationSection(), AUTO_LOOK, BAKED, custom(), customNavColor(), hasNavCustomization() (+14 more)
 
-### Community 14 - "dependencies"
+### Community 14 - "validateSubmission.js"
 Cohesion: 0.18
-Nodes (11): dependencies, bcrypt, cors, express, express-rate-limit, helmet, jsonwebtoken, multer (+3 more)
+Nodes (10): ref_node_assert, ref_node_test, LIMITS, DEFAULT_MAX, fail(), FIELD_TYPES, MODES, validateSubmission() (+2 more)
 
 ### Community 15 - "WinnerSection.jsx"
 Cohesion: 0.05
@@ -175,9 +175,9 @@ Nodes (21): ColorInput(), AMBIENT_EFFECT_OPTIONS, BG_POSITION_OPTIONS, BODY_FONT
 Cohesion: 0.12
 Nodes (11): framer-motion, CATEGORY_COLORS, CATEGORY_ICONS, MilestonesBlock(), DECK_RATIOS, DECK_SIZES, StackedDeckBlock(), makeItemId() (+3 more)
 
-### Community 21 - "validateSubmission.js"
-Cohesion: 0.18
-Nodes (10): ref_node_assert, ref_node_test, LIMITS, DEFAULT_MAX, fail(), FIELD_TYPES, MODES, validateSubmission() (+2 more)
+### Community 21 - "messages.js"
+Cohesion: 0.23
+Nodes (6): ref_crypto, clientIp(), normalizeAddress(), req(), messageLimiter, router
 
 ### Community 22 - "express"
 Cohesion: 0.18
@@ -191,9 +191,9 @@ Nodes (32): IMPORTANT: keep the reminder string free of backticks and $(...) con
 Cohesion: 0.21
 Nodes (16): musicPlayer, RangeField(), FLOAT_ALIGNS, FLOAT_DESIGN_SIZE, FLOAT_EDGES, FLOAT_SIZE_DEFAULT, FLOAT_SIZE_MAX, FLOAT_SIZE_MIN (+8 more)
 
-### Community 25 - "messages.js"
-Cohesion: 0.23
-Nodes (6): ref_crypto, clientIp(), normalizeAddress(), req(), messageLimiter, router
+### Community 25 - "dependencies"
+Cohesion: 0.18
+Nodes (11): dependencies, bcrypt, cors, express, express-rate-limit, helmet, jsonwebtoken, multer (+3 more)
 
 ### Community 26 - "ThemeContext.jsx"
 Cohesion: 0.24
@@ -275,10 +275,10 @@ Nodes (3): AUTO_TILTS, PinboardBlock(), resolveTilt()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `color.js`, `safeUrl`, `package.json`, `routes/stats.js`, `routes/stats.test.js`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `rateLimit.js`, `ogImageService.js`, `navStyle.js`, `lib/inbox.js`, `express`, `images.js`, `floatingPlayer.js`, `messages.js`, `imageEdit.js`, `DashboardPage.jsx`?**
+- **Why does `vitest` connect `vitest` to `color.js`, `safeUrl`, `package.json`, `routes/stats.js`, `routes/stats.test.js`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `rateLimit.js`, `ogImageService.js`, `navStyle.js`, `lib/inbox.js`, `messages.js`, `express`, `images.js`, `floatingPlayer.js`, `imageEdit.js`, `DashboardPage.jsx`?**
   _High betweenness centrality (0.290) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `safeUrl`, `EditorSearchPalette.jsx`, `package.json`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `WinnerSection.jsx`, `SchemaBlockForm.jsx`, `lib/inbox.js`, `ThemePanel.jsx`, `framer-motion`, `floatingPlayer.js`, `ThemeContext.jsx`, `imageEdit.js`, `DashboardPage.jsx`, `vitest`, `MusicPlayerBlock.jsx`, `card.jsx`, `GitHubHeatmapBlock.jsx`, `EventsBlock.jsx`, `avatar.jsx`, `PinboardBlock.jsx`?**
-  _High betweenness centrality (0.236) - this node is a cross-community bridge._
+  _High betweenness centrality (0.237) - this node is a cross-community bridge._
 - **Why does `lucide-react` connect `react` to `safeUrl`, `EditorSearchPalette.jsx`, `package.json`, `BlockRenderer.jsx`, `JournalBlock.jsx`, `LandingPage.jsx`, `navStyle.js`, `WinnerSection.jsx`, `SchemaBlockForm.jsx`, `lib/inbox.js`, `ThemePanel.jsx`, `framer-motion`, `imageEdit.js`, `DashboardPage.jsx`, `vitest`, `MusicPlayerBlock.jsx`, `GitHubHeatmapBlock.jsx`, `gearIconUtils.jsx`, `EventsBlock.jsx`, `PinboardBlock.jsx`?**
   _High betweenness centrality (0.176) - this node is a cross-community bridge._
 - **What connects `name`, `private`, `version` to the rest of the system?**

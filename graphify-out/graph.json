@@ -858,6 +858,42 @@
       "source_location": "L126"
     },
     {
+      "id": "server_src_lib_validatesubmission_fail",
+      "label": "fail()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "fail()",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "server_src_lib_validatesubmission_validatesubmission",
+      "label": "validateSubmission()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "validatesubmission()",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L25"
+    },
+    {
+      "id": "server_test_validatesubmission_check_block",
+      "label": "block()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "block()",
+      "source_file": "server/test/validateSubmission.check.js",
+      "source_location": "L11"
+    },
+    {
       "id": "src_components_landing_winnerevent_confetti_createconfetti",
       "label": "createConfetti()",
       "_callable": true,
@@ -2058,40 +2094,64 @@
       "source_location": "L11"
     },
     {
-      "id": "server_src_lib_validatesubmission_fail",
-      "label": "fail()",
+      "id": "server_src_middleware_clientip_clientip",
+      "label": "clientIp()",
       "_callable": true,
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "fail()",
-      "source_file": "server/src/lib/validateSubmission.js",
-      "source_location": "L13"
+      "norm_label": "clientip()",
+      "source_file": "server/src/middleware/clientIp.js",
+      "source_location": "L54"
     },
     {
-      "id": "server_src_lib_validatesubmission_validatesubmission",
-      "label": "validateSubmission()",
+      "id": "server_src_middleware_clientip_normalizeaddress",
+      "label": "normalizeAddress()",
       "_callable": true,
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "validatesubmission()",
-      "source_file": "server/src/lib/validateSubmission.js",
-      "source_location": "L25"
+      "norm_label": "normalizeaddress()",
+      "source_file": "server/src/middleware/clientIp.js",
+      "source_location": "L28"
     },
     {
-      "id": "server_test_validatesubmission_check_block",
-      "label": "block()",
+      "id": "server_src_middleware_clientip_test_req",
+      "label": "req()",
       "_callable": true,
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "block()",
-      "source_file": "server/test/validateSubmission.check.js",
-      "source_location": "L11"
+      "norm_label": "req()",
+      "source_file": "server/src/middleware/clientIp.test.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "server_src_routes_messages_findcontactblock",
+      "label": "findContactBlock()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": "messages.js",
+      "file_type": "code",
+      "norm_label": "findcontactblock()",
+      "source_file": "server/src/routes/messages.js",
+      "source_location": "L34"
+    },
+    {
+      "id": "server_src_routes_messages_verifyturnstile",
+      "label": "verifyTurnstile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 21,
+      "community_name": "messages.js",
+      "file_type": "code",
+      "norm_label": "verifyturnstile()",
+      "source_file": "server/src/routes/messages.js",
+      "source_location": "L15"
     },
     {
       "id": "server_src_lib_publicprofile_resolvepublicbio",
@@ -2380,66 +2440,6 @@
       "norm_label": "parsedraft()",
       "source_file": "src/lib/rangeValue.js",
       "source_location": "L12"
-    },
-    {
-      "id": "server_src_middleware_clientip_clientip",
-      "label": "clientIp()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "messages.js",
-      "file_type": "code",
-      "norm_label": "clientip()",
-      "source_file": "server/src/middleware/clientIp.js",
-      "source_location": "L54"
-    },
-    {
-      "id": "server_src_middleware_clientip_normalizeaddress",
-      "label": "normalizeAddress()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "messages.js",
-      "file_type": "code",
-      "norm_label": "normalizeaddress()",
-      "source_file": "server/src/middleware/clientIp.js",
-      "source_location": "L28"
-    },
-    {
-      "id": "server_src_middleware_clientip_test_req",
-      "label": "req()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "messages.js",
-      "file_type": "code",
-      "norm_label": "req()",
-      "source_file": "server/src/middleware/clientIp.test.js",
-      "source_location": "L5"
-    },
-    {
-      "id": "server_src_routes_messages_findcontactblock",
-      "label": "findContactBlock()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "messages.js",
-      "file_type": "code",
-      "norm_label": "findcontactblock()",
-      "source_file": "server/src/routes/messages.js",
-      "source_location": "L34"
-    },
-    {
-      "id": "server_src_routes_messages_verifyturnstile",
-      "label": "verifyTurnstile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "messages.js",
-      "file_type": "code",
-      "norm_label": "verifyturnstile()",
-      "source_file": "server/src/routes/messages.js",
-      "source_location": "L15"
     },
     {
       "id": "src_components_editor_panels_themepanel_themepanel",
@@ -3579,7 +3579,7 @@
       "file_type": "code",
       "norm_label": "profilecanvas()",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L146"
+      "source_location": "L189"
     },
     {
       "id": "src_contexts_themecontext_usetheme",
@@ -5860,125 +5860,92 @@
       "source_location": "L22"
     },
     {
-      "id": "server_package_dependencies",
-      "label": "dependencies",
+      "id": "server_src_lib_validate_limits",
+      "label": "LIMITS",
       "_origin": "ast",
       "community": 14,
-      "community_name": "dependencies",
+      "community_name": "validateSubmission.js",
       "file_type": "code",
-      "norm_label": "dependencies",
-      "source_file": "server/package.json",
-      "source_location": "L14"
-    },
-    {
-      "id": "server_package_dependencies_bcrypt",
-      "label": "bcrypt",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "bcrypt",
-      "source_file": "server/package.json",
-      "source_location": "L15"
-    },
-    {
-      "id": "server_package_dependencies_cors",
-      "label": "cors",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "cors",
-      "source_file": "server/package.json",
-      "source_location": "L16"
-    },
-    {
-      "id": "server_package_dependencies_express",
-      "label": "express",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "express",
-      "source_file": "server/package.json",
-      "source_location": "L17"
-    },
-    {
-      "id": "server_package_dependencies_express_rate_limit",
-      "label": "express-rate-limit",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "express-rate-limit",
-      "source_file": "server/package.json",
-      "source_location": "L18"
-    },
-    {
-      "id": "server_package_dependencies_helmet",
-      "label": "helmet",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "helmet",
-      "source_file": "server/package.json",
-      "source_location": "L19"
-    },
-    {
-      "id": "server_package_dependencies_jsonwebtoken",
-      "label": "jsonwebtoken",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "jsonwebtoken",
-      "source_file": "server/package.json",
-      "source_location": "L20"
-    },
-    {
-      "id": "server_package_dependencies_multer",
-      "label": "multer",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "multer",
-      "source_file": "server/package.json",
-      "source_location": "L21"
-    },
-    {
-      "id": "server_package_dependencies_pg",
-      "label": "pg",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "pg",
-      "source_file": "server/package.json",
-      "source_location": "L22"
-    },
-    {
-      "id": "server_package_dependencies_sharp",
-      "label": "sharp",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "dependencies",
-      "file_type": "code",
-      "norm_label": "sharp",
-      "source_file": "server/package.json",
+      "norm_label": "limits",
+      "source_file": "server/src/lib/validate.js",
       "source_location": "L23"
     },
     {
-      "id": "server_package_dependencies_uuid",
-      "label": "uuid",
+      "id": "server_src_lib_validatesubmission",
+      "label": "validateSubmission.js",
       "_origin": "ast",
       "community": 14,
-      "community_name": "dependencies",
+      "community_name": "validateSubmission.js",
       "file_type": "code",
-      "norm_label": "uuid",
-      "source_file": "server/package.json",
-      "source_location": "L24"
+      "norm_label": "validatesubmission.js",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_src_lib_validatesubmission_default_max",
+      "label": "DEFAULT_MAX",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "default_max",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L6"
+    },
+    {
+      "id": "server_src_lib_validatesubmission_field_types",
+      "label": "FIELD_TYPES",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "field_types",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "server_src_lib_validatesubmission_modes",
+      "label": "MODES",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "modes",
+      "source_file": "server/src/lib/validateSubmission.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "server_test_validatesubmission_check",
+      "label": "validateSubmission.check.js",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "validatesubmission.check.js",
+      "source_file": "server/test/validateSubmission.check.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_test_validatesubmission_check_fields",
+      "label": "fields",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "fields",
+      "source_file": "server/test/validateSubmission.check.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "server_test_validatesubmission_check_user",
+      "label": "user",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "file_type": "code",
+      "norm_label": "user",
+      "source_file": "server/test/validateSubmission.check.js",
+      "source_location": "L12"
     },
     {
       "id": "src_app_championpage",
@@ -7250,92 +7217,70 @@
       "source_location": "L20"
     },
     {
-      "id": "server_src_lib_validate_limits",
-      "label": "LIMITS",
+      "id": "express",
+      "label": "express",
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
+      "confidence": "EXTRACTED",
       "file_type": "code",
-      "norm_label": "limits",
-      "source_file": "server/src/lib/validate.js",
-      "source_location": "L23"
+      "norm_label": "express",
+      "source_file": "express"
     },
     {
-      "id": "server_src_lib_validatesubmission",
-      "label": "validateSubmission.js",
+      "id": "server_src_middleware_clientip",
+      "label": "clientIp.js",
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "validatesubmission.js",
-      "source_file": "server/src/lib/validateSubmission.js",
+      "norm_label": "clientip.js",
+      "source_file": "server/src/middleware/clientIp.js",
       "source_location": "L1"
     },
     {
-      "id": "server_src_lib_validatesubmission_default_max",
-      "label": "DEFAULT_MAX",
+      "id": "server_src_middleware_clientip_test",
+      "label": "clientIp.test.js",
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "default_max",
-      "source_file": "server/src/lib/validateSubmission.js",
-      "source_location": "L6"
-    },
-    {
-      "id": "server_src_lib_validatesubmission_field_types",
-      "label": "FIELD_TYPES",
-      "_origin": "ast",
-      "community": 21,
-      "community_name": "validateSubmission.js",
-      "file_type": "code",
-      "norm_label": "field_types",
-      "source_file": "server/src/lib/validateSubmission.js",
-      "source_location": "L3"
-    },
-    {
-      "id": "server_src_lib_validatesubmission_modes",
-      "label": "MODES",
-      "_origin": "ast",
-      "community": 21,
-      "community_name": "validateSubmission.js",
-      "file_type": "code",
-      "norm_label": "modes",
-      "source_file": "server/src/lib/validateSubmission.js",
-      "source_location": "L4"
-    },
-    {
-      "id": "server_test_validatesubmission_check",
-      "label": "validateSubmission.check.js",
-      "_origin": "ast",
-      "community": 21,
-      "community_name": "validateSubmission.js",
-      "file_type": "code",
-      "norm_label": "validatesubmission.check.js",
-      "source_file": "server/test/validateSubmission.check.js",
+      "norm_label": "clientip.test.js",
+      "source_file": "server/src/middleware/clientIp.test.js",
       "source_location": "L1"
     },
     {
-      "id": "server_test_validatesubmission_check_fields",
-      "label": "fields",
+      "id": "server_src_middleware_ratelimit_messagelimiter",
+      "label": "messageLimiter",
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "fields",
-      "source_file": "server/test/validateSubmission.check.js",
-      "source_location": "L5"
+      "norm_label": "messagelimiter",
+      "source_file": "server/src/middleware/rateLimit.js",
+      "source_location": "L185"
     },
     {
-      "id": "server_test_validatesubmission_check_user",
-      "label": "user",
+      "id": "server_src_routes_messages",
+      "label": "messages.js",
       "_origin": "ast",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "file_type": "code",
-      "norm_label": "user",
-      "source_file": "server/test/validateSubmission.check.js",
-      "source_location": "L12"
+      "norm_label": "messages.js",
+      "source_file": "server/src/routes/messages.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_src_routes_messages_router",
+      "label": "router",
+      "_origin": "ast",
+      "community": 21,
+      "community_name": "messages.js",
+      "file_type": "code",
+      "norm_label": "router",
+      "source_file": "server/src/routes/messages.js",
+      "source_location": "L9"
     },
     {
       "id": "server_src_lib_publicprofile",
@@ -7943,70 +7888,125 @@
       "source_location": "L1"
     },
     {
-      "id": "express",
+      "id": "server_package_dependencies",
+      "label": "dependencies",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "dependencies",
+      "file_type": "code",
+      "norm_label": "dependencies",
+      "source_file": "server/package.json",
+      "source_location": "L14"
+    },
+    {
+      "id": "server_package_dependencies_bcrypt",
+      "label": "bcrypt",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "dependencies",
+      "file_type": "code",
+      "norm_label": "bcrypt",
+      "source_file": "server/package.json",
+      "source_location": "L15"
+    },
+    {
+      "id": "server_package_dependencies_cors",
+      "label": "cors",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "dependencies",
+      "file_type": "code",
+      "norm_label": "cors",
+      "source_file": "server/package.json",
+      "source_location": "L16"
+    },
+    {
+      "id": "server_package_dependencies_express",
       "label": "express",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
-      "confidence": "EXTRACTED",
+      "community_name": "dependencies",
       "file_type": "code",
       "norm_label": "express",
-      "source_file": "express"
+      "source_file": "server/package.json",
+      "source_location": "L17"
     },
     {
-      "id": "server_src_middleware_clientip",
-      "label": "clientIp.js",
+      "id": "server_package_dependencies_express_rate_limit",
+      "label": "express-rate-limit",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
+      "community_name": "dependencies",
       "file_type": "code",
-      "norm_label": "clientip.js",
-      "source_file": "server/src/middleware/clientIp.js",
-      "source_location": "L1"
+      "norm_label": "express-rate-limit",
+      "source_file": "server/package.json",
+      "source_location": "L18"
     },
     {
-      "id": "server_src_middleware_clientip_test",
-      "label": "clientIp.test.js",
+      "id": "server_package_dependencies_helmet",
+      "label": "helmet",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
+      "community_name": "dependencies",
       "file_type": "code",
-      "norm_label": "clientip.test.js",
-      "source_file": "server/src/middleware/clientIp.test.js",
-      "source_location": "L1"
+      "norm_label": "helmet",
+      "source_file": "server/package.json",
+      "source_location": "L19"
     },
     {
-      "id": "server_src_middleware_ratelimit_messagelimiter",
-      "label": "messageLimiter",
+      "id": "server_package_dependencies_jsonwebtoken",
+      "label": "jsonwebtoken",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
+      "community_name": "dependencies",
       "file_type": "code",
-      "norm_label": "messagelimiter",
-      "source_file": "server/src/middleware/rateLimit.js",
-      "source_location": "L185"
+      "norm_label": "jsonwebtoken",
+      "source_file": "server/package.json",
+      "source_location": "L20"
     },
     {
-      "id": "server_src_routes_messages",
-      "label": "messages.js",
+      "id": "server_package_dependencies_multer",
+      "label": "multer",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
+      "community_name": "dependencies",
       "file_type": "code",
-      "norm_label": "messages.js",
-      "source_file": "server/src/routes/messages.js",
-      "source_location": "L1"
+      "norm_label": "multer",
+      "source_file": "server/package.json",
+      "source_location": "L21"
     },
     {
-      "id": "server_src_routes_messages_router",
-      "label": "router",
+      "id": "server_package_dependencies_pg",
+      "label": "pg",
       "_origin": "ast",
       "community": 25,
-      "community_name": "messages.js",
+      "community_name": "dependencies",
       "file_type": "code",
-      "norm_label": "router",
-      "source_file": "server/src/routes/messages.js",
-      "source_location": "L9"
+      "norm_label": "pg",
+      "source_file": "server/package.json",
+      "source_location": "L22"
+    },
+    {
+      "id": "server_package_dependencies_sharp",
+      "label": "sharp",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "dependencies",
+      "file_type": "code",
+      "norm_label": "sharp",
+      "source_file": "server/package.json",
+      "source_location": "L23"
+    },
+    {
+      "id": "server_package_dependencies_uuid",
+      "label": "uuid",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "dependencies",
+      "file_type": "code",
+      "norm_label": "uuid",
+      "source_file": "server/package.json",
+      "source_location": "L24"
     },
     {
       "id": "src_contexts_themecontext",
@@ -11310,6 +11310,30 @@
       "type": "external"
     },
     {
+      "id": "ref_node_assert",
+      "label": "ref_node_assert",
+      "_origin": "semantic",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_assert",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_test",
+      "label": "ref_node_test",
+      "_origin": "semantic",
+      "community": 14,
+      "community_name": "validateSubmission.js",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_test",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "src_components_landing_winnerevent_winnerevent",
       "label": "src_components_landing_winnerevent_winnerevent",
       "_origin": "semantic",
@@ -11514,26 +11538,14 @@
       "type": "external"
     },
     {
-      "id": "ref_node_assert",
-      "label": "ref_node_assert",
+      "id": "ref_crypto",
+      "label": "ref_crypto",
       "_origin": "semantic",
       "community": 21,
-      "community_name": "validateSubmission.js",
+      "community_name": "messages.js",
       "external": true,
       "file_type": "concept",
-      "norm_label": "ref_node_assert",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_node_test",
-      "label": "ref_node_test",
-      "_origin": "semantic",
-      "community": 21,
-      "community_name": "validateSubmission.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_node_test",
+      "norm_label": "ref_crypto",
       "source_file": "",
       "type": "external"
     },
@@ -11570,18 +11582,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_url",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_crypto",
-      "label": "ref_crypto",
-      "_origin": "semantic",
-      "community": 25,
-      "community_name": "messages.js",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_crypto",
       "source_file": "",
       "type": "external"
     },
@@ -14224,7 +14224,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L158",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -14236,7 +14236,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L159",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -14248,7 +14248,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L164",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -14260,7 +14260,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L182",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -14272,7 +14272,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L183",
+      "source_location": "L226",
       "weight": 1.0
     },
     {
@@ -14284,7 +14284,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L184",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
@@ -14296,7 +14296,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L188",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -14308,7 +14308,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L204",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -14320,7 +14320,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L205",
+      "source_location": "L248",
       "weight": 1.0
     },
     {
@@ -14332,7 +14332,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L270",
+      "source_location": "L313",
       "weight": 1.0
     },
     {
@@ -14344,7 +14344,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L116",
+      "source_location": "L143",
       "weight": 1.0
     },
     {
@@ -36881,7 +36881,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/Profile/ProfileCanvas.jsx",
-      "source_location": "L146",
+      "source_location": "L189",
       "weight": 1.0
     },
     {
@@ -40337,5 +40337,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ded57307889032cc1ed8d214b45a1e74f504bcbb"
+  "built_at_commit": "2c166f2c7c68d9a8665a76849dd53649453c2a46"
 }
